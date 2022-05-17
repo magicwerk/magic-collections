@@ -51,7 +51,7 @@ public class GapSetTest {
 
 	static void testPerformance2() {
 		final int size = 100 * 1000;
-		new Runner().run(new Run() {
+		new Runner().runOnce(new Run() {
 			GapList<Integer> list;
 
 			@Override
@@ -67,7 +67,7 @@ public class GapSetTest {
 				list.contains(-1);
 			}
 		});
-		new Runner().run(new Run() {
+		new Runner().runOnce(new Run() {
 			GapList<Integer> list;
 
 			@Override
@@ -88,7 +88,7 @@ public class GapSetTest {
 
 	static void testSortedList1() {
 		final int size = 10 * 1000;
-		new Runner().run(new Run() {
+		new Runner().runOnce(new Run() {
 			@Override
 			public void run() {
 				Random rnd = new Random(123);
@@ -103,7 +103,7 @@ public class GapSetTest {
 				}
 			}
 		});
-		new Runner().run(new Run() {
+		new Runner().runOnce(new Run() {
 			@Override
 			public void run() {
 				Random rnd = new Random(123);
@@ -115,7 +115,7 @@ public class GapSetTest {
 				}
 			}
 		});
-		new Runner().run(new Run() {
+		new Runner().runOnce(new Run() {
 			@Override
 			public void run() {
 				Random rnd = new Random(123);
@@ -129,7 +129,7 @@ public class GapSetTest {
 				}
 			}
 		});
-		new Runner().run(new Run() {
+		new Runner().runOnce(new Run() {
 			@Override
 			public void run() {
 				Random rnd = new Random(123);
