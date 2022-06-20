@@ -63,8 +63,9 @@ public class GapSetTest {
 			}
 
 			@Override
-			public void run() {
+			public Object run() {
 				list.contains(-1);
+				return list;
 			}
 		});
 		new Runner().runOnce(new Run() {
@@ -79,9 +80,10 @@ public class GapSetTest {
 			}
 
 			@Override
-			public void run() {
+			public Object run() {
 				list.remove(size / 2);
 				list.remove(size / 4);
+				return list;
 			}
 		});
 	}
@@ -90,7 +92,7 @@ public class GapSetTest {
 		final int size = 10 * 1000;
 		new Runner().runOnce(new Run() {
 			@Override
-			public void run() {
+			public Object run() {
 				Random rnd = new Random(123);
 				GapList<Integer> list = GapList.create();
 				for (int i = 0; i < size; i++) {
@@ -101,11 +103,12 @@ public class GapSetTest {
 					}
 					list.add(index, val);
 				}
+				return list;
 			}
 		});
 		new Runner().runOnce(new Run() {
 			@Override
-			public void run() {
+			public Object run() {
 				Random rnd = new Random(123);
 				GapList<Integer> list = GapList.create();
 				for (int i = 0; i < size; i++) {
@@ -113,11 +116,12 @@ public class GapSetTest {
 					list.add(val);
 					list.sort(null);
 				}
+				return list;
 			}
 		});
 		new Runner().runOnce(new Run() {
 			@Override
-			public void run() {
+			public Object run() {
 				Random rnd = new Random(123);
 				GapList<Integer> list = GapList.create();
 				for (int i = 0; i < size; i++) {
@@ -127,11 +131,12 @@ public class GapSetTest {
 						list.sort(null);
 					}
 				}
+				return list;
 			}
 		});
 		new Runner().runOnce(new Run() {
 			@Override
-			public void run() {
+			public Object run() {
 				Random rnd = new Random(123);
 				GapList<Integer> copy = GapList.create();
 				TreeSet<Integer> list = new TreeSet<Integer>();
@@ -142,6 +147,7 @@ public class GapSetTest {
 						copy.initAll(GapList.create(list));
 					}
 				}
+				return list;
 			}
 		});
 	}
@@ -160,40 +166,44 @@ public class GapSetTest {
 			GapSet<Integer> set = GapSet.create();
 
 			@Override
-			public void run() {
+			public Object run() {
 				for (int i = 0; i < size; i++) {
 					set.add(i);
 				}
+				return set;
 			}
 		});
 		runner.add(new Run("GapSet (int)") {
 			GapSet<Integer> set = GapSet.create(int.class);
 
 			@Override
-			public void run() {
+			public Object run() {
 				for (int i = 0; i < size; i++) {
 					set.add(i);
 				}
+				return set;
 			}
 		});
 		runner.add(new Run("HashSet") {
 			HashSet<Integer> set = new HashSet<Integer>();
 
 			@Override
-			public void run() {
+			public Object run() {
 				for (int i = 0; i < size; i++) {
 					set.add(i);
 				}
+				return set;
 			}
 		});
 		runner.add(new Run("TreeSet") {
 			TreeSet<Integer> set = new TreeSet<Integer>();
 
 			@Override
-			public void run() {
+			public Object run() {
 				for (int i = 0; i < size; i++) {
 					set.add(i);
 				}
+				return set;
 			}
 		});
 		runner.run();
@@ -207,10 +217,11 @@ public class GapSetTest {
 			Random random = new Random(123);
 
 			@Override
-			public void run() {
+			public Object run() {
 				for (int i = 0; i < size; i++) {
 					set.add(random.nextInt(size));
 				}
+				return set;
 			}
 		});
 		runner.add(new Run("GapSet (int)") {
@@ -218,10 +229,11 @@ public class GapSetTest {
 			Random random = new Random(123);
 
 			@Override
-			public void run() {
+			public Object run() {
 				for (int i = 0; i < size; i++) {
 					set.add(random.nextInt(size));
 				}
+				return set;
 			}
 		});
 		runner.add(new Run("HashSet") {
@@ -229,10 +241,11 @@ public class GapSetTest {
 			Random random = new Random(123);
 
 			@Override
-			public void run() {
+			public Object run() {
 				for (int i = 0; i < size; i++) {
 					set.add(random.nextInt(size));
 				}
+				return set;
 			}
 		});
 		runner.add(new Run("TreeSet") {
@@ -240,10 +253,11 @@ public class GapSetTest {
 			Random random = new Random(123);
 
 			@Override
-			public void run() {
+			public Object run() {
 				for (int i = 0; i < size; i++) {
 					set.add(random.nextInt(size));
 				}
+				return set;
 			}
 		});
 		runner.run();
@@ -262,10 +276,11 @@ public class GapSetTest {
 			Random random = new Random(123);
 
 			@Override
-			public void run() {
+			public Object run() {
 				for (int i = 0; i < numContains; i++) {
 					set.contains(random.nextInt(size));
 				}
+				return set;
 			}
 		});
 		runner.add(new Run("GapSet (int)") {
@@ -278,10 +293,11 @@ public class GapSetTest {
 			Random random = new Random(123);
 
 			@Override
-			public void run() {
+			public Object run() {
 				for (int i = 0; i < numContains; i++) {
 					set.contains(random.nextInt(size));
 				}
+				return set;
 			}
 		});
 		runner.add(new Run("HashSet") {
@@ -294,10 +310,11 @@ public class GapSetTest {
 			Random random = new Random(123);
 
 			@Override
-			public void run() {
+			public Object run() {
 				for (int i = 0; i < numContains; i++) {
 					set.contains(random.nextInt(size));
 				}
+				return set;
 			}
 		});
 		runner.add(new Run("TreeSet") {
@@ -310,10 +327,11 @@ public class GapSetTest {
 			Random random = new Random(123);
 
 			@Override
-			public void run() {
+			public Object run() {
 				for (int i = 0; i < numContains; i++) {
 					set.contains(random.nextInt(size));
 				}
+				return set;
 			}
 		});
 		runner.run();
