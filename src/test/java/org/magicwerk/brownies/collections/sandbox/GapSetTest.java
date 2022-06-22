@@ -34,7 +34,6 @@ import org.slf4j.Logger;
  * Test of GapSet.
  *
  * @author Thomas Mauch
- * @version $Id: MaxList.java 977 2012-03-11 20:45:48Z thmauch $
  */
 public class GapSetTest {
 
