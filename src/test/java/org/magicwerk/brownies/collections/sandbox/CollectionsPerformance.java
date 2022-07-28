@@ -1,4 +1,4 @@
-package org.magicwerk.brownies.collections;
+package org.magicwerk.brownies.collections.sandbox;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -12,6 +12,8 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import org.magicwerk.brownies.collections.GapList;
+import org.magicwerk.brownies.collections.IList;
 import org.magicwerk.brownies.collections.helper.GapLists;
 import org.magicwerk.brownies.core.CheckTools;
 import org.magicwerk.brownies.core.logback.LogbackTools;
@@ -29,7 +31,7 @@ import org.slf4j.Logger;
  *
  * @author Thomas Mauch
  */
-public class StreamsPerformance {
+public class CollectionsPerformance {
 
 	static final Logger LOG = LogbackTools.getConsoleLogger();
 
