@@ -27,9 +27,7 @@ import org.openjdk.jmh.runner.RunnerException;
 import org.slf4j.Logger;
 
 /**
- * JMH benchmark for iterating/streaming List.
- *
- * @author Thomas Mauch
+ * Class {@link CollectionsPerformance} contains various JMH benchmarks for experimental stuff.
  */
 public class CollectionsPerformance {
 
