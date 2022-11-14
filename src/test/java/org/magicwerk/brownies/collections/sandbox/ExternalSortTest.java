@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 
-import org.magicwerk.brownies.core.PrintTools;
+import org.magicwerk.brownies.core.print.PrintTools;
 import org.slf4j.LoggerFactory;
 
 import ch.qos.logback.classic.Logger;
