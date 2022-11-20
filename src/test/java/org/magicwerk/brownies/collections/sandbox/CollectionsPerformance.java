@@ -40,9 +40,9 @@ public class CollectionsPerformance {
 	}
 
 	static void run() {
+		testPerformanceFilterMapJmhTest();
 		//testListIterator();
 		//testPipe();
-		//testPerformanceFilterMapJmhTest();
 		//testPerformancePipeJmhTest();
 		//testPerformanceFlatMapJmhTest();
 	}
@@ -377,104 +377,231 @@ public class CollectionsPerformance {
 	//
 
 	static void testPerformanceFilterMapJmhTest() {
-		Options opts = new Options().includeClass(PerformanceFilterMapJmhTest.class);
-		//opts.useGcProfiler();
+		Options opts = new Options();
+		//		opts.includeClass(PerformanceFilterMapJmhTest.class);
+		// "^org\\.magicwerk\\.brownies\\.collections\\.sandbox\\.CollectionsPerformance\\.PerformanceFilterMapJmhTest\\.test1_Filter_GapList"
+		//opts.includeMethod(PerformanceFilterMapJmhTest.class, "test1_Filter_GapList");
+		opts.includeRegex("^org\\.magicwerk\\.brownies\\.collections\\.sandbox\\.CollectionsPerformance\\.PerformanceFilterMapJmhTest\\.test0_.*");
+		opts.includeRegex("^org\\.magicwerk\\.brownies\\.collections\\.sandbox\\.CollectionsPerformance\\.PerformanceFilterMapJmhTest\\.test1_.*");
+		//opts.setUseGcProfiler(true);
 		JmhRunner runner = new JmhRunner();
 		//runner.setBuildBrowniesTestAllJar(true);
 		runner.runJmh(opts);
 	}
 
+	@State(Scope.Benchmark)
 	public static class PerformanceFilterMapJmhTest {
 
-		public static int SIZE = 1000;
+		//@Param({ "1", "5", "10", "50", "100", "500" })
+		@Param({ "10" })
+		public static int SIZE;
 
 		@State(Scope.Benchmark)
 		public static class ListState {
 			IList<Integer> list = IntStream.range(1, SIZE).boxed().collect(GapLists.toGapList());
 		}
 
+		Predicate<Integer> intFilter = i -> i % 2 == 0;
+		Predicate<Double> doubleFilter = d -> Math.floor(d) == d;
+		Function<Integer, Double> intDoubleMapper = i -> (double) i;
+
+		// Contains
+
+		@Benchmark
+		public Object test0_Contains_GapList(ListState state) {
+			return state.list.containsIf(intFilter);
+		}
+
+		@Benchmark
+		public Object test0_Contains_Stream(ListState state) {
+			return state.list.stream().anyMatch(intFilter);
+		}
+
+		@Benchmark
+		public Object test0_Contains_ArrayList(ListState state) {
+			return containsIf(state.list, intFilter);
+		}
+
+		// Find
+
+		@Benchmark
+		public Object test1_Find_GapList(ListState state) {
+			return state.list.getIf(intFilter);
+		}
+
+		@Benchmark
+		public Object test1_Find_Stream(ListState state) {
+			return state.list.stream().filter(intFilter).findFirst().orElse(null);
+		}
+
+		@Benchmark
+		public Object test1_Find_ArrayList(ListState state) {
+			return getIf(state.list, intFilter);
+		}
+
+		// Count
+
+		@Benchmark
+		public Object test2_Count_GapList(ListState state) {
+			return state.list.countIf(intFilter);
+		}
+
+		@Benchmark
+		public Object test2_Count_Stream(ListState state) {
+			return state.list.stream().filter(intFilter).count();
+		}
+
+		@Benchmark
+		public Object test2_Count_ArrayList(ListState state) {
+			return countIf(state.list, intFilter);
+		}
+
+		// Filter
+
+		@Benchmark
+		public Object test3_Filter_GapList(ListState state) {
+			return state.list.filteredList(intFilter);
+		}
+
+		@Benchmark
+		public Object test3_Filter_Stream(ListState state) {
+			return state.list.stream().filter(intFilter).collect(Collectors.toList());
+		}
+
+		@Benchmark
+		public Object test3_Filter_ArrayList(ListState state) {
+			return filter(state.list, intFilter);
+		}
+
+		// Map
+
+		@Benchmark
+		public Object test4_Map_GapList(ListState state) {
+			return state.list.mappedList(intDoubleMapper);
+		}
+
+		@Benchmark
+		public Object test4_Map_Stream(ListState state) {
+			return state.list.stream().map(intDoubleMapper).collect(Collectors.toList());
+		}
+
+		@Benchmark
+		public Object test4_Map_ArrayList(ListState state) {
+			return map(state.list, intDoubleMapper);
+		}
+
+		// FilterMap
+
+		@Benchmark
+		public Object test5_FilterMap_GapList(ListState state) {
+			return filterMap(state.list, intFilter, intDoubleMapper);
+		}
+
+		@Benchmark
+		public Object test5_FilterMap_Stream(ListState state) {
+			return state.list.stream().filter(intFilter).map(intDoubleMapper).collect(Collectors.toList());
+		}
+
+		@Benchmark
+		public Object test5_FilterMap_ArrayList(ListState state) {
+			return filterMap(state.list, intFilter, intDoubleMapper);
+		}
+
+		// MapFilter
+
+		@Benchmark
+		public Object test6_MapFilter_GapList(ListState state) {
+			return mapFilter(state.list, intDoubleMapper, doubleFilter);
+		}
+
+		@Benchmark
+		public Object test6_MapFilter_Stream(ListState state) {
+			return state.list.stream().map(intDoubleMapper).filter(doubleFilter).collect(Collectors.toList());
+		}
+
+		@Benchmark
+		public Object test6_MapFilter_ArrayList(ListState state) {
+			return mapFilter(state.list, intDoubleMapper, doubleFilter);
+		}
+
 		//
 
-		@Benchmark
-		public Object test1_FilterMapGapList(ListState state) {
-			List<Double> r = filterMap(state.list, i -> i % 2 == 0, i -> (double) i);
-			return r;
-		}
-
-		@Benchmark
-		public Object test1_FilterMapStream(ListState state) {
-			List<Double> r = state.list.stream().filter(i -> i % 2 == 0).map(i -> (double) i).collect(Collectors.toList());
-			return r;
-		}
-
-		@Benchmark
-		public Object test1_FilterMapArrayList(ListState state) {
-			List<Double> r = new ArrayList<>();
-			for (int i = 0; i < state.list.size(); i++) {
-				int v = state.list.get(i);
-				if (v % 2 == 0) {
-					r.add((double) v);
+		static <T> boolean containsIf(List<T> list, Predicate<T> filter) {
+			int size = list.size();
+			for (int i = 0; i < size; i++) {
+				T elem = list.get(i);
+				if (filter.test(elem)) {
+					return true;
 				}
 			}
-			return r;
+			return false;
 		}
 
-		//
-
-		@Benchmark
-		public Object test2_FilterGapList(ListState state) {
-			List<Integer> r = state.list.filteredList(i -> i % 2 == 0);
-			return r;
-		}
-
-		@Benchmark
-		public Object test2_FilterStream(ListState state) {
-			List<Integer> r = state.list.stream().filter(i -> i % 2 == 0).collect(Collectors.toList());
-			return r;
-		}
-
-		@Benchmark
-		public Object test2_FilterArrayList(ListState state) {
-			List<Integer> r = new ArrayList<>();
-			for (int i = 0; i < state.list.size(); i++) {
-				int v = state.list.get(i);
-				if (v % 2 == 0) {
-					r.add(v);
+		static <T> T getIf(List<T> list, Predicate<T> filter) {
+			int size = list.size();
+			for (int i = 0; i < size; i++) {
+				T elem = list.get(i);
+				if (filter.test(elem)) {
+					return elem;
 				}
 			}
-			return r;
+			return null;
 		}
 
-		//
-
-		@Benchmark
-		public Object test3_MapGapList(ListState state) {
-			List<Double> r = state.list.mappedList(i -> (double) i);
-			return r;
-		}
-
-		@Benchmark
-		public Object test3_MapStream(ListState state) {
-			List<Double> r = state.list.stream().map(i -> (double) i).collect(Collectors.toList());
-			return r;
-		}
-
-		@Benchmark
-		public Object test3_MapArrayList(ListState state) {
-			List<Double> r = new ArrayList<>();
-			for (int i = 0; i < state.list.size(); i++) {
-				r.add((double) state.list.get(i));
+		static <T> int countIf(List<T> list, Predicate<T> filter) {
+			int count = 0;
+			int size = list.size();
+			for (int i = 0; i < size; i++) {
+				T elem = list.get(i);
+				if (filter.test(elem)) {
+					count++;
+				}
 			}
-			return r;
+			return count;
 		}
 
-		//
+		static <T> List<T> filter(List<T> list, Predicate<T> filter) {
+			List<T> result = new ArrayList<>();
+			int size = list.size();
+			for (int i = 0; i < size; i++) {
+				T elem = list.get(i);
+				if (filter.test(elem)) {
+					result.add(elem);
+				}
+			}
+			return result;
+		}
 
-		static <T, R> IList<R> filterMap(IList<T> list, Predicate<T> filter, Function<T, R> mapper) {
-			IList<R> result = (IList) list.crop();
-			for (T elem : list) {
+		static <T, R> List<R> map(List<T> list, Function<T, R> mapper) {
+			List<R> result = new ArrayList<>();
+			int size = list.size();
+			for (int i = 0; i < size; i++) {
+				T elem = list.get(i);
+				result.add(mapper.apply(elem));
+			}
+			return result;
+		}
+
+		static <T, R> List<R> filterMap(List<T> list, Predicate<T> filter, Function<T, R> mapper) {
+			List<R> result = new ArrayList<>();
+			int size = list.size();
+			for (int i = 0; i < size; i++) {
+				T elem = list.get(i);
 				if (filter.test(elem)) {
 					result.add(mapper.apply(elem));
+				}
+			}
+			return result;
+		}
+
+		static <T, R> List<R> mapFilter(List<T> list, Function<T, R> mapper, Predicate<R> filter) {
+			List<R> result = new ArrayList<>();
+			int size = list.size();
+			for (int i = 0; i < size; i++) {
+				T elem = list.get(i);
+				R obj = mapper.apply(elem);
+				if (filter.test(obj)) {
+					result.add(obj);
 				}
 			}
 			return result;
