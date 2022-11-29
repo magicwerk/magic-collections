@@ -40,7 +40,8 @@ public class CollectionsPerformance {
 	}
 
 	static void run() {
-		testPerformanceFilterMapJmhTest();
+		testPeformanceIterateJmhTest();
+		//testPerformanceFilterMapJmhTest();
 		//testListIterator();
 		//testPipe();
 		//testPerformancePipeJmhTest();
@@ -372,6 +373,106 @@ public class CollectionsPerformance {
 			index++;
 		}
 
+	}
+
+	//
+
+	static void testPeformanceIterateJmhTest() {
+		Options opts = new Options();
+		opts.includeClass(PerformanceIterateJmhTest.class);
+		//opts.setUseGcProfiler(true);
+		JmhRunner runner = new JmhRunner();
+		runner.runJmh(opts);
+	}
+
+	@State(Scope.Benchmark)
+	public static class PerformanceIterateJmhTest {
+
+		//@Param({ "1", "5", "10", "50", "100", "500" })
+		@Param({ "1", "10", "100", "1000" })
+		public static int SIZE;
+
+		@State(Scope.Benchmark)
+		public static class MyState {
+			IList<Integer> list = IntStream.range(1, SIZE).boxed().collect(GapLists.toGapList());
+			Collection<Integer> coll = new HashSet<>(list);
+		}
+
+		@Benchmark
+		public Object test_Collection_Iterate(MyState state) {
+			int count = 0;
+			for (int n : state.coll) {
+				if (n % 2 == 0) {
+					count++;
+				}
+			}
+			return count;
+		}
+
+		@Benchmark
+		public Object test_Collection_ForEach(MyState state) {
+			int[] count = new int[1];
+			state.coll.forEach(n -> {
+				if (n % 2 == 0) {
+					count[0]++;
+				}
+			});
+			return count[0];
+		}
+
+		@Benchmark
+		public Object test_Collection_Stream(MyState state) {
+			return (int) state.coll.stream().filter(n -> n % 2 == 0).count();
+		}
+
+		@Benchmark
+		public Object test_Collection_ParallelStream(MyState state) {
+			return (int) state.coll.parallelStream().filter(n -> n % 2 == 0).count();
+		}
+
+		@Benchmark
+		public Object test_List_Loop(MyState state) {
+			int count = 0;
+			for (int i = 0; i < state.list.size(); i++) {
+				int n = state.list.get(i);
+				if (n % 2 == 0) {
+					count++;
+				}
+			}
+			return count;
+		}
+
+		@Benchmark
+		public Object test_List_Iterate(MyState state) {
+			int count = 0;
+			for (int n : state.list) {
+				if (n % 2 == 0) {
+					count++;
+				}
+			}
+			return count;
+		}
+
+		@Benchmark
+		public Object test_List_ForEach(MyState state) {
+			int[] count = new int[1];
+			state.list.forEach(n -> {
+				if (n % 2 == 0) {
+					count[0]++;
+				}
+			});
+			return count[0];
+		}
+
+		@Benchmark
+		public Object test_List_Stream(MyState state) {
+			return (int) state.list.stream().filter(n -> n % 2 == 0).count();
+		}
+
+		@Benchmark
+		public Object test_List_ParallelStream(MyState state) {
+			return (int) state.list.parallelStream().filter(n -> n % 2 == 0).count();
+		}
 	}
 
 	//
