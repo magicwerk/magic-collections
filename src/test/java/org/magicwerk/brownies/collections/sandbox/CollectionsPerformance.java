@@ -14,11 +14,14 @@ import java.util.stream.IntStream;
 
 import org.magicwerk.brownies.collections.GapList;
 import org.magicwerk.brownies.collections.IList;
+import org.magicwerk.brownies.collections.ListTestPerformance.ShowBenchmark;
 import org.magicwerk.brownies.collections.helper.GapLists;
 import org.magicwerk.brownies.core.CheckTools;
+import org.magicwerk.brownies.core.files.FilePath;
 import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.magicwerk.brownies.test.JmhRunner;
 import org.magicwerk.brownies.test.JmhRunner.Options;
+import org.magicwerk.brownies.tools.dev.tools.JavaTools.JavaVersion;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.Param;
 import org.openjdk.jmh.annotations.Scope;
@@ -377,24 +380,52 @@ public class CollectionsPerformance {
 
 	//
 
+	/**
+	 * Test performance of iterating over Collection/List in various ways.
+	 * This test uses only code present in this class and the JDK, so it can easily be run with a different JDK. 
+	 */
 	static void testPeformanceIterateJmhTest() {
+		//testPeformanceIterateJmhTestRun();
+		testPeformanceIterateJmhTestShow();
+	}
+
+	static void testPeformanceIterateJmhTestRun() {
 		Options opts = new Options();
 		opts.includeClass(PerformanceIterateJmhTest.class);
 		//opts.setUseGcProfiler(true);
+
+		opts.setWarmupIterations(0);
+		opts.setMeasurementIterations(1);
+
+		opts.setJavaVersion(JavaVersion.JAVA_8);
+		opts.setResultFile("output/performance-iter-java8.json");
+
+		//opts.setJavaVersion(JavaVersion.JAVA_11);
+		//opts.setJavaVersion(JavaVersion.JAVA_17);
+
 		JmhRunner runner = new JmhRunner();
+		runner.setVerbose(true);
 		runner.runJmh(opts);
+	}
+
+	static void testPeformanceIterateJmhTestShow() {
+		IList<FilePath> files = GapList.create(FilePath.of("output/performance-iter-java8.json"));
+
+		ShowBenchmark sb = new ShowBenchmark();
+		sb.setFiles(files);
+		sb.showTables();
 	}
 
 	@State(Scope.Benchmark)
 	public static class PerformanceIterateJmhTest {
 
-		//@Param({ "1", "5", "10", "50", "100", "500" })
-		@Param({ "1", "10", "100", "1000" })
+		//@Param({ "0", "1", "10", "100", "1000" })
+		@Param({ "1" })
 		public static int SIZE;
 
 		@State(Scope.Benchmark)
 		public static class MyState {
-			IList<Integer> list = IntStream.range(1, SIZE).boxed().collect(GapLists.toGapList());
+			List<Integer> list = IntStream.range(1, SIZE).boxed().collect(Collectors.toList());
 			Collection<Integer> coll = new HashSet<>(list);
 		}
 
