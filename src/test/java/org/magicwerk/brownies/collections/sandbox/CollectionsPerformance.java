@@ -13,12 +13,14 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import org.magicwerk.brownies.collections.GapList;
+import org.magicwerk.brownies.collections.GeneralPerformanceReport;
+import org.magicwerk.brownies.collections.GeneralPerformanceReport.BenchmarkFile;
 import org.magicwerk.brownies.collections.IList;
-import org.magicwerk.brownies.collections.ListTestPerformance.ShowBenchmark;
 import org.magicwerk.brownies.collections.helper.GapLists;
 import org.magicwerk.brownies.core.CheckTools;
 import org.magicwerk.brownies.core.files.FilePath;
 import org.magicwerk.brownies.core.logback.LogbackTools;
+import org.magicwerk.brownies.core.strings.StringFormatter;
 import org.magicwerk.brownies.test.JmhRunner;
 import org.magicwerk.brownies.test.JmhRunner.Options;
 import org.magicwerk.brownies.tools.dev.tools.JavaTools.JavaVersion;
@@ -43,7 +45,8 @@ public class CollectionsPerformance {
 	}
 
 	static void run() {
-		testPeformanceIterateJmhTest();
+		PerformanceCountIfJmhTest.run();
+		//testPeformanceIterateJmhTest();
 		//testPerformanceFilterMapJmhTest();
 		//testListIterator();
 		//testPipe();
@@ -380,6 +383,92 @@ public class CollectionsPerformance {
 
 	//
 
+	@State(Scope.Benchmark)
+	public static class PerformanceCountIfJmhTest {
+
+		static void run() {
+			Options opts = new Options();
+			opts.includeClass(PerformanceCountIfJmhTest.class);
+			opts.setUseGcProfiler(true);
+
+			boolean fast = false;
+			if (fast) {
+				opts.setWarmupIterations(0);
+				opts.setMeasurementIterations(1);
+			}
+
+			JmhRunner runner = new JmhRunner();
+			runner.setVerbose(true);
+			runner.runJmh(opts);
+		}
+
+		//@Param({ "0", "1", "10", "100", "1000" })
+		@Param({ "1" })
+		public static int SIZE;
+
+		static Predicate<Integer> filter = i -> i % 2 == 0;
+
+		@State(Scope.Benchmark)
+		public static class MyState {
+			List<Integer> list = IntStream.range(1, SIZE).boxed().collect(Collectors.toList());
+			Collection<Integer> coll = new HashSet<>(list);
+			Integer[] arr = list.toArray(new Integer[] {});
+		}
+
+		@Benchmark
+		public static int countIfStream(MyState state) {
+			return (int) state.list.stream().filter(filter).count();
+		}
+
+		@Benchmark
+		public static int countIfListFor(MyState state) {
+			int count = 0;
+			for (int i = 0; i < state.list.size(); i++) {
+				Integer elem = state.list.get(i);
+				if (filter.test(elem)) {
+					count++;
+				}
+			}
+			return count;
+		}
+
+		@Benchmark
+		public static int countIfListForEach(MyState state) {
+			int count = 0;
+			for (Integer elem : state.list) {
+				if (filter.test(elem)) {
+					count++;
+				}
+			}
+			return count;
+		}
+
+		@Benchmark
+		public static int countIfArrayFor(MyState state) {
+			int count = 0;
+			for (int i = 0; i < state.arr.length; i++) {
+				Integer elem = state.arr[i];
+				if (filter.test(elem)) {
+					count++;
+				}
+			}
+			return count;
+		}
+
+		@Benchmark
+		public static int countIfArrayForEach(MyState state) {
+			int count = 0;
+			for (Integer elem : state.arr) {
+				if (filter.test(elem)) {
+					count++;
+				}
+			}
+			return count;
+		}
+	}
+
+	//
+
 	/**
 	 * Test performance of iterating over Collection/List in various ways.
 	 * This test uses only code present in this class and the JDK, so it can easily be run with a different JDK. 
@@ -390,15 +479,25 @@ public class CollectionsPerformance {
 	}
 
 	static void testPeformanceIterateJmhTestRun() {
+		testPeformanceIterateJmhTestRun(JavaVersion.JAVA_8);
+		testPeformanceIterateJmhTestRun(JavaVersion.JAVA_11);
+		testPeformanceIterateJmhTestRun(JavaVersion.JAVA_17);
+	}
+
+	static void testPeformanceIterateJmhTestRun(JavaVersion jv) {
 		Options opts = new Options();
 		opts.includeClass(PerformanceIterateJmhTest.class);
 		//opts.setUseGcProfiler(true);
 
-		opts.setWarmupIterations(0);
-		opts.setMeasurementIterations(1);
+		boolean fast = false;
+		if (fast) {
+			opts.setWarmupIterations(0);
+			opts.setMeasurementIterations(1);
+		}
 
-		opts.setJavaVersion(JavaVersion.JAVA_8);
-		opts.setResultFile("output/performance-iter-java8.json");
+		String file = StringFormatter.format("output/performance-iter-java{}.json", jv);
+		opts.setJavaVersion(jv);
+		opts.setResultFile(file);
 
 		//opts.setJavaVersion(JavaVersion.JAVA_11);
 		//opts.setJavaVersion(JavaVersion.JAVA_17);
@@ -409,11 +508,15 @@ public class CollectionsPerformance {
 	}
 
 	static void testPeformanceIterateJmhTestShow() {
-		IList<FilePath> files = GapList.create(FilePath.of("output/performance-iter-java8.json"));
+		IList<BenchmarkFile> files = GapList.create(
+				new BenchmarkFile("Java 8", FilePath.of("output/performance-iter-java8.json")),
+				new BenchmarkFile("Java 11", FilePath.of("output/performance-iter-java11.json")),
+				new BenchmarkFile("Java 17", FilePath.of("output/performance-iter-java17.json")));
 
-		ShowBenchmark sb = new ShowBenchmark();
+		GeneralPerformanceReport sb = new GeneralPerformanceReport();
 		sb.setFiles(files);
-		sb.showTables();
+		//sb.showTables();
+		sb.showCharts();
 	}
 
 	@State(Scope.Benchmark)
@@ -592,7 +695,7 @@ public class CollectionsPerformance {
 
 		@Benchmark
 		public Object test3_Filter_GapList(ListState state) {
-			return state.list.filteredList(intFilter);
+			return state.list.filter(intFilter);
 		}
 
 		@Benchmark
@@ -609,7 +712,7 @@ public class CollectionsPerformance {
 
 		@Benchmark
 		public Object test4_Map_GapList(ListState state) {
-			return state.list.mappedList(intDoubleMapper);
+			return state.list.map(intDoubleMapper);
 		}
 
 		@Benchmark
