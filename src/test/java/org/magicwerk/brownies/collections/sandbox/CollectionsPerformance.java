@@ -499,9 +499,6 @@ public class CollectionsPerformance {
 		opts.setJavaVersion(jv);
 		opts.setResultFile(file);
 
-		//opts.setJavaVersion(JavaVersion.JAVA_11);
-		//opts.setJavaVersion(JavaVersion.JAVA_17);
-
 		JmhRunner runner = new JmhRunner();
 		runner.setVerbose(true);
 		runner.runJmh(opts);
@@ -519,6 +516,11 @@ public class CollectionsPerformance {
 		sb.showCharts();
 	}
 
+	/**
+	 * Show performance of iteration for:
+	 * - collection: for-each-loop, collection.forEach, collection.stream, collection.parallelStream
+	 * - collection: for-index-loop, for-each-loop, list.forEach, list.stream, list.parallelStream.
+	 */
 	@State(Scope.Benchmark)
 	public static class PerformanceIterateJmhTest {
 
