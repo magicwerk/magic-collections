@@ -2,7 +2,7 @@ package org.magicwerk.brownies.collections.sandbox;
 
 import org.magicwerk.brownies.collections.GapList;
 import org.magicwerk.brownies.collections.IList;
-import org.magicwerk.brownies.collections.sandbox.CallSitePerformance.RunJmh.EnumCalc.CalcMode;
+import org.magicwerk.brownies.collections.sandbox.ShowCallSitePerformance.RunJmh.EnumCalc.CalcMode;
 import org.magicwerk.brownies.test.JmhRunner;
 import org.magicwerk.brownies.test.JmhRunner.Options;
 import org.openjdk.jmh.annotations.Benchmark;
@@ -10,11 +10,11 @@ import org.openjdk.jmh.annotations.Scope;
 import org.openjdk.jmh.annotations.State;
 import org.openjdk.jmh.runner.RunnerException;
 
-/** Class {@link CallSitePerformance} uses JMH to analyze performance of different implementations using different kind of call sites. */
-public class CallSitePerformance {
+/** Class {@link ShowCallSitePerformance} uses JMH to analyze performance of different implementations using different kind of call sites. */
+public class ShowCallSitePerformance {
 
 	public static void main(String[] args) throws RunnerException {
-		new CallSitePerformance().run();
+		new ShowCallSitePerformance().run();
 	}
 
 	void run() {

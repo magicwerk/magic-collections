@@ -32,9 +32,9 @@ import org.openjdk.jmh.runner.RunnerException;
 import org.slf4j.Logger;
 
 /**
- * Class {@link CollectionsPerformance} contains various JMH benchmarks for experimental stuff.
+ * Class {@link ShowStreamPerformance} contains various JMH benchmarks for experimental stuff.
  */
-public class CollectionsPerformance {
+public class ShowStreamPerformance {
 
 	static final Logger LOG = LogbackTools.getConsoleLogger();
 
