@@ -13,15 +13,15 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import org.magicwerk.brownies.collections.GapList;
-import org.magicwerk.brownies.collections.GeneralPerformanceReport;
-import org.magicwerk.brownies.collections.GeneralPerformanceReport.BenchmarkFile;
 import org.magicwerk.brownies.collections.IList;
 import org.magicwerk.brownies.collections.helper.GapLists;
 import org.magicwerk.brownies.core.CheckTools;
 import org.magicwerk.brownies.core.files.FilePath;
 import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.magicwerk.brownies.core.strings.StringFormatter;
+import org.magicwerk.brownies.test.JmhReporter;
 import org.magicwerk.brownies.test.JmhRunner;
+import org.magicwerk.brownies.test.JmhReporter.BenchmarkFile;
 import org.magicwerk.brownies.test.JmhRunner.Options;
 import org.magicwerk.brownies.tools.dev.tools.JavaTools.JavaVersion;
 import org.openjdk.jmh.annotations.Benchmark;
@@ -45,7 +45,8 @@ public class ShowStreamPerformance {
 	}
 
 	static void run() {
-		PerformanceCountIfJmhTest.run();
+		//PerformanceCountIfJmhTest.run();
+		testPeformanceIterateJmhTest();
 		//testPeformanceIterateJmhTest();
 		//testPerformanceFilterMapJmhTest();
 		//testListIterator();
@@ -391,6 +392,15 @@ public class ShowStreamPerformance {
 			opts.includeClass(PerformanceCountIfJmhTest.class);
 			opts.setUseGcProfiler(true);
 
+			opts.setJavaVersion(JavaVersion.JAVA_8);
+			//opts.setJavaVersion(JavaVersion.JAVA_11);
+			//opts.setJavaVersion(JavaVersion.JAVA_17);
+
+			// Use Epsilon GC (No-Op Garbage Collector)
+			//opts.setJvmArgs(GapList.create("-XX:+UnlockExperimentalVMOptions", "-XX:+UseEpsilonGC"));
+			// Reduce run time to avoid OOME
+			//opts.setRunTimeMillis(100);
+
 			boolean fast = false;
 			if (fast) {
 				opts.setWarmupIterations(0);
@@ -402,8 +412,8 @@ public class ShowStreamPerformance {
 			runner.runJmh(opts);
 		}
 
-		//@Param({ "0", "1", "10", "100", "1000" })
-		@Param({ "1" })
+		@Param({ "0", "1", "10", "100", "1000" })
+		//@Param({ "1" })
 		public static int SIZE;
 
 		static Predicate<Integer> filter = i -> i % 2 == 0;
@@ -421,7 +431,7 @@ public class ShowStreamPerformance {
 		}
 
 		@Benchmark
-		public static int countIfListFor(MyState state) {
+		public static int countIfList(MyState state) {
 			int count = 0;
 			for (int i = 0; i < state.list.size(); i++) {
 				Integer elem = state.list.get(i);
@@ -480,8 +490,8 @@ public class ShowStreamPerformance {
 
 	static void testPeformanceIterateJmhTestRun() {
 		testPeformanceIterateJmhTestRun(JavaVersion.JAVA_8);
-		testPeformanceIterateJmhTestRun(JavaVersion.JAVA_11);
-		testPeformanceIterateJmhTestRun(JavaVersion.JAVA_17);
+		//		testPeformanceIterateJmhTestRun(JavaVersion.JAVA_11);
+		//testPeformanceIterateJmhTestRun(JavaVersion.JAVA_17);
 	}
 
 	static void testPeformanceIterateJmhTestRun(JavaVersion jv) {
@@ -489,30 +499,26 @@ public class ShowStreamPerformance {
 		opts.includeClass(PerformanceIterateJmhTest.class);
 		//opts.setUseGcProfiler(true);
 
-		boolean fast = false;
-		if (fast) {
-			opts.setWarmupIterations(0);
-			opts.setMeasurementIterations(1);
-		}
-
 		String file = StringFormatter.format("output/performance-iter-java{}.json", jv);
 		opts.setJavaVersion(jv);
 		opts.setResultFile(file);
 
 		JmhRunner runner = new JmhRunner();
+		runner.setFastMode(true);
 		runner.setVerbose(true);
 		runner.runJmh(opts);
 	}
 
 	static void testPeformanceIterateJmhTestShow() {
 		IList<BenchmarkFile> files = GapList.create(
-				new BenchmarkFile("Java 8", FilePath.of("output/performance-iter-java8.json")),
-				new BenchmarkFile("Java 11", FilePath.of("output/performance-iter-java11.json")),
-				new BenchmarkFile("Java 17", FilePath.of("output/performance-iter-java17.json")));
+				new BenchmarkFile("Java 8", FilePath.of("output/performance-iter-java8.json")) //
+		//, new BenchmarkFile("Java 11", FilePath.of("output/performance-iter-java11.json")) //
+		//,new BenchmarkFile("Java 17", FilePath.of("output/performance-iter-java17.json"))
+		);
 
-		GeneralPerformanceReport sb = new GeneralPerformanceReport();
+		JmhReporter sb = new JmhReporter();
 		sb.setFiles(files);
-		//sb.showTables();
+		sb.showTables();
 		sb.showCharts();
 	}
 
@@ -524,8 +530,8 @@ public class ShowStreamPerformance {
 	@State(Scope.Benchmark)
 	public static class PerformanceIterateJmhTest {
 
-		//@Param({ "0", "1", "10", "100", "1000" })
-		@Param({ "1" })
+		@Param({ "0", "1", "10", "100", "1000" })
+		//@Param({ "1" })
 		public static int SIZE;
 
 		@State(Scope.Benchmark)
