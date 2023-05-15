@@ -13,6 +13,7 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import org.magicwerk.brownies.collections.GapList;
+import org.magicwerk.brownies.collections.ICollectionTools;
 import org.magicwerk.brownies.collections.IList;
 import org.magicwerk.brownies.collections.helper.GapLists;
 import org.magicwerk.brownies.core.CheckTools;
@@ -20,8 +21,8 @@ import org.magicwerk.brownies.core.files.FilePath;
 import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.magicwerk.brownies.core.strings.StringFormatter;
 import org.magicwerk.brownies.test.JmhReporter;
-import org.magicwerk.brownies.test.JmhRunner;
 import org.magicwerk.brownies.test.JmhReporter.BenchmarkFile;
+import org.magicwerk.brownies.test.JmhRunner;
 import org.magicwerk.brownies.test.JmhRunner.Options;
 import org.magicwerk.brownies.tools.dev.tools.JavaTools.JavaVersion;
 import org.openjdk.jmh.annotations.Benchmark;
@@ -45,8 +46,8 @@ public class ShowStreamPerformance {
 	}
 
 	static void run() {
-		//PerformanceCountIfJmhTest.run();
-		testPeformanceIterateJmhTest();
+		PerformanceCountIfJmhTest.run();
+		//testPeformanceIterateJmhTest();
 		//testPeformanceIterateJmhTest();
 		//testPerformanceFilterMapJmhTest();
 		//testListIterator();
@@ -401,14 +402,9 @@ public class ShowStreamPerformance {
 			// Reduce run time to avoid OOME
 			//opts.setRunTimeMillis(100);
 
-			boolean fast = false;
-			if (fast) {
-				opts.setWarmupIterations(0);
-				opts.setMeasurementIterations(1);
-			}
-
 			JmhRunner runner = new JmhRunner();
 			runner.setVerbose(true);
+			runner.setFastMode(false);
 			runner.runJmh(opts);
 		}
 
@@ -421,6 +417,7 @@ public class ShowStreamPerformance {
 		@State(Scope.Benchmark)
 		public static class MyState {
 			List<Integer> list = IntStream.range(1, SIZE).boxed().collect(Collectors.toList());
+			IList<Integer> ilist = GapList.create(list);
 			Collection<Integer> coll = new HashSet<>(list);
 			Integer[] arr = list.toArray(new Integer[] {});
 		}
@@ -440,6 +437,16 @@ public class ShowStreamPerformance {
 				}
 			}
 			return count;
+		}
+
+		@Benchmark
+		public static int countIfIList(MyState state) {
+			return state.ilist.countIf(filter);
+		}
+
+		@Benchmark
+		public static int countIfICollections(MyState state) {
+			return ICollectionTools.countIf(state.ilist, filter);
 		}
 
 		@Benchmark
@@ -484,7 +491,7 @@ public class ShowStreamPerformance {
 	 * This test uses only code present in this class and the JDK, so it can easily be run with a different JDK. 
 	 */
 	static void testPeformanceIterateJmhTest() {
-		//testPeformanceIterateJmhTestRun();
+		testPeformanceIterateJmhTestRun();
 		testPeformanceIterateJmhTestShow();
 	}
 
@@ -1076,8 +1083,6 @@ public class ShowStreamPerformance {
 			}
 			return count;
 		}
-
-		//
 
 		// Sequential search is faster until 1'000 elements
 
