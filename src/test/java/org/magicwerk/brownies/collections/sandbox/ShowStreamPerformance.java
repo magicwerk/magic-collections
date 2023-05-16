@@ -394,8 +394,8 @@ public class ShowStreamPerformance {
 			opts.setUseGcProfiler(true);
 
 			//opts.setJavaVersion(JavaVersion.JAVA_8);
-			opts.setJavaVersion(JavaVersion.JAVA_11);
-			//opts.setJavaVersion(JavaVersion.JAVA_17);
+			//opts.setJavaVersion(JavaVersion.JAVA_11);
+			opts.setJavaVersion(JavaVersion.JAVA_17);
 
 			// Use Epsilon GC (No-Op Garbage Collector)
 			//opts.setJvmArgs(GapList.create("-XX:+UnlockExperimentalVMOptions", "-XX:+UseEpsilonGC"));
