@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.ListIterator;
+import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.function.BinaryOperator;
 import java.util.function.Function;
@@ -17,6 +18,7 @@ import org.magicwerk.brownies.collections.ICollectionTools;
 import org.magicwerk.brownies.collections.IList;
 import org.magicwerk.brownies.collections.helper.GapLists;
 import org.magicwerk.brownies.core.CheckTools;
+import org.magicwerk.brownies.core.CollectionTools;
 import org.magicwerk.brownies.core.files.FilePath;
 import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.magicwerk.brownies.core.strings.StringFormatter;
@@ -46,8 +48,8 @@ public class ShowStreamPerformance {
 	}
 
 	static void run() {
-		PerformanceCountIfJmhTest.run();
-		//testPeformanceIterateJmhTest();
+		//PerformanceCountIfJmhTest.run();
+		testPeformanceIterateJmhTest();
 		//testPeformanceIterateJmhTest();
 		//testPerformanceFilterMapJmhTest();
 		//testListIterator();
@@ -393,9 +395,12 @@ public class ShowStreamPerformance {
 			opts.includeClass(PerformanceCountIfJmhTest.class);
 			opts.setUseGcProfiler(true);
 
-			//opts.setJavaVersion(JavaVersion.JAVA_8);
+			opts.setWarmupIterations(10);
+			opts.setMeasurementIterations(10);
+
+			opts.setJavaVersion(JavaVersion.JAVA_8);
 			//opts.setJavaVersion(JavaVersion.JAVA_11);
-			opts.setJavaVersion(JavaVersion.JAVA_17);
+			//opts.setJavaVersion(JavaVersion.JAVA_17);
 
 			// Use Epsilon GC (No-Op Garbage Collector)
 			//opts.setJvmArgs(GapList.create("-XX:+UnlockExperimentalVMOptions", "-XX:+UseEpsilonGC"));
@@ -492,7 +497,7 @@ public class ShowStreamPerformance {
 	 */
 	static void testPeformanceIterateJmhTest() {
 		testPeformanceIterateJmhTestRun();
-		testPeformanceIterateJmhTestShow();
+		//testPeformanceIterateJmhTestShow();
 	}
 
 	static void testPeformanceIterateJmhTestRun() {
@@ -509,6 +514,9 @@ public class ShowStreamPerformance {
 		String file = StringFormatter.format("output/performance-iter-java{}.json", jv);
 		opts.setJavaVersion(jv);
 		opts.setResultFile(file);
+
+		Map<String, String> jmhParams = CollectionTools.createHashMap("java", jv.getName());
+		opts.setJmhParams(jmhParams);
 
 		JmhRunner runner = new JmhRunner();
 		runner.setFastMode(true);
