@@ -3,6 +3,7 @@ package org.magicwerk.brownies.collections.sandbox;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.Map;
@@ -381,7 +382,6 @@ public class ShowStreamPerformance {
 			list.add(index, elem);
 			index++;
 		}
-
 	}
 
 	//
@@ -524,7 +524,8 @@ public class ShowStreamPerformance {
 	}
 
 	static void testPeformanceIterateJmhTestShow() {
-		IList<FilePath> files = GapList.create(FilePath.of("output/performance-iter-java8.json") //
+		IList<FilePath> files = GapList.create(
+				FilePath.of("output/performance-iter-java8.json") //
 				, FilePath.of("output/performance-iter-java11.json") //
 		//,FilePath.of("output/performance-iter-java17.json")
 		);
@@ -532,7 +533,7 @@ public class ShowStreamPerformance {
 		JmhReporter sb = new JmhReporter();
 		sb.setFiles(files);
 		sb.showTables();
-		sb.showCharts();
+		//sb.showCharts();
 	}
 
 	/**
@@ -554,9 +555,21 @@ public class ShowStreamPerformance {
 		}
 
 		@Benchmark
-		public Object test_Collection_Iterate(MyState state) {
+		public Object test_Collection_Iterable(MyState state) {
 			int count = 0;
 			for (int n : state.coll) {
+				if (n % 2 == 0) {
+					count++;
+				}
+			}
+			return count;
+		}
+
+		@Benchmark
+		public Object test_Collection_Iterator(MyState state) {
+			int count = 0;
+			for (Iterator<Integer> iter = state.coll.iterator(); iter.hasNext();) {
+				int n = iter.next();
 				if (n % 2 == 0) {
 					count++;
 				}
@@ -598,9 +611,21 @@ public class ShowStreamPerformance {
 		}
 
 		@Benchmark
-		public Object test_List_Iterate(MyState state) {
+		public Object test_List_Iterable(MyState state) {
 			int count = 0;
 			for (int n : state.list) {
+				if (n % 2 == 0) {
+					count++;
+				}
+			}
+			return count;
+		}
+
+		@Benchmark
+		public Object test_List_Iterator(MyState state) {
+			int count = 0;
+			for (Iterator<Integer> iter = state.list.iterator(); iter.hasNext();) {
+				int n = iter.next();
 				if (n % 2 == 0) {
 					count++;
 				}
