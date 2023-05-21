@@ -23,7 +23,6 @@ import org.magicwerk.brownies.core.files.FilePath;
 import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.magicwerk.brownies.core.strings.StringFormatter;
 import org.magicwerk.brownies.test.JmhReporter;
-import org.magicwerk.brownies.test.JmhReporter.BenchmarkFile;
 import org.magicwerk.brownies.test.JmhRunner;
 import org.magicwerk.brownies.test.JmhRunner.Options;
 import org.magicwerk.brownies.tools.dev.tools.JavaTools.JavaVersion;
@@ -496,13 +495,13 @@ public class ShowStreamPerformance {
 	 * This test uses only code present in this class and the JDK, so it can easily be run with a different JDK. 
 	 */
 	static void testPeformanceIterateJmhTest() {
-		testPeformanceIterateJmhTestRun();
-		//testPeformanceIterateJmhTestShow();
+		//testPeformanceIterateJmhTestRun();
+		testPeformanceIterateJmhTestShow();
 	}
 
 	static void testPeformanceIterateJmhTestRun() {
 		testPeformanceIterateJmhTestRun(JavaVersion.JAVA_8);
-		//		testPeformanceIterateJmhTestRun(JavaVersion.JAVA_11);
+		//testPeformanceIterateJmhTestRun(JavaVersion.JAVA_11);
 		//testPeformanceIterateJmhTestRun(JavaVersion.JAVA_17);
 	}
 
@@ -525,10 +524,9 @@ public class ShowStreamPerformance {
 	}
 
 	static void testPeformanceIterateJmhTestShow() {
-		IList<BenchmarkFile> files = GapList.create(
-				new BenchmarkFile("Java 8", FilePath.of("output/performance-iter-java8.json")) //
-		//, new BenchmarkFile("Java 11", FilePath.of("output/performance-iter-java11.json")) //
-		//,new BenchmarkFile("Java 17", FilePath.of("output/performance-iter-java17.json"))
+		IList<FilePath> files = GapList.create(FilePath.of("output/performance-iter-java8.json") //
+				, FilePath.of("output/performance-iter-java11.json") //
+		//,FilePath.of("output/performance-iter-java17.json")
 		);
 
 		JmhReporter sb = new JmhReporter();
