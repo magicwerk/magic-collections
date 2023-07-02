@@ -20,6 +20,7 @@ import org.magicwerk.brownies.collections.IList;
 import org.magicwerk.brownies.collections.helper.GapLists;
 import org.magicwerk.brownies.core.CheckTools;
 import org.magicwerk.brownies.core.CollectionTools;
+import org.magicwerk.brownies.core.MemoryTools;
 import org.magicwerk.brownies.core.files.FilePath;
 import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.magicwerk.brownies.core.strings.StringFormatter;
@@ -48,14 +49,41 @@ public class ShowStreamPerformance {
 	}
 
 	static void run() {
+		runJVisualVmCountIfStreams();
 		//PerformanceCountIfJmhTest.run();
-		testPeformanceIterateJmhTest();
+		//testPeformanceIterateJmhTest();
 		//testPeformanceIterateJmhTest();
 		//testPerformanceFilterMapJmhTest();
 		//testListIterator();
 		//testPipe();
 		//testPerformancePipeJmhTest();
 		//testPerformanceFlatMapJmhTest();
+	}
+
+	//
+
+	static void runJVisualVmCountIfStreams() {
+		int SIZE = 1000;
+		int SECS = 300;
+
+		List<Integer> list = IntStream.range(0, SIZE).boxed().collect(Collectors.toList());
+		long start = System.nanoTime();
+		long lastSecs = 0;
+		while (true) {
+			long t = System.nanoTime();
+			long secs = (t - start) / 1_000_000_000;
+			if (secs > SECS) {
+				break;
+			}
+			if (secs != lastSecs) {
+				LOG.info("{} s ({})", secs, MemoryTools.getMemoryGcInfo());
+				lastSecs = secs;
+			}
+
+			Predicate<Integer> filter = i -> i % 2 == 0;
+			//int count = ICollectionTools.countIf(list, filter);
+			int count = (int) list.stream().filter(filter).count();
+		}
 	}
 
 	//
