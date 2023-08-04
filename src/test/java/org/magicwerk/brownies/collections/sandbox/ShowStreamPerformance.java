@@ -24,9 +24,9 @@ import org.magicwerk.brownies.core.MemoryTools;
 import org.magicwerk.brownies.core.files.FilePath;
 import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.magicwerk.brownies.core.strings.StringFormatter;
+import org.magicwerk.brownies.test.JavaEnvironment.JavaVersion;
 import org.magicwerk.brownies.test.JmhReporter;
 import org.magicwerk.brownies.test.JmhRunner;
-import org.magicwerk.brownies.test.JavaEnvironment.JavaVersion;
 import org.magicwerk.brownies.test.JmhRunner.Options;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.Param;
@@ -81,8 +81,8 @@ public class ShowStreamPerformance {
 			}
 
 			Predicate<Integer> filter = i -> i % 2 == 0;
-			//int count = ICollectionTools.countIf(list, filter);
-			int count = (int) list.stream().filter(filter).count();
+			int count = ICollectionTools.countIf(list, filter);
+			//int count = (int) list.stream().filter(filter).count();
 		}
 	}
 
