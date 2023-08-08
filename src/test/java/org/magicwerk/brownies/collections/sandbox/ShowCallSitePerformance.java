@@ -2,9 +2,12 @@ package org.magicwerk.brownies.collections.sandbox;
 
 import org.magicwerk.brownies.collections.GapList;
 import org.magicwerk.brownies.collections.IList;
+import org.magicwerk.brownies.collections.sandbox.ShowCallSitePerformance.RunJmh.BenchmarkState;
+import org.magicwerk.brownies.collections.sandbox.ShowCallSitePerformance.RunJmh.Calc;
 import org.magicwerk.brownies.collections.sandbox.ShowCallSitePerformance.RunJmh.EnumCalc.CalcMode;
 import org.magicwerk.brownies.test.JmhRunner;
 import org.magicwerk.brownies.test.JmhRunner.Options;
+import org.magicwerk.brownies.tools.runner.Runner;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.Scope;
 import org.openjdk.jmh.annotations.State;
@@ -18,6 +21,49 @@ public class ShowCallSitePerformance {
 	}
 
 	void run() {
+		//runJmh();
+		runTest();
+	}
+
+	/** 
+	 * Test tries to show same behavior as runJmh() as macro test (but not visible).
+	 * Idea is that first call to doRunTest() will be fast due to monomorphic calls, 
+	 * then the call doRunTest2() would be slow with megamorphic calls.
+	 * As the call sites in doTest() now have been deoptimized, second execution of doRunTest()
+	 * should also be slow - it is however fast as well.
+	 */
+	void runTest() {
+		new Runner().run(this::doRunTest);
+		new Runner().run(this::doRunTest2);
+		new Runner().run(this::doRunTest);
+	}
+
+	BenchmarkState bs = new BenchmarkState();
+
+	void doRunTest() {
+		for (int i = 0; i < 1_000_000; i++) {
+			doTest(bs.monomorphic);
+		}
+	}
+
+	void doRunTest2() {
+		for (int i = 0; i < 1_000_000; i++) {
+			doTest(bs.megamorphic4);
+		}
+	}
+
+	int doTest(IList<Calc> calcs) {
+		int n = 0;
+		for (int i = 0; i < calcs.size(); i++) {
+			Calc calc = calcs.get(i);
+			n += calc.calc(i);
+		}
+		return n;
+	}
+
+	// JMH
+
+	void runJmh() {
 		Options opts = new Options().includeClass(RunJmh.class);
 		JmhRunner runner = new JmhRunner();
 		runner.runJmh(opts);
