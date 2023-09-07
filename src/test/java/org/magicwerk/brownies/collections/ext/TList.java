@@ -4,31 +4,16 @@
 //package com.lockon.re.jackson.tree.list;
 package org.magicwerk.brownies.collections.ext;
 
-import java.lang.IndexOutOfBoundsException;
-import java.lang.IllegalStateException;
-import java.lang.IllegalArgumentException;
-import java.lang.NullPointerException;
-import java.lang.CloneNotSupportedException;
-import java.lang.InternalError;
-import java.lang.Integer;
-import java.lang.Long;
-import java.lang.Boolean;
-import java.lang.System;
-import java.lang.Cloneable;
-import java.util.NoSuchElementException;
-import java.util.ConcurrentModificationException;
-import java.util.Random;
-import java.util.RandomAccess;
+import java.util.AbstractList;
+import java.util.Arrays;
 import java.util.Collection;
-import java.util.Collections;
+import java.util.ConcurrentModificationException;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Arrays;
-import java.util.AbstractList;
 import java.util.ListIterator;
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.io.*;
+import java.util.NoSuchElementException;
+import java.util.Random;
+import java.util.RandomAccess;
 
 /**
  * This List implementation offers an alternative to the standard Java
@@ -160,9 +145,9 @@ public class TList extends AbstractList implements List, RandomAccess,
 	public TList(int initialCapacity) {
 		root = null;
 		head = null;
-		tail = null;	
+		tail = null;
 	}
-	
+
 	/**
 	 * Constructs a TList initialized with the elements of c.
 	 */
@@ -193,23 +178,23 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 */
 	public final void ensureCapacity(int minCapacity) {
 	}
-	
+
 	/**
 	 * A dummy trimToSize method for compatibility with
 	 * ArrayList
 	 */
 	public final void trimToSize() {
 	}
-	
+
 	/**
 	 * Executes various TList test cases
 	 * 
 	 * @param args
 	 *            input array of Strings
 	 */
-	public static void main(String[] args)  {
+	public static void main(String[] args) {
 
-            TList t = new TList(new String[] { "Hello", "World!" });
+		TList t = new TList(new String[] { "Hello", "World!" });
 		System.out.println(t.toString());
 
 	} // end main
@@ -219,6 +204,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 * 
 	 * @return true if there are no elements, else false
 	 */
+	@Override
 	public boolean isEmpty() {
 		return size() == 0;
 	}
@@ -228,14 +214,18 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 * 
 	 * @return The number of elements in the List.
 	 */
+	@Override
 	public final int size() {
-		return (root == null) ? 0 : (root instanceof Leaf) ? 1 : ((Node) root)
-				.getWeight();
+		return (root == null) ? 0
+				: (root instanceof Leaf) ? 1
+						: ((Node) root)
+								.getWeight();
 	}
 
 	/**
 	 * Remove all elements from the TList.
 	 */
+	@Override
 	public final void clear() {
 		if (root == null)
 			return;
@@ -253,6 +243,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 * @return A clone of this TList instance
 	 *  
 	 */
+	@Override
 	public final Object clone() {
 		class Q { // local work class
 			Node val = null;
@@ -284,7 +275,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 			Q back = front;
 			Q curr = front;
 			Q q = null;
-			clone.root = (Node) (front.val);
+			clone.root = (front.val);
 
 			for (int i = 0; i < sz - 2; i++) {
 				q = new Q();
@@ -343,7 +334,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 
 			set_leaves: do {
 
-				node = (Node) clone.root;
+				node = clone.root;
 				wn = sz;
 				first = 0;
 				last = sz;
@@ -360,16 +351,16 @@ public class TList extends AbstractList implements List, RandomAccess,
 						node = xnode;
 					} else {
 						first = pivot;
-						node = (Node) (((Node) node).getRight());
+						node = (((Node) node).getRight());
 						wn = ((Node) node).getWeight();
 					}
 				} // end while (wn>4)
 
 				if (wn == 4) {
-					xnode = (Node) (((Node) node).getLeft());
+					xnode = (((Node) node).getLeft());
 					nxlf = nxlf.getRight();
 					pv = v;
-					v = new Leaf((((Leaf) nxlf)).getValue());
+					v = new Leaf(((nxlf)).getValue());
 					if (pv == null)
 						clone.head = v;
 					else {
@@ -380,7 +371,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 					index++;
 					nxlf = nxlf.getRight();
 					pv = v;
-					v = new Leaf((((Leaf) nxlf)).getValue());
+					v = new Leaf(((nxlf)).getValue());
 					if (pv == null)
 						clone.head = v;
 					else {
@@ -389,12 +380,12 @@ public class TList extends AbstractList implements List, RandomAccess,
 					}
 					((Node) xnode).setRight(v);
 					index++;
-					node = (Node) (((Node) node).getRight());
+					node = (((Node) node).getRight());
 				}
 				if (wn == 3) {
 					nxlf = nxlf.getRight();
 					pv = v;
-					v = new Leaf((((Leaf) nxlf)).getValue());
+					v = new Leaf(((nxlf)).getValue());
 					if (pv == null)
 						clone.head = v;
 					else {
@@ -403,11 +394,11 @@ public class TList extends AbstractList implements List, RandomAccess,
 					}
 					((Node) node).setLeft(v);
 					index++;
-					node = (Node) (((Node) node).getRight());
+					node = (((Node) node).getRight());
 				}
 				nxlf = nxlf.getRight();
 				pv = v;
-				v = new Leaf((((Leaf) nxlf)).getValue());
+				v = new Leaf(((nxlf)).getValue());
 				if (pv == null)
 					clone.head = v;
 				else {
@@ -418,7 +409,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 				index++;
 				nxlf = nxlf.getRight();
 				pv = v;
-				v = new Leaf((((Leaf) nxlf)).getValue());
+				v = new Leaf(((nxlf)).getValue());
 				if (pv == null)
 					clone.head = v;
 				else {
@@ -569,6 +560,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 * @return a sublist of this list from fromIndex up to but not including
 	 *         toIndex.
 	 */
+	@Override
 	public final List subList(int fromIndex, int toIndex) {
 		return new SubTList(this, fromIndex, toIndex);
 	}
@@ -580,6 +572,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 * @return an array whose elements are the elements of this list in the same
 	 *         order as would returned by an iterator over this list.
 	 */
+	@Override
 	public Object[] toArray() {
 		int s = size();
 		Object[] o = new Object[s];
@@ -608,6 +601,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 * @throws NullPointerException
 	 *             if the input o is null.
 	 */
+	@Override
 	public Object[] toArray(Object[] o) throws NullPointerException {
 		if (o == null)
 			throw new NullPointerException();
@@ -632,6 +626,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 *            element whose presence in the list is to be tested.
 	 * @return true if the list contains the specified element.
 	 */
+	@Override
 	public boolean contains(Object o) {
 		Iterator iter = iterator();
 		while (iter.hasNext()) {
@@ -656,6 +651,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 *            Element whose first index in the list is to be returned.
 	 * @return The first index of the input element in the list.
 	 */
+	@Override
 	public int indexOf(Object o) {
 		ListIterator lter = listIterator();
 		if (o == null) {
@@ -678,6 +674,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 *            Element whose last index in the list is to be returned.
 	 * @return The last index of the input element in the list.
 	 */
+	@Override
 	public int lastIndexOf(Object o) {
 		ListIterator lter = listIterator(size());
 		if (o == null) {
@@ -703,6 +700,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 * @throws NullPointerException
 	 *             if the input collection is null.
 	 */
+	@Override
 	public boolean containsAll(Collection c) throws NullPointerException {
 		if (c == null)
 			throw new NullPointerException();
@@ -721,6 +719,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 *            element to be added to the end of the List.
 	 * @return true.
 	 */
+	@Override
 	public boolean add(Object o) {
 		addLast(o); // increments modCount
 		return true;
@@ -736,6 +735,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 * @throws NullPointerException
 	 *             if the input collection is null.
 	 */
+	@Override
 	public boolean addAll(Collection c) throws NullPointerException {
 		if (c == null)
 			throw new NullPointerException();
@@ -770,6 +770,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 * @throws IndexOutOfBoundException
 	 *             if index is less than 0 or greater than size().
 	 */
+	@Override
 	public boolean addAll(int index, Collection c) throws NullPointerException,
 			IndexOutOfBoundsException {
 		if (index < 0 || index > size())
@@ -815,7 +816,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 			Leaf rl = new Leaf(o); // create new leaf
 			((Node) r).setRight(rl); // make it right child of r
 			head = (Leaf) root;
-			tail = (Leaf) rl;
+			tail = rl;
 			head.setRight(tail);
 			tail.setLeft(head);
 			root = r;
@@ -867,7 +868,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		((Node) q).setLeft(node); // make node the left child
 		Leaf rl = new Leaf(o); // create new leaf
 		((Node) q).setRight(rl); // make it the right child of q
-		tail = (Leaf) rl; // tail is new leaf
+		tail = rl; // tail is new leaf
 		tail.setLeft((Leaf) node);
 		((Leaf) node).setRight(tail);
 		((Node) p).setRight(q); // make q the parent's right child
@@ -904,7 +905,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		((Node) q).setLeft(node); // make node the left child
 		Leaf rl = new Leaf(o); // create new leaf
 		((Node) q).setRight(rl); // make it the right child of q
-		tail = (Leaf) rl; // tail is new leaf
+		tail = rl; // tail is new leaf
 		tail.setLeft((Leaf) node);
 		((Leaf) node).setRight(tail);
 		((Node) p).setRight(q); // make q the parent's right child
@@ -936,7 +937,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 			((Node) r).setRight(root); // make root its right child
 			Leaf rl = new Leaf(o); // create a new leaf
 			((Node) r).setLeft(rl); // make it left child of q
-			head = (Leaf) rl;
+			head = rl;
 			tail = (Leaf) root;
 			head.setRight(tail);
 			tail.setLeft(head);
@@ -988,7 +989,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		((Node) q).setRight(node); // make node the right child
 		Leaf rl = new Leaf(o); // create a new leaf
 		((Node) q).setLeft(rl); // make a new left child of q
-		head = (Leaf) rl; // head is new leaf
+		head = rl; // head is new leaf
 		head.setRight((Leaf) node);
 		((Leaf) node).setLeft(head);
 		((Node) p).setLeft(q); // make q the parent's left child
@@ -1024,7 +1025,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		((Node) q).setRight(node); // make node the right child
 		Leaf rl = new Leaf(o); // create a new leaf
 		((Node) q).setLeft(rl); // make a new left child of q
-		head = (Leaf) rl; // head is new leaf
+		head = rl; // head is new leaf
 		head.setRight((Leaf) node);
 		((Leaf) node).setLeft(head);
 		((Node) p).setLeft(q); // make q the parent's left child
@@ -1047,6 +1048,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 * @throws IndexOutOfBoundsException
 	 *             if (index < 0 || index > size()).
 	 */
+	@Override
 	public final void add(int index, Object o) throws IndexOutOfBoundsException {
 
 		if (index < 0 || index > size())
@@ -1144,18 +1146,18 @@ public class TList extends AbstractList implements List, RandomAccess,
 
 		Object q = new Node(2); // make a new parent
 		((Node) q).setRight(node); // make node the right child
-		Leaf rl = (Leaf) (((Leaf) node).getLeft()); // ref to node's left
+		Leaf rl = (((Leaf) node).getLeft()); // ref to node's left
 		Leaf r = new Leaf(o); // make a new leaf
 		((Node) q).setLeft(r); // make it the left child of q
-		((Leaf) node).setLeft((Leaf) r); // link node to
+		((Leaf) node).setLeft(r); // link node to
 		// new
-		((Leaf) r).setRight((Leaf) node); // link new to
+		r.setRight((Leaf) node); // link new to
 		// node
 		if (node != head) { // 
-			((Leaf) rl).setRight((Leaf) r);
-			((Leaf) r).setLeft((Leaf) rl);
+			rl.setRight(r);
+			r.setLeft(rl);
 		} else
-			head = (Leaf) r; // make new leaf the new head
+			head = r; // make new leaf the new head
 
 		if (node == ((Node) p).getLeft()) // node is a left child
 			((Node) p).setLeft(q);
@@ -1220,18 +1222,18 @@ public class TList extends AbstractList implements List, RandomAccess,
 
 		Object q = new Node(2); // make a new parent
 		((Node) q).setRight(node); // make node the right child
-		Leaf rl = (Leaf) (((Leaf) node).getLeft()); // ref to node's left
+		Leaf rl = (((Leaf) node).getLeft()); // ref to node's left
 		Leaf r = new Leaf(o); // make a new leaf
 		((Node) q).setLeft(r); // make it the left child of q
-		((Leaf) node).setLeft((Leaf) r); // link node to
+		((Leaf) node).setLeft(r); // link node to
 		// new
-		((Leaf) r).setRight((Leaf) node); // link new to
+		r.setRight((Leaf) node); // link new to
 		// node
 		if (node != head) { // 
-			((Leaf) rl).setRight((Leaf) r);
-			((Leaf) r).setLeft((Leaf) rl);
+			rl.setRight(r);
+			r.setLeft(rl);
 		} else
-			head = (Leaf) r; // make new leaf the new head
+			head = r; // make new leaf the new head
 
 		if (node == ((Node) p).getLeft()) // node is a left child
 			((Node) p).setLeft(q);
@@ -1255,6 +1257,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 * @return element previously at the specified position
 	 * @throws IndexOutOfBoundsException.
 	 */
+	@Override
 	public final Object set(int index, Object o)
 			throws IndexOutOfBoundsException {
 		if (index < 0 || index >= size())
@@ -1302,6 +1305,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 * @throws IndexOutOfBoundsException
 	 *             if (index < 0 || index >= size()).
 	 */
+	@Override
 	public final Object get(int index) throws IndexOutOfBoundsException {
 
 		Object node = root;
@@ -1466,7 +1470,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		Q back = front;
 		Q curr = front;
 		Q q = null;
-		tlist.root = (Node) (front.val);
+		tlist.root = (front.val);
 
 		for (int i = 0; i < sz - 2; i++) {
 			q = new Q();
@@ -1525,7 +1529,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 
 		set_leaves: do {
 
-			node = (Node) tlist.root;
+			node = tlist.root;
 			wn = sz;
 			first = 0;
 			last = sz;
@@ -1542,13 +1546,13 @@ public class TList extends AbstractList implements List, RandomAccess,
 					node = xnode;
 				} else {
 					first = pivot;
-					node = (Node) (((Node) node).getRight());
+					node = (((Node) node).getRight());
 					wn = ((Node) node).getWeight();
 				}
 			} // end while (wn>4)
 
 			if (wn == 4) {
-				xnode = (Node) (((Node) node).getLeft());
+				xnode = (((Node) node).getLeft());
 				nxlf = nxlf.getRight();
 				pv = v;
 				v = nxlf;
@@ -1571,7 +1575,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 				}
 				((Node) xnode).setRight(v);
 				index++;
-				node = (Node) (((Node) node).getRight());
+				node = (((Node) node).getRight());
 			}
 			if (wn == 3) {
 				nxlf = nxlf.getRight();
@@ -1585,7 +1589,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 				}
 				((Node) node).setLeft(v);
 				index++;
-				node = (Node) (((Node) node).getRight());
+				node = (((Node) node).getRight());
 			}
 			nxlf = nxlf.getRight();
 			pv = v;
@@ -1626,6 +1630,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 *            Object to look for and remove (if found) in this list.
 	 * @return true if the specified element is found in this list.
 	 */
+	@Override
 	public boolean remove(Object o) {
 		Iterator iter = this.iterator();
 		boolean changed = false;
@@ -1662,6 +1667,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 * @throws NullPointerException
 	 *             if the input collection is null.
 	 */
+	@Override
 	public boolean removeAll(Collection c) throws NullPointerException {
 		if (c == null)
 			throw new NullPointerException();
@@ -1687,6 +1693,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 * @throws NullPointerException
 	 *             if the input collection is null.
 	 */
+	@Override
 	public boolean retainAll(Collection c) throws NullPointerException {
 		if (c == null)
 			throw new NullPointerException();
@@ -1712,6 +1719,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 * @throws IndexOutOfBoundsException
 	 *             if (index < 0 || index >= size()).
 	 */
+	@Override
 	public final Object remove(int index) throws IndexOutOfBoundsException {
 
 		if (index < 0 || index >= size())
@@ -1777,11 +1785,11 @@ public class TList extends AbstractList implements List, RandomAccess,
 		if (g == p) { // i.e., node is left or right child of the root
 
 			if (node == ((Node) p).getLeft()) { // node is left child of root
-				head = (Leaf) (((Leaf) node).getRight());
+				head = (((Leaf) node).getRight());
 				/* head.setLeft(null); */
 				root = ((Node) p).getRight(); // node's sybling
 			} else { // node is right child of root
-				tail = (Leaf) (((Leaf) node).getLeft());
+				tail = (((Leaf) node).getLeft());
 				/* tail.setRight(null); */
 				root = ((Node) p).getLeft(); // node's sybling
 			}
@@ -1789,8 +1797,8 @@ public class TList extends AbstractList implements List, RandomAccess,
 			return v;
 		}
 
-		Leaf ll = (Leaf) (((Leaf) node).getLeft());
-		Leaf rl = (Leaf) (((Leaf) node).getRight());
+		Leaf ll = (((Leaf) node).getLeft());
+		Leaf rl = (((Leaf) node).getRight());
 
 		if (node == head) {
 			/* rl.setLeft(null); */
@@ -1823,127 +1831,129 @@ public class TList extends AbstractList implements List, RandomAccess,
 
 	} // end remove
 
-	/**
-	 * Remove the first element in the List. The elements following the removed
-	 * element are shifted back by 1 position and thus their indices are
-	 * decreased by 1. Size() decreases by 1.
-	 * 
-	 * @return The element removed from the List.
-	 * @throws NoSuchElementException
-	 *             if size()=0.
-	 */
-	public final Object removeFirst() throws NoSuchElementException {
-
-		if (root == null)
-			throw new NoSuchElementException();
-
-		if (root instanceof Leaf) {
-			Object v = ((Leaf) root).getValue();
-			clear(); // increments modCount
-			return v;
-		}
-
-		modCount++;
-
-		uprb += 1;
-
-		Object g = root; // save reference
-		Object p = root; // save reference
-
-		Object node = root; // begin at root
-		while (node instanceof Node) {
-			((Node) node).setWeight(((Node) node).getWeight() - 1); // decrement
-			g = p; // save reference to grandparent
-			p = node; // save reference to parent
-			node = ((Node) node).getLeft();
-		} // endwhile
-
-		Object v = ((Leaf) node).getValue(); // extract value from Leaf
-
-		if (g == p) {
-			// node is left child of root
-			head = (Leaf) (((Leaf) node).getRight());
-			/* head.setLeft(null); */
-			root = ((Node) p).getRight(); // node's sybling
-			rebuildTest();
-			return v;
-		}
-
-		//  head=node
-		Leaf rl = (Leaf) (((Leaf) node).getRight());
-		/* rl.setLeft(null); */
-		head = rl;
-
-		// node is left child of p
-		if (p == ((Node) g).getLeft()) // p is left child of g
-			((Node) g).setLeft(((Node) p).getRight()); // node's sybling
-		else
-			// p is right child of g
-			((Node) g).setRight(((Node) p).getRight()); // node's sybling
-
-		rebuildTest();
-		return v;
-	} // end removeFirst
-
-	/**
-	 * Remove the last element in the List. Size() decreases by 1.
-	 * 
-	 * @return The element removed from the List.
-	 * @throws NoSuchElementException
-	 *             if size()=0.
-	 */
-	public final Object removeLast() throws NoSuchElementException {
-		if (root == null)
-			throw new NoSuchElementException();
-
-		if (root instanceof Leaf) {
-			Object v = ((Leaf) root).getValue();
-			clear(); // increments modCount
-			return v;
-		}
-
-		modCount++;
-
-		uprb += 1;
-
-		Object g = root; // save reference
-		Object p = root; // save reference
-
-		Object node = root; // begin at root
-		while (node instanceof Node) {
-			((Node) node).setWeight(((Node) node).getWeight() - 1); // decrement
-			g = p; // save reference to grandparent
-			p = node; // save reference to parent
-			node = ((Node) node).getRight();
-		} // endwhile
-
-		Object v = ((Leaf) node).getValue(); // extract value from Leaf
-
-		if (g == p) {
-			// node is right child of root
-			tail = (Leaf) (((Leaf) node).getRight());
-			/* tail.setRight(null); */
-			root = ((Node) p).getLeft(); // node's sybling
-			rebuildTest();
-			return v;
-		}
-
-		//  tail=node
-		Leaf ll = (Leaf) (((Leaf) node).getLeft());
-		/* ll.setRight(null); */
-		tail = ll;
-
-		// node is right child of p
-		if (p == ((Node) g).getLeft()) // p is left child of g
-			((Node) g).setLeft(((Node) p).getLeft()); // node's sybling
-		else
-			// p is right child of g
-			((Node) g).setRight(((Node) p).getLeft()); // node's sybling
-
-		rebuildTest();
-		return v;
-
-	}
+	// Java 21 incompatibility
+	//
+	//	/**
+	//	 * Remove the first element in the List. The elements following the removed
+	//	 * element are shifted back by 1 position and thus their indices are
+	//	 * decreased by 1. Size() decreases by 1.
+	//	 * 
+	//	 * @return The element removed from the List.
+	//	 * @throws NoSuchElementException
+	//	 *             if size()=0.
+	//	 */
+	//	public final Object removeFirst() throws NoSuchElementException {
+	//
+	//		if (root == null)
+	//			throw new NoSuchElementException();
+	//
+	//		if (root instanceof Leaf) {
+	//			Object v = ((Leaf) root).getValue();
+	//			clear(); // increments modCount
+	//			return v;
+	//		}
+	//
+	//		modCount++;
+	//
+	//		uprb += 1;
+	//
+	//		Object g = root; // save reference
+	//		Object p = root; // save reference
+	//
+	//		Object node = root; // begin at root
+	//		while (node instanceof Node) {
+	//			((Node) node).setWeight(((Node) node).getWeight() - 1); // decrement
+	//			g = p; // save reference to grandparent
+	//			p = node; // save reference to parent
+	//			node = ((Node) node).getLeft();
+	//		} // endwhile
+	//
+	//		Object v = ((Leaf) node).getValue(); // extract value from Leaf
+	//
+	//		if (g == p) {
+	//			// node is left child of root
+	//			head = (Leaf) (((Leaf) node).getRight());
+	//			/* head.setLeft(null); */
+	//			root = ((Node) p).getRight(); // node's sybling
+	//			rebuildTest();
+	//			return v;
+	//		}
+	//
+	//		//  head=node
+	//		Leaf rl = (Leaf) (((Leaf) node).getRight());
+	//		/* rl.setLeft(null); */
+	//		head = rl;
+	//
+	//		// node is left child of p
+	//		if (p == ((Node) g).getLeft()) // p is left child of g
+	//			((Node) g).setLeft(((Node) p).getRight()); // node's sybling
+	//		else
+	//			// p is right child of g
+	//			((Node) g).setRight(((Node) p).getRight()); // node's sybling
+	//
+	//		rebuildTest();
+	//		return v;
+	//	} // end removeFirst
+	//
+	//	/**
+	//	 * Remove the last element in the List. Size() decreases by 1.
+	//	 * 
+	//	 * @return The element removed from the List.
+	//	 * @throws NoSuchElementException
+	//	 *             if size()=0.
+	//	 */
+	//	public final Object removeLast() throws NoSuchElementException {
+	//		if (root == null)
+	//			throw new NoSuchElementException();
+	//
+	//		if (root instanceof Leaf) {
+	//			Object v = ((Leaf) root).getValue();
+	//			clear(); // increments modCount
+	//			return v;
+	//		}
+	//
+	//		modCount++;
+	//
+	//		uprb += 1;
+	//
+	//		Object g = root; // save reference
+	//		Object p = root; // save reference
+	//
+	//		Object node = root; // begin at root
+	//		while (node instanceof Node) {
+	//			((Node) node).setWeight(((Node) node).getWeight() - 1); // decrement
+	//			g = p; // save reference to grandparent
+	//			p = node; // save reference to parent
+	//			node = ((Node) node).getRight();
+	//		} // endwhile
+	//
+	//		Object v = ((Leaf) node).getValue(); // extract value from Leaf
+	//
+	//		if (g == p) {
+	//			// node is right child of root
+	//			tail = (Leaf) (((Leaf) node).getRight());
+	//			/* tail.setRight(null); */
+	//			root = ((Node) p).getLeft(); // node's sybling
+	//			rebuildTest();
+	//			return v;
+	//		}
+	//
+	//		//  tail=node
+	//		Leaf ll = (Leaf) (((Leaf) node).getLeft());
+	//		/* ll.setRight(null); */
+	//		tail = ll;
+	//
+	//		// node is right child of p
+	//		if (p == ((Node) g).getLeft()) // p is left child of g
+	//			((Node) g).setLeft(((Node) p).getLeft()); // node's sybling
+	//		else
+	//			// p is right child of g
+	//			((Node) g).setRight(((Node) p).getLeft()); // node's sybling
+	//
+	//		rebuildTest();
+	//		return v;
+	//
+	//	}
 
 	/**
 	 * Removes from this list any element whose index is not less than fromIndex
@@ -1959,6 +1969,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 * @throws IllegalArgumentException
 	 *             if fromIndex is greater than toIndex.
 	 */
+	@Override
 	public final void removeRange(int fromIndex, int toIndex)
 			throws IndexOutOfBoundsException, IllegalArgumentException {
 		if (fromIndex < 0 || toIndex > size())
@@ -2026,6 +2037,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 * 
 	 * @return a bi-directional ListIterator over this list.
 	 */
+	@Override
 	public final ListIterator listIterator() {
 		return listIterator(0);
 	}
@@ -2040,6 +2052,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 *         indicated position.
 	 * @throws IndexOutOfBoundsException.
 	 */
+	@Override
 	public final ListIterator listIterator(final int position)
 			throws IndexOutOfBoundsException {
 
@@ -2081,10 +2094,12 @@ public class TList extends AbstractList implements List, RandomAccess,
 				expectedModCount = modCount;
 			}
 
+			@Override
 			public final boolean hasPrevious() {
 				return prev != null;
 			}
 
+			@Override
 			public final Object next() throws NoSuchElementException {
 
 				/*
@@ -2114,10 +2129,12 @@ public class TList extends AbstractList implements List, RandomAccess,
 				}
 			}
 
+			@Override
 			public final int nextIndex() {
 				return index;
 			}
 
+			@Override
 			public final Object previous() throws NoSuchElementException {
 
 				/*
@@ -2147,10 +2164,12 @@ public class TList extends AbstractList implements List, RandomAccess,
 				}
 			}
 
+			@Override
 			public final int previousIndex() {
 				return index - 1;
 			}
 
+			@Override
 			public final void remove() throws IllegalStateException {
 
 				if ((ncall == false) && (pcall == false))
@@ -2182,10 +2201,12 @@ public class TList extends AbstractList implements List, RandomAccess,
 				}
 			}
 
+			@Override
 			public final boolean hasNext() {
 				return curr != null;
 			}
 
+			@Override
 			public final void add(Object o) {
 				if (expectedModCount != modCount)
 					throw new ConcurrentModificationException();
@@ -2213,6 +2234,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 				}
 			}
 
+			@Override
 			public final void set(Object o) throws IllegalStateException {
 
 				if ((ncall == false) && (pcall == false))
@@ -2244,6 +2266,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 	 * 
 	 * @return a forward Iterator over this list.
 	 */
+	@Override
 	public final Iterator iterator() {
 		return new Iterator() {
 
@@ -2266,6 +2289,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 				expectedModCount = modCount;
 			}
 
+			@Override
 			public final void remove() throws IllegalStateException {
 
 				if (ncall == false)
@@ -2287,10 +2311,12 @@ public class TList extends AbstractList implements List, RandomAccess,
 				}
 			}
 
+			@Override
 			public final boolean hasNext() {
 				return curr != null;
 			}
 
+			@Override
 			public final Object next() throws NoSuchElementException {
 
 				/*
@@ -2489,7 +2515,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 
 		set_leaves: do {
 
-			node = (Node) root;
+			node = root;
 			wn = w;
 			first = 0;
 			last = w;
@@ -2506,26 +2532,26 @@ public class TList extends AbstractList implements List, RandomAccess,
 					node = xnode;
 				} else {
 					first = pivot;
-					node = (Node) (((Node) node).getRight());
+					node = (((Node) node).getRight());
 					wn = ((Node) node).getWeight();
 				}
 			} // end while (wn>4)
 
 			if (wn == 4) {
-				xnode = (Node) (((Node) node).getLeft());
+				xnode = (((Node) node).getLeft());
 				nxlf = nxlf.getRight();
 				((Node) xnode).setLeft(nxlf);
 				index++;
 				nxlf = nxlf.getRight();
 				((Node) xnode).setRight(nxlf);
 				index++;
-				node = (Node) (((Node) node).getRight());
+				node = (((Node) node).getRight());
 			}
 			if (wn == 3) {
 				nxlf = nxlf.getRight();
 				((Node) node).setLeft(nxlf);
 				index++;
-				node = (Node) (((Node) node).getRight());
+				node = (((Node) node).getRight());
 			}
 			nxlf = nxlf.getRight();
 			((Node) node).setLeft(nxlf);
@@ -2678,6 +2704,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		/**
 		 *  
 		 */
+		@Override
 		public void add(int index, Object o) throws IndexOutOfBoundsException {
 			if (index < 0)
 				throw new IndexOutOfBoundsException();
@@ -2713,32 +2740,36 @@ public class TList extends AbstractList implements List, RandomAccess,
 		 * @param o
 		 * @return true
 		 */
+		@Override
 		public boolean add(Object o) {
 			add(size, o);
 			return true;
 		}
 
-		/**
-		 * 
-		 * @param o
-		 */
-		private void addFirst(Object o) {
-			add(0, o);
-		}
-
-		/**
-		 * 
-		 * @param o
-		 */
-		private void addLast(Object o) {
-			add(size, o);
-		}
+		// Java 21 incompatibility
+		//
+		//		/**
+		//		 * 
+		//		 * @param o
+		//		 */
+		//		private void addFirst(Object o) {
+		//			add(0, o);
+		//		}
+		//
+		//		/**
+		//		 * 
+		//		 * @param o
+		//		 */
+		//		private void addLast(Object o) {
+		//			add(size, o);
+		//		}
 
 		/**
 		 * 
 		 * @param c
 		 * @return true
 		 */
+		@Override
 		public boolean addAll(Collection c) {
 			return addAll(size, c);
 		}
@@ -2746,6 +2777,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		/**
 		 *  
 		 */
+		@Override
 		public boolean addAll(int index, Collection c)
 				throws IndexOutOfBoundsException {
 			if (index < 0)
@@ -2778,6 +2810,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		/**
 		 *  
 		 */
+		@Override
 		protected void removeRange(int fromIndex, int toIndex)
 				throws IndexOutOfBoundsException, IllegalArgumentException {
 			if (fromIndex < 0 || toIndex > size)
@@ -2818,6 +2851,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		/**
 		 *  
 		 */
+		@Override
 		public void clear() {
 			int fromIndex = 0;
 			int toIndex = size;
@@ -2827,6 +2861,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		/**
 		 *  
 		 */
+		@Override
 		public boolean contains(Object o) {
 
 			Iterator iter = iterator();
@@ -2847,6 +2882,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		/*
 		 *  
 		 */
+		@Override
 		public boolean containsAll(Collection c) throws NullPointerException {
 
 			if (c == null)
@@ -2862,6 +2898,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		/*
 		 *  
 		 */
+		@Override
 		public Object get(int index) throws IndexOutOfBoundsException {
 
 			if (index < 0 || index >= size)
@@ -2896,23 +2933,26 @@ public class TList extends AbstractList implements List, RandomAccess,
 				return TList.this.getLeaf(index + offset);
 		}
 
-		private Object getFirst() {
-			if (root == null)
-				throw new NoSuchElementException();
-
-			return get(0);
-		}
-
-		private Object getLast() {
-			if (root == null)
-				throw new NoSuchElementException();
-
-			return get(size - 1);
-		}
+		// Java 21 incompatibility
+		//
+		//		private Object getFirst() {
+		//			if (root == null)
+		//				throw new NoSuchElementException();
+		//
+		//			return get(0);
+		//		}
+		//
+		//		private Object getLast() {
+		//			if (root == null)
+		//				throw new NoSuchElementException();
+		//
+		//			return get(size - 1);
+		//		}
 
 		/*
 		 *  
 		 */
+		@Override
 		public int indexOf(Object o) {
 			ListIterator lter = listIterator();
 			if (o == null) {
@@ -2930,6 +2970,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		/*
 		 *  
 		 */
+		@Override
 		public boolean isEmpty() {
 			return size == 0;
 		}
@@ -2937,6 +2978,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		/*
 		 *  
 		 */
+		@Override
 		public Iterator iterator() {
 
 			final SubTList sublist = this;
@@ -2961,6 +3003,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 					expectedModCount = modCount;
 				}
 
+				@Override
 				public final void remove() throws IllegalStateException {
 
 					if (ncall == false)
@@ -2980,10 +3023,12 @@ public class TList extends AbstractList implements List, RandomAccess,
 					}
 				}
 
+				@Override
 				public final boolean hasNext() {
 					return curr != null;
 				}
 
+				@Override
 				public final Object next() throws NoSuchElementException {
 
 					/*
@@ -3013,6 +3058,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		/*
 		 *  
 		 */
+		@Override
 		public int lastIndexOf(Object o) {
 			ListIterator lter = listIterator(size());
 			if (o == null) {
@@ -3030,6 +3076,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		/*
 		 *  
 		 */
+		@Override
 		public ListIterator listIterator() {
 			return listIterator(0);
 		} // end of listIterator method
@@ -3037,6 +3084,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		/**
 		 *  
 		 */
+		@Override
 		public ListIterator listIterator(final int position)
 				throws IndexOutOfBoundsException {
 
@@ -3080,10 +3128,12 @@ public class TList extends AbstractList implements List, RandomAccess,
 					expectedModCount = modCount;
 				}
 
+				@Override
 				public final boolean hasPrevious() {
 					return prev != null;
 				}
 
+				@Override
 				public final Object next() throws NoSuchElementException {
 
 					/*
@@ -3115,10 +3165,12 @@ public class TList extends AbstractList implements List, RandomAccess,
 					}
 				}
 
+				@Override
 				public final int nextIndex() {
 					return index;
 				}
 
+				@Override
 				public final Object previous() throws NoSuchElementException {
 
 					/*
@@ -3150,10 +3202,12 @@ public class TList extends AbstractList implements List, RandomAccess,
 					}
 				}
 
+				@Override
 				public final int previousIndex() {
 					return index - 1;
 				}
 
+				@Override
 				public final void remove() throws IllegalStateException {
 
 					if ((ncall == false) && (pcall == false))
@@ -3191,10 +3245,12 @@ public class TList extends AbstractList implements List, RandomAccess,
 					}
 				}
 
+				@Override
 				public final boolean hasNext() {
 					return curr != null;
 				}
 
+				@Override
 				public final void add(Object o) {
 					if (modCount != expectedModCount)
 						throw new ConcurrentModificationException();
@@ -3223,6 +3279,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 					}
 				}
 
+				@Override
 				public final void set(Object o) throws IllegalStateException {
 
 					if ((ncall == false) && (pcall == false))
@@ -3244,6 +3301,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		/**
 		 *  
 		 */
+		@Override
 		public Object remove(int index) throws IndexOutOfBoundsException {
 
 			if (index < 0)
@@ -3282,17 +3340,19 @@ public class TList extends AbstractList implements List, RandomAccess,
 			}
 		}
 
-		private Object removeFirst() {
-			return remove(0);
-		}
-
-		private Object removeLast() {
-			return remove(size - 1);
-		}
+		// Java 21 incompatibility
+		//		private Object removeFirst() {
+		//			return remove(0);
+		//		}
+		//
+		//		private Object removeLast() {
+		//			return remove(size - 1);
+		//		}
 
 		/*
 		 *  
 		 */
+		@Override
 		public boolean remove(Object o) {
 			Iterator iter = this.iterator();
 			boolean changed = false;
@@ -3321,6 +3381,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		/**
 		 *  
 		 */
+		@Override
 		public boolean removeAll(Collection c) throws NullPointerException {
 
 			if (c == null)
@@ -3340,6 +3401,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		/**
 		 *  
 		 */
+		@Override
 		public boolean retainAll(Collection c) throws NullPointerException {
 			if (c == null)
 				throw new NullPointerException();
@@ -3357,6 +3419,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		/*
 		 *  
 		 */
+		@Override
 		public Object set(int index, Object o) throws IndexOutOfBoundsException {
 
 			if (index < 0 || index >= size)
@@ -3386,6 +3449,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		/*
 		 *  
 		 */
+		@Override
 		public int size() {
 
 			if (list instanceof SubTList) {
@@ -3400,6 +3464,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		/**
 		 *  
 		 */
+		@Override
 		public List subList(int fromIndex, int toIndex) {
 			return new SubTList(this, fromIndex, toIndex);
 		}
@@ -3407,6 +3472,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		/**
 		 *  
 		 */
+		@Override
 		public Object[] toArray() {
 			int s = size;
 			Object[] o = new Object[s];
@@ -3422,6 +3488,7 @@ public class TList extends AbstractList implements List, RandomAccess,
 		/**
 		 *  
 		 */
+		@Override
 		public Object[] toArray(Object[] o) throws NullPointerException {
 			if (o == null)
 				throw new NullPointerException();

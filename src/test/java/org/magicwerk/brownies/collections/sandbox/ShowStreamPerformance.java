@@ -49,9 +49,9 @@ public class ShowStreamPerformance {
 	}
 
 	static void run() {
-		runJVisualVmCountIfStreams();
+		//runJVisualVmCountIfStreams();
 		//PerformanceCountIfJmhTest.run();
-		//testPeformanceIterateJmhTest();
+		testPeformanceIterateJmhTest();
 		//testPeformanceIterateJmhTest();
 		//testPerformanceFilterMapJmhTest();
 		//testListIterator();
@@ -523,20 +523,27 @@ public class ShowStreamPerformance {
 	 * This test uses only code present in this class and the JDK, so it can easily be run with a different JDK. 
 	 */
 	static void testPeformanceIterateJmhTest() {
-		//testPeformanceIterateJmhTestRun();
-		testPeformanceIterateJmhTestShow();
+		testPeformanceIterateJmhTestRun();
+		//testPeformanceIterateJmhTestShow();
 	}
 
 	static void testPeformanceIterateJmhTestRun() {
 		//testPeformanceIterateJmhTestRun(JavaVersion.JAVA_8);
-		testPeformanceIterateJmhTestRun(JavaVersion.JAVA_11);
+		//testPeformanceIterateJmhTestRun(JavaVersion.JAVA_11);
 		//testPeformanceIterateJmhTestRun(JavaVersion.JAVA_17);
+		testPeformanceIterateJmhTestRun(JavaVersion.JAVA_21);
 	}
 
 	static void testPeformanceIterateJmhTestRun(JavaVersion jv) {
 		Options opts = new Options();
 		opts.includeClass(PerformanceIterateJmhTest.class);
-		opts.setUseGcProfiler(true);
+
+		boolean profileGc = true;
+		if (profileGc) {
+			opts.setWarmupIterations(3);
+			opts.setMeasurementIterations(1);
+			opts.setUseGcProfiler(true);
+		}
 
 		String file = StringFormatter.format("output/performance-iter-java{}.json", jv);
 		opts.setJavaVersion(jv);
@@ -572,8 +579,8 @@ public class ShowStreamPerformance {
 	@State(Scope.Benchmark)
 	public static class PerformanceIterateJmhTest {
 
-		@Param({ "0", "1", "10", "100", "1000" })
-		//@Param({ "1" })
+		//@Param({ "0", "1", "10", "100", "1000" })
+		@Param({ "1" })
 		public static int SIZE;
 
 		@State(Scope.Benchmark)
@@ -582,7 +589,7 @@ public class ShowStreamPerformance {
 			Collection<Integer> coll = new HashSet<>(list);
 		}
 
-		//@Benchmark
+		@Benchmark
 		public Object test_Collection_Iterable(MyState state) {
 			int count = 0;
 			for (int n : state.coll) {
@@ -593,7 +600,7 @@ public class ShowStreamPerformance {
 			return count;
 		}
 
-		//@Benchmark
+		@Benchmark
 		public Object test_Collection_Iterator(MyState state) {
 			int count = 0;
 			for (Iterator<Integer> iter = state.coll.iterator(); iter.hasNext();) {
@@ -605,7 +612,7 @@ public class ShowStreamPerformance {
 			return count;
 		}
 
-		//@Benchmark
+		@Benchmark
 		public Object test_Collection_ForEach(MyState state) {
 			int[] count = new int[1];
 			state.coll.forEach(n -> {
@@ -616,7 +623,7 @@ public class ShowStreamPerformance {
 			return count[0];
 		}
 
-		//@Benchmark
+		@Benchmark
 		public Object test_Collection_Stream(MyState state) {
 			return (int) state.coll.stream().filter(n -> n % 2 == 0).count();
 		}
@@ -626,7 +633,7 @@ public class ShowStreamPerformance {
 			return (int) state.coll.parallelStream().filter(n -> n % 2 == 0).count();
 		}
 
-		//@Benchmark
+		@Benchmark
 		public Object test_List_Loop(MyState state) {
 			int count = 0;
 			for (int i = 0; i < state.list.size(); i++) {
