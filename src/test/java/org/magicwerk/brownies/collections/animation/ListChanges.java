@@ -4,13 +4,13 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 
-import org.magicwerk.brownies.core.reflect.ReflectTools;
-import org.magicwerk.brownies.core.strings.StringFormatter;
 import org.magicwerk.brownies.collections.GapList;
-import org.magicwerk.brownies.core.ArrayTools;
-import org.magicwerk.brownies.core.CheckTools;
+import org.magicwerk.brownies.core.CheckTools.Check;
+import org.magicwerk.brownies.core.CheckTools.MultiPredicate.Mode;
 import org.magicwerk.brownies.core.CollectionTools;
 import org.magicwerk.brownies.core.ObjectTools;
+import org.magicwerk.brownies.core.function.Predicates;
+import org.magicwerk.brownies.core.strings.StringFormatter;
 
 public class ListChanges {
 
@@ -110,7 +110,6 @@ public class ListChanges {
 
 	// Fields
 
-
 	Operation operation;
 	List<Change> changes = GapList.create();
 
@@ -162,12 +161,12 @@ public class ListChanges {
 		int oldCapacity = ArrayListModel.getArrayListCapacity(oldList);
 		int newCapacity = ArrayListModel.getArrayListCapacity(newList);
 		if (newCapacity != oldCapacity) {
-			changes.add(new CapacityChange(newCapacity-oldCapacity));
+			changes.add(new CapacityChange(newCapacity - oldCapacity));
 		}
 
 		// Remove
 		List<T> removed = CollectionTools.minus(oldList, newList);
-		for (T elem: removed) {
+		for (T elem : removed) {
 			int index = oldList.indexOf(elem);
 			changes.add(new RemoveChange(index));
 		}
@@ -175,7 +174,7 @@ public class ListChanges {
 		// Move
 		// TODO
 		List<T> intersect = GapList.create(CollectionTools.intersect(new LinkedHashSet(oldList), new LinkedHashSet(newList)));
-		for (T elem: intersect) {
+		for (T elem : intersect) {
 			int oldIndex = oldList.indexOf(elem);
 			int newIndex = newList.indexOf(elem);
 			if (oldIndex != newIndex) {
@@ -185,12 +184,12 @@ public class ListChanges {
 
 		// Add
 		List<T> added = CollectionTools.minus(newList, oldList);
-		for (T elem: added) {
+		for (T elem : added) {
 			int index = newList.indexOf(elem);
 			changes.add(new AddChange(index, elem));
 		}
 
-		CheckTools.checkOneTrue(!removed.isEmpty(), !added.isEmpty());
+		Check.of(Mode.ONE, Predicates.is(true)).check(!removed.isEmpty(), !added.isEmpty());
 		operation = (removed.isEmpty()) ? Operation.ADD : Operation.REMOVE;
 	}
 
@@ -202,12 +201,12 @@ public class ListChanges {
 		int oldCapacity = GapListModel.getGapListCapacity(oldList);
 		int newCapacity = GapListModel.getGapListCapacity(newList);
 		if (newCapacity != oldCapacity) {
-			changes.add(new CapacityChange(newCapacity-oldCapacity));
+			changes.add(new CapacityChange(newCapacity - oldCapacity));
 		}
 
 		// Remove
 		List<T> removed = CollectionTools.minus(oldList, newList);
-		for (T elem: removed) {
+		for (T elem : removed) {
 			int index = indexOf(oldValues, elem);
 			int logIndex = oldList.indexOf(elem);
 			changes.add(new RemoveChange(index).setLogIndex(logIndex));
@@ -216,7 +215,7 @@ public class ListChanges {
 		// Move
 		// TODO
 		List<T> intersect = GapList.create(CollectionTools.intersect(new LinkedHashSet(oldList), new LinkedHashSet(newList)));
-		for (T elem: intersect) {
+		for (T elem : intersect) {
 			int oldIndex = indexOf(oldValues, elem);
 			int newIndex = indexOf(newValues, elem);
 			if (oldIndex != newIndex) {
@@ -226,18 +225,18 @@ public class ListChanges {
 
 		// Add
 		List<T> added = CollectionTools.minus(newList, oldList);
-		for (T elem: added) {
+		for (T elem : added) {
 			int index = indexOf(newValues, elem);
 			int logIndex = newList.indexOf(elem);
 			changes.add(new AddChange(index, elem).setLogIndex(logIndex));
 		}
 
-		CheckTools.checkOneTrue(!removed.isEmpty(), !added.isEmpty());
+		Check.of(Mode.ONE, Predicates.is(true)).check(!removed.isEmpty(), !added.isEmpty());
 		operation = (removed.isEmpty()) ? Operation.ADD : Operation.REMOVE;
 	}
-	
+
 	static <T> int indexOf(T[] values, T value) {
-		for (int i=0; i<values.length; i++) {
+		for (int i = 0; i < values.length; i++) {
 			if (ObjectTools.equals(values[i], value)) {
 				return i;
 			}
