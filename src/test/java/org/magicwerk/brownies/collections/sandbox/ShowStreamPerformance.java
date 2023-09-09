@@ -545,7 +545,7 @@ public class ShowStreamPerformance {
 			opts.setUseGcProfiler(true);
 		}
 
-		String file = StringFormatter.format("output/performance-iter-java{}.json", jv);
+		FilePath file = FilePath.of(StringFormatter.format("output/performance-iter-java{}.json", jv));
 		opts.setJavaVersion(jv);
 		opts.setResultFile(file);
 
