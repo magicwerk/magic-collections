@@ -8,7 +8,7 @@ import org.magicwerk.brownies.collections.GapList;
 import org.magicwerk.brownies.collections.IList;
 import org.magicwerk.brownies.core.files.FilePath;
 import org.magicwerk.brownies.core.logback.LogbackTools;
-import org.magicwerk.brownies.test.JitWatchTool;
+import org.magicwerk.brownies.test.jvm.JitWatchTool;
 import org.magicwerk.brownies.tools.runner.JavaRunner;
 import org.slf4j.Logger;
 
