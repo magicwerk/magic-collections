@@ -24,9 +24,9 @@ import org.magicwerk.brownies.core.files.FilePath;
 import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.magicwerk.brownies.core.memory.MemoryTools;
 import org.magicwerk.brownies.core.strings.StringFormatter;
+import org.magicwerk.brownies.tools.dev.jvm.JavaEnvironment.JavaVersion;
 import org.magicwerk.brownies.tools.dev.jvm.JmhReporter;
 import org.magicwerk.brownies.tools.dev.jvm.JmhRunner;
-import org.magicwerk.brownies.tools.dev.jvm.JavaEnvironment.JavaVersion;
 import org.magicwerk.brownies.tools.dev.jvm.JmhRunner.Options;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.Param;
@@ -523,15 +523,15 @@ public class ShowStreamPerformance {
 	 * This test uses only code present in this class and the JDK, so it can easily be run with a different JDK. 
 	 */
 	static void testPeformanceIterateJmhTest() {
-		testPeformanceIterateJmhTestRun();
-		//testPeformanceIterateJmhTestShow();
+		//testPeformanceIterateJmhTestRun();
+		testPeformanceIterateJmhTestShow();
 	}
 
 	static void testPeformanceIterateJmhTestRun() {
 		//testPeformanceIterateJmhTestRun(JavaVersion.JAVA_8);
-		//testPeformanceIterateJmhTestRun(JavaVersion.JAVA_11);
+		testPeformanceIterateJmhTestRun(JavaVersion.JAVA_11);
 		//testPeformanceIterateJmhTestRun(JavaVersion.JAVA_17);
-		testPeformanceIterateJmhTestRun(JavaVersion.JAVA_21);
+		//testPeformanceIterateJmhTestRun(JavaVersion.JAVA_21);
 	}
 
 	static void testPeformanceIterateJmhTestRun(JavaVersion jv) {
@@ -567,6 +567,11 @@ public class ShowStreamPerformance {
 
 		JmhReporter sb = new JmhReporter();
 		sb.setFiles(files);
+		sb.setConfigHtmlChartCreator(hcc -> {
+			hcc.setAddPercentageDiff(true);
+			hcc.setAddPercentageDiffRound(2);
+		});
+
 		//sb.showTables();
 		sb.showCharts();
 	}
