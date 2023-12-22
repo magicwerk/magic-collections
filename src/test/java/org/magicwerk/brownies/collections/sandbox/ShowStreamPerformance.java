@@ -7,6 +7,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.Map;
+import java.util.TreeSet;
 import java.util.function.BiConsumer;
 import java.util.function.BinaryOperator;
 import java.util.function.Function;
@@ -14,6 +15,7 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import org.magictest.client.Report;
 import org.magicwerk.brownies.collections.GapList;
 import org.magicwerk.brownies.collections.ICollectionTools;
 import org.magicwerk.brownies.collections.IList;
@@ -23,15 +25,20 @@ import org.magicwerk.brownies.core.CollectionTools;
 import org.magicwerk.brownies.core.files.FilePath;
 import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.magicwerk.brownies.core.memory.MemoryTools;
+import org.magicwerk.brownies.core.objects.Tuple;
 import org.magicwerk.brownies.core.strings.StringFormatter;
+import org.magicwerk.brownies.tools.dev.jvm.HeapObserver;
 import org.magicwerk.brownies.tools.dev.jvm.JavaEnvironment.JavaVersion;
 import org.magicwerk.brownies.tools.dev.jvm.JmhReporter;
 import org.magicwerk.brownies.tools.dev.jvm.JmhRunner;
 import org.magicwerk.brownies.tools.dev.jvm.JmhRunner.Options;
 import org.openjdk.jmh.annotations.Benchmark;
+import org.openjdk.jmh.annotations.Level;
 import org.openjdk.jmh.annotations.Param;
 import org.openjdk.jmh.annotations.Scope;
+import org.openjdk.jmh.annotations.Setup;
 import org.openjdk.jmh.annotations.State;
+import org.openjdk.jmh.annotations.TearDown;
 import org.openjdk.jmh.runner.RunnerException;
 import org.slf4j.Logger;
 
@@ -52,7 +59,6 @@ public class ShowStreamPerformance {
 		//runJVisualVmCountIfStreams();
 		//PerformanceCountIfJmhTest.run();
 		testPeformanceIterateJmhTest();
-		//testPeformanceIterateJmhTest();
 		//testPerformanceFilterMapJmhTest();
 		//testListIterator();
 		//testPipe();
@@ -523,15 +529,15 @@ public class ShowStreamPerformance {
 	 * This test uses only code present in this class and the JDK, so it can easily be run with a different JDK. 
 	 */
 	static void testPeformanceIterateJmhTest() {
-		//testPeformanceIterateJmhTestRun();
-		testPeformanceIterateJmhTestShow();
+		testPeformanceIterateJmhTestRun();
+		//testPeformanceIterateJmhTestShow();
 	}
 
 	static void testPeformanceIterateJmhTestRun() {
 		//testPeformanceIterateJmhTestRun(JavaVersion.JAVA_8);
-		testPeformanceIterateJmhTestRun(JavaVersion.JAVA_11);
+		//testPeformanceIterateJmhTestRun(JavaVersion.JAVA_11);
 		//testPeformanceIterateJmhTestRun(JavaVersion.JAVA_17);
-		//testPeformanceIterateJmhTestRun(JavaVersion.JAVA_21);
+		testPeformanceIterateJmhTestRun(JavaVersion.JAVA_21);
 	}
 
 	static void testPeformanceIterateJmhTestRun(JavaVersion jv) {
@@ -579,119 +585,143 @@ public class ShowStreamPerformance {
 	/**
 	 * Show performance of iteration for:
 	 * - collection: for-each-loop, collection.forEach, collection.stream, collection.parallelStream
-	 * - collection: for-index-loop, for-each-loop, list.forEach, list.stream, list.parallelStream.
+	 * - list: for-index-loop, for-each-loop, list.forEach, list.stream, list.parallelStream.
 	 */
 	@State(Scope.Benchmark)
 	public static class PerformanceIterateJmhTest {
 
 		//@Param({ "0", "1", "10", "100", "1000" })
-		@Param({ "1" })
+		@Param({ "1000" })
 		public static int SIZE;
 
 		@State(Scope.Benchmark)
 		public static class MyState {
-			List<Integer> list = IntStream.range(1, SIZE).boxed().collect(Collectors.toList());
-			Collection<Integer> coll = new HashSet<>(list);
+			List<String> list = IntStream.range(1, SIZE).boxed().map(String::valueOf).collect(Collectors.toList());
+			Collection<String> coll = new HashSet<>(list);
+			Collection<String> treeSet = new TreeSet<>(list);
+
+			HeapObserver heapObserver = new HeapObserver().setLive(false).setHprofFile(FilePath.of("output/HeapObserverTest.hprof"));
+			int iteration;
+
+			@Setup(Level.Iteration)
+			public void setupTrial() {
+				//if (iteration == 9) {
+				LOG.info("setup");
+				heapObserver.start();
+				//}
+			}
+
+			@TearDown(Level.Iteration)
+			public void tearDown() {
+				//if (iteration++ == 9) {
+				LOG.info("tearDown");
+				heapObserver.stop();
+				//}
+			}
+
+			@TearDown(Level.Trial)
+			public void tearDownTrial() {
+				Report.printCapture("tearDownTrial");
+				IList<Tuple<Integer, String>> list = heapObserver.getAllocatedInstances();
+				LOG.info("{}", list);
+			}
+
 		}
 
 		@Benchmark
-		public Object test_Collection_Iterable(MyState state) {
+		public int test_Collection_Iterable(MyState state) {
 			int count = 0;
-			for (int n : state.coll) {
-				if (n % 2 == 0) {
-					count++;
-				}
+			for (String s : state.coll) {
+				count += s.length();
 			}
 			return count;
 		}
 
-		@Benchmark
-		public Object test_Collection_Iterator(MyState state) {
+		//@Benchmark
+		public int test_Collection_Iterator(MyState state) {
 			int count = 0;
-			for (Iterator<Integer> iter = state.coll.iterator(); iter.hasNext();) {
-				int n = iter.next();
-				if (n % 2 == 0) {
-					count++;
-				}
+			for (Iterator<String> iter = state.coll.iterator(); iter.hasNext();) {
+				String s = iter.next();
+				count += s.length();
 			}
 			return count;
 		}
 
-		@Benchmark
-		public Object test_Collection_ForEach(MyState state) {
+		//@Benchmark
+		public int test_TreeSet_Iterator(MyState state) {
+			int count = 0;
+			for (Iterator<String> iter = state.treeSet.iterator(); iter.hasNext();) {
+				String s = iter.next();
+				count += s.length();
+			}
+			return count;
+		}
+
+		//@Benchmark
+		public int test_Collection_ForEach(MyState state) {
 			int[] count = new int[1];
-			state.coll.forEach(n -> {
-				if (n % 2 == 0) {
-					count[0]++;
-				}
+			state.coll.forEach(s -> {
+				count[0] += s.length();
 			});
 			return count[0];
 		}
 
-		@Benchmark
-		public Object test_Collection_Stream(MyState state) {
-			return (int) state.coll.stream().filter(n -> n % 2 == 0).count();
+		//@Benchmark
+		public int test_Collection_Stream(MyState state) {
+			return (int) state.coll.stream().filter(n -> n.length() > 1).count();
 		}
 
 		//@Benchmark
-		public Object test_Collection_ParallelStream(MyState state) {
-			return (int) state.coll.parallelStream().filter(n -> n % 2 == 0).count();
+		public int test_Collection_ParallelStream(MyState state) {
+			return (int) state.coll.parallelStream().filter(n -> n.length() > 1).count();
 		}
 
-		@Benchmark
-		public Object test_List_Loop(MyState state) {
+		//@Benchmark
+		public int test_List_Loop(MyState state) {
 			int count = 0;
 			for (int i = 0; i < state.list.size(); i++) {
-				int n = state.list.get(i);
-				if (n % 2 == 0) {
-					count++;
-				}
+				String n = state.list.get(i);
+				count += n.length();
 			}
 			return count;
 		}
 
 		//@Benchmark
-		public Object test_List_Iterable(MyState state) {
+		public int test_List_Iterable(MyState state) {
 			int count = 0;
-			for (int n : state.list) {
-				if (n % 2 == 0) {
-					count++;
-				}
+			for (String n : state.list) {
+				count += n.length();
 			}
 			return count;
 		}
 
 		//@Benchmark
-		public Object test_List_Iterator(MyState state) {
+		public int test_List_Iterator(MyState state) {
 			int count = 0;
-			for (Iterator<Integer> iter = state.list.iterator(); iter.hasNext();) {
-				int n = iter.next();
-				if (n % 2 == 0) {
-					count++;
-				}
+			for (Iterator<String> iter = state.list.iterator(); iter.hasNext();) {
+				String n = iter.next();
+				count += n.length();
 			}
 			return count;
 		}
 
-		@Benchmark
-		public Object test_List_ForEach(MyState state) {
+		//@Benchmark
+		public int test_List_ForEach(MyState state) {
 			int[] count = new int[1];
 			state.list.forEach(n -> {
-				if (n % 2 == 0) {
-					count[0]++;
-				}
+				count[0] += n.length();
 			});
 			return count[0];
 		}
 
-		@Benchmark
-		public Object test_List_Stream(MyState state) {
-			return (int) state.list.stream().filter(n -> n % 2 == 0).count();
+		//@Benchmark
+		public int test_List_Stream(MyState state) {
+			return (int) state.list.stream().filter(n -> n.length() > 1).count();
 		}
 
 		//@Benchmark
-		public Object test_List_ParallelStream(MyState state) {
-			return (int) state.list.parallelStream().filter(n -> n % 2 == 0).count();
+		public int test_List_ParallelStream(MyState state) {
+			return (int) state.list.parallelStream().filter(n -> n.length() > 1).count();
 		}
 	}
 
