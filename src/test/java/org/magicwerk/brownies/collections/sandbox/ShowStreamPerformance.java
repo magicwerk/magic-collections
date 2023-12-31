@@ -15,17 +15,16 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import org.magictest.client.Report;
 import org.magicwerk.brownies.collections.GapList;
 import org.magicwerk.brownies.collections.ICollectionTools;
 import org.magicwerk.brownies.collections.IList;
 import org.magicwerk.brownies.collections.helper.GapLists;
 import org.magicwerk.brownies.core.CheckTools;
 import org.magicwerk.brownies.core.CollectionTools;
+import org.magicwerk.brownies.core.collections.PivotTableCreator;
 import org.magicwerk.brownies.core.files.FilePath;
 import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.magicwerk.brownies.core.memory.MemoryTools;
-import org.magicwerk.brownies.core.objects.Tuple;
 import org.magicwerk.brownies.core.strings.StringFormatter;
 import org.magicwerk.brownies.tools.dev.jvm.HeapObserver;
 import org.magicwerk.brownies.tools.dev.jvm.JavaEnvironment.JavaVersion;
@@ -431,7 +430,7 @@ public class ShowStreamPerformance {
 			opts.setWarmupIterations(10);
 			opts.setMeasurementIterations(10);
 
-			opts.setJavaVersion(JavaVersion.JAVA_8);
+			opts.setJavaVersions(GapList.create(JavaVersion.JAVA_8));
 			//opts.setJavaVersion(JavaVersion.JAVA_11);
 			//opts.setJavaVersion(JavaVersion.JAVA_17);
 
@@ -529,15 +528,15 @@ public class ShowStreamPerformance {
 	 * This test uses only code present in this class and the JDK, so it can easily be run with a different JDK. 
 	 */
 	static void testPeformanceIterateJmhTest() {
-		testPeformanceIterateJmhTestRun();
-		//testPeformanceIterateJmhTestShow();
+		//testPeformanceIterateJmhTestRun();
+		testPeformanceIterateJmhTestShow();
 	}
 
 	static void testPeformanceIterateJmhTestRun() {
-		//testPeformanceIterateJmhTestRun(JavaVersion.JAVA_8);
-		//testPeformanceIterateJmhTestRun(JavaVersion.JAVA_11);
+		testPeformanceIterateJmhTestRun(JavaVersion.JAVA_8);
+		testPeformanceIterateJmhTestRun(JavaVersion.JAVA_11);
 		//testPeformanceIterateJmhTestRun(JavaVersion.JAVA_17);
-		testPeformanceIterateJmhTestRun(JavaVersion.JAVA_21);
+		//testPeformanceIterateJmhTestRun(JavaVersion.JAVA_21);
 	}
 
 	static void testPeformanceIterateJmhTestRun(JavaVersion jv) {
@@ -552,7 +551,7 @@ public class ShowStreamPerformance {
 		}
 
 		FilePath file = FilePath.of(StringFormatter.format("output/performance-iter-java{}.json", jv));
-		opts.setJavaVersion(jv);
+		opts.setJavaVersions(GapList.create(jv));
 		opts.setResultFile(file);
 
 		Map<String, String> jmhParams = CollectionTools.createHashMap("java", jv.getName());
@@ -572,14 +571,26 @@ public class ShowStreamPerformance {
 		);
 
 		JmhReporter sb = new JmhReporter();
+		sb.setShowSecondaryMetrics(true);
+		sb.setClassifierKey("java");
 		sb.setFiles(files);
 		sb.setConfigHtmlChartCreator(hcc -> {
-			hcc.setAddPercentageDiff(true);
+			//hcc.setAddPercentageDiff(true);
 			hcc.setAddPercentageDiffRound(2);
 		});
 
 		//sb.showTables();
-		sb.showCharts();
+		//sb.showCharts();
+
+		PivotTableCreator ptc = new PivotTableCreator()
+				.setColKeys(GapList.create(JmhReporter.COL_Metric, "java"))
+				.setRowKeys(GapList.create("SIZE", JmhReporter.COL_Benchmark))
+				.setCellKeys(GapList.create(JmhReporter.COL_Score))
+				.setAddTitleRows(true);
+		//.setAddFactorCol(true).setAddFactorRow(true)
+		//.setFactorFormatter(new PercentFormatter<Number>(PercentType.Percent, false, 1));
+		sb.showPivotTable(ptc);
+
 	}
 
 	/**
@@ -591,7 +602,7 @@ public class ShowStreamPerformance {
 	public static class PerformanceIterateJmhTest {
 
 		//@Param({ "0", "1", "10", "100", "1000" })
-		@Param({ "1000" })
+		@Param({ "10", "1000" })
 		public static int SIZE;
 
 		@State(Scope.Benchmark)
@@ -606,24 +617,24 @@ public class ShowStreamPerformance {
 			@Setup(Level.Iteration)
 			public void setupTrial() {
 				//if (iteration == 9) {
-				LOG.info("setup");
-				heapObserver.start();
+				//LOG.info("setup");
+				//heapObserver.start();
 				//}
 			}
 
 			@TearDown(Level.Iteration)
 			public void tearDown() {
 				//if (iteration++ == 9) {
-				LOG.info("tearDown");
-				heapObserver.stop();
+				//LOG.info("tearDown");
+				//heapObserver.stop();
 				//}
 			}
 
 			@TearDown(Level.Trial)
 			public void tearDownTrial() {
-				Report.printCapture("tearDownTrial");
-				IList<Tuple<Integer, String>> list = heapObserver.getAllocatedInstances();
-				LOG.info("{}", list);
+				//LOG.info("tearDownTrial");
+				//IList<Tuple<Integer, String>> list = heapObserver.getAllocatedInstances();
+				//LOG.info("{}", list);
 			}
 
 		}
@@ -637,7 +648,7 @@ public class ShowStreamPerformance {
 			return count;
 		}
 
-		//@Benchmark
+		@Benchmark
 		public int test_Collection_Iterator(MyState state) {
 			int count = 0;
 			for (Iterator<String> iter = state.coll.iterator(); iter.hasNext();) {
