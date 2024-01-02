@@ -25,6 +25,7 @@ import org.magicwerk.brownies.core.collections.PivotTableCreator;
 import org.magicwerk.brownies.core.files.FilePath;
 import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.magicwerk.brownies.core.memory.MemoryTools;
+import org.magicwerk.brownies.core.objects.Tuple;
 import org.magicwerk.brownies.core.strings.StringFormatter;
 import org.magicwerk.brownies.tools.dev.jvm.HeapObserver;
 import org.magicwerk.brownies.tools.dev.jvm.JavaEnvironment.JavaVersion;
@@ -734,6 +735,79 @@ public class ShowStreamPerformance {
 		public int test_List_ParallelStream(MyState state) {
 			return (int) state.list.parallelStream().filter(n -> n.length() > 1).count();
 		}
+	}
+
+	/**
+	 * Benchmarks show strange behavior for iteration:
+	 * - if iterating over a set with size 100, no memory allocation is needed
+	 * - if iterating over a set with size 1000, for each iteration an instance of java.util.HashMap$KeyIterator is allocated
+	 */
+	@State(Scope.Benchmark)
+	public static class IterateCollectionStrange {
+
+		@State(Scope.Benchmark)
+		public static class MyState {
+			Collection<String> set100 = new HashSet<>();
+			Collection<String> set1000 = new HashSet<>();
+
+			public MyState() {
+				for (int i = 0; i < 100; i++) {
+					set100.add(String.valueOf(i));
+				}
+				for (int i = 0; i < 1000; i++) {
+					set1000.add(String.valueOf(i));
+				}
+			}
+		}
+
+		@State(Scope.Benchmark)
+		public static class HeapObserverState {
+			boolean observe = false;
+			HeapObserver heapObserver = new HeapObserver().setLive(false).setHprofFile(FilePath.of("output/HeapObserverTest.hprof"));
+
+			@Setup(Level.Iteration)
+			public void setupTrial() {
+				if (observe) {
+					heapObserver.start();
+				}
+			}
+
+			@TearDown(Level.Iteration)
+			public void tearDown() {
+				if (observe) {
+					heapObserver.stop();
+				}
+			}
+
+			@TearDown(Level.Trial)
+			public void tearDownTrial() {
+				if (observe) {
+					IList<Tuple<Integer, String>> list = heapObserver.getAllocatedInstances();
+					LOG.info("\n{}\n", list);
+				}
+			}
+		}
+
+		@Benchmark
+		public int test_Set_100_Iterator(MyState state, HeapObserverState hos) {
+			int count = 0;
+			for (Iterator<String> iter = state.set100.iterator(); iter.hasNext();) {
+				String s = iter.next();
+				count += s.length();
+			}
+			return count;
+		}
+
+		@Benchmark
+		public int test_Set_1000_Iterator(MyState state, HeapObserverState hos) {
+			int count = 0;
+			for (Iterator<String> iter = state.set1000.iterator(); iter.hasNext();) {
+				String s = iter.next();
+				count += s.length();
+			}
+			return count;
+		}
+
 	}
 
 	//
