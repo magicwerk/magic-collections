@@ -27,8 +27,9 @@ import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.magicwerk.brownies.core.memory.MemoryTools;
 import org.magicwerk.brownies.core.objects.Tuple;
 import org.magicwerk.brownies.core.strings.StringFormatter;
+import org.magicwerk.brownies.test.JavaEnvironment.JavaVersion;
+import org.magicwerk.brownies.test.TestTools;
 import org.magicwerk.brownies.tools.dev.jvm.HeapObserver;
-import org.magicwerk.brownies.tools.dev.jvm.JavaEnvironment.JavaVersion;
 import org.magicwerk.brownies.tools.dev.jvm.JmhReporter;
 import org.magicwerk.brownies.tools.dev.jvm.JmhRunner;
 import org.magicwerk.brownies.tools.dev.jvm.JmhRunner.Options;
@@ -431,7 +432,7 @@ public class ShowStreamPerformance {
 			opts.setWarmupIterations(10);
 			opts.setMeasurementIterations(10);
 
-			opts.setJavaVersions(GapList.create(JavaVersion.JAVA_8));
+			opts.setJavaVersions(GapList.create(TestTools.createJdkTools(JavaVersion.JAVA_8)));
 			//opts.setJavaVersion(JavaVersion.JAVA_11);
 			//opts.setJavaVersion(JavaVersion.JAVA_17);
 
@@ -552,7 +553,7 @@ public class ShowStreamPerformance {
 		}
 
 		FilePath file = FilePath.of(StringFormatter.format("output/performance-iter-java{}.json", jv));
-		opts.setJavaVersions(GapList.create(jv));
+		opts.setJavaVersions(GapList.create(TestTools.createJdkTools(jv)));
 		opts.setResultFile(file);
 
 		Map<String, String> jmhParams = CollectionTools.createHashMap("java", jv.getName());
