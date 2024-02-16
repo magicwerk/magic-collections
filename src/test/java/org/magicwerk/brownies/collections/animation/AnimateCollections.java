@@ -12,7 +12,7 @@ import org.magicwerk.brownies.core.CheckTools;
 import org.magicwerk.brownies.core.StringTools;
 import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.magicwerk.brownies.core.reflect.ReflectTools;
-import org.magicwerk.brownies.fx.FxTools;
+import org.magicwerk.brownies.swt.fx.FxTools;
 
 import com.melloware.jintellitype.HotkeyListener;
 import com.melloware.jintellitype.IntellitypeListener;
