@@ -24,11 +24,11 @@ import org.magicwerk.brownies.core.CollectionTools;
 import org.magicwerk.brownies.core.collections.PivotTableCreator;
 import org.magicwerk.brownies.core.files.FilePath;
 import org.magicwerk.brownies.core.logback.LogbackTools;
-import org.magicwerk.brownies.core.objects.Tuple;
 import org.magicwerk.brownies.core.strings.StringFormatter;
 import org.magicwerk.brownies.test.JavaEnvironment.JavaVersion;
 import org.magicwerk.brownies.test.TestTools;
 import org.magicwerk.brownies.tools.dev.jvm.HeapObserver;
+import org.magicwerk.brownies.tools.dev.jvm.HeapObserverState;
 import org.magicwerk.brownies.tools.dev.jvm.JmhReporter;
 import org.magicwerk.brownies.tools.dev.jvm.JmhRunner;
 import org.magicwerk.brownies.tools.dev.jvm.JmhRunner.Options;
@@ -757,34 +757,6 @@ public class ShowStreamPerformance {
 				}
 				for (int i = 0; i < 1000; i++) {
 					set1000.add(String.valueOf(i));
-				}
-			}
-		}
-
-		@State(Scope.Benchmark)
-		public static class HeapObserverState {
-			boolean observe = false;
-			HeapObserver heapObserver = new HeapObserver().setLive(false).setHprofFile(FilePath.of("output/HeapObserverTest.hprof"));
-
-			@Setup(Level.Iteration)
-			public void setupTrial() {
-				if (observe) {
-					heapObserver.start();
-				}
-			}
-
-			@TearDown(Level.Iteration)
-			public void tearDown() {
-				if (observe) {
-					heapObserver.stop();
-				}
-			}
-
-			@TearDown(Level.Trial)
-			public void tearDownTrial() {
-				if (observe) {
-					IList<Tuple<Integer, String>> list = heapObserver.getAllocatedInstances();
-					LOG.info("\n{}\n", list);
 				}
 			}
 		}
