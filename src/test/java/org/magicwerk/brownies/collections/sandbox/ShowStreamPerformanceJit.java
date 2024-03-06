@@ -15,6 +15,14 @@ import org.slf4j.Logger;
 
 /**
  * Run test with activated JIT log and open JITWatch to analyze it.
+ * <p>
+ * - Execute ShowStreamPerformanceJit:
+ * - - runTestWithJitLog() run test and write file jit.log
+ * - - runJitWatch() starts JITWatch properly configured classpath/sourcepath and reads jit.log
+ * - JITWatch: 
+ * - - Expand org.magicwerk.brownies.collections.sandbox.ShowStreamPerformanceJit$TestInline
+ * - - Select countIfStream() to show TriView
+ * - - Select Chain to show Compile Chaing
  */
 public class ShowStreamPerformanceJit {
 
