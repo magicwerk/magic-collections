@@ -1,4 +1,4 @@
-package org.magicwerk.brownies.collections;
+package org.magicwerk.brownies.collections.test;
 
 import java.lang.reflect.Executable;
 import java.util.ArrayList;
@@ -8,17 +8,19 @@ import java.util.List;
 import java.util.function.Consumer;
 
 import org.apache.commons.collections4.list.TreeList;
-import org.magicwerk.brownies.collections.TestFactories.ArrayListFactory;
-import org.magicwerk.brownies.collections.TestFactories.BigListFactory;
-import org.magicwerk.brownies.collections.TestFactories.CollectionFactory;
-import org.magicwerk.brownies.collections.TestFactories.Factory;
-import org.magicwerk.brownies.collections.TestFactories.FastTableFactory;
-import org.magicwerk.brownies.collections.TestFactories.GapListFactory;
-import org.magicwerk.brownies.collections.TestFactories.IntBigListFactory;
-import org.magicwerk.brownies.collections.TestFactories.LinkedListFactory;
-import org.magicwerk.brownies.collections.TestFactories.TreeListFactory;
+import org.magicwerk.brownies.collections.BigList;
+import org.magicwerk.brownies.collections.GapList;
 import org.magicwerk.brownies.collections.primitive.IntBigList;
 import org.magicwerk.brownies.collections.primitive.IntObjBigList;
+import org.magicwerk.brownies.collections.test.TestFactories.ArrayListFactory;
+import org.magicwerk.brownies.collections.test.TestFactories.BigListFactory;
+import org.magicwerk.brownies.collections.test.TestFactories.CollectionFactory;
+import org.magicwerk.brownies.collections.test.TestFactories.Factory;
+import org.magicwerk.brownies.collections.test.TestFactories.FastTableFactory;
+import org.magicwerk.brownies.collections.test.TestFactories.GapListFactory;
+import org.magicwerk.brownies.collections.test.TestFactories.IntBigListFactory;
+import org.magicwerk.brownies.collections.test.TestFactories.LinkedListFactory;
+import org.magicwerk.brownies.collections.test.TestFactories.TreeListFactory;
 import org.magicwerk.brownies.core.SystemTools;
 import org.magicwerk.brownies.core.TypeTools;
 import org.magicwerk.brownies.core.concurrent.ThreadTools;
@@ -135,7 +137,7 @@ public class BigListTestMemory {
 	}
 
 	static void testMemoryCopy() {
-		FastTableFactory f = new org.magicwerk.brownies.collections.TestFactories.FastTableFactory();
+		FastTableFactory f = new org.magicwerk.brownies.collections.test.TestFactories.FastTableFactory();
 		FastTable l1 = f.createSize(100000);
 		Collection l2 = f.copy(l1);
 		List<Object> l = GapList.create();

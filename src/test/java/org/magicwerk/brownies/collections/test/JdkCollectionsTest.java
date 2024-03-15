@@ -15,7 +15,7 @@
  *
  * $Id$
  */
-package org.magicwerk.brownies.collections;
+package org.magicwerk.brownies.collections.test;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -32,6 +32,7 @@ import java.util.TreeSet;
 
 import org.apache.commons.collections4.BidiMap;
 import org.apache.commons.collections4.bidimap.DualTreeBidiMap;
+import org.magicwerk.brownies.collections.TestHelper;
 import org.magicwerk.brownies.collections.TestHelper.ComparableName;
 import org.magicwerk.brownies.collections.TestHelper.Name;
 import org.magicwerk.brownies.collections.helper.NaturalComparator;

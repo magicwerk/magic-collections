@@ -1,4 +1,4 @@
-package org.magicwerk.brownies.collections;
+package org.magicwerk.brownies.collections.test;
 
 import java.util.Collection;
 import java.util.Deque;
@@ -6,20 +6,22 @@ import java.util.List;
 import java.util.Random;
 import java.util.stream.Collectors;
 
-import org.magicwerk.brownies.collections.PerformanceReport.RunInfo;
-import org.magicwerk.brownies.collections.TestFactories.ArrayListFactory;
-import org.magicwerk.brownies.collections.TestFactories.BigListFactory;
-import org.magicwerk.brownies.collections.TestFactories.CircularArrayListFactory;
-import org.magicwerk.brownies.collections.TestFactories.CollectionFactory;
-import org.magicwerk.brownies.collections.TestFactories.DualArrayDequeFactory;
-import org.magicwerk.brownies.collections.TestFactories.DualRootishArrayDequeFactory;
-import org.magicwerk.brownies.collections.TestFactories.FastTableFactory;
-import org.magicwerk.brownies.collections.TestFactories.GapListFactory;
-import org.magicwerk.brownies.collections.TestFactories.LinkedListFactory;
-import org.magicwerk.brownies.collections.TestFactories.RandomRandomContentFactory;
-import org.magicwerk.brownies.collections.TestFactories.RootishArrayStackFactory;
-import org.magicwerk.brownies.collections.TestFactories.TreeListFactory;
+import org.magicwerk.brownies.collections.GapList;
+import org.magicwerk.brownies.collections.IList;
 import org.magicwerk.brownies.collections.primitive.IIntList;
+import org.magicwerk.brownies.collections.test.PerformanceReport.RunInfo;
+import org.magicwerk.brownies.collections.test.TestFactories.ArrayListFactory;
+import org.magicwerk.brownies.collections.test.TestFactories.BigListFactory;
+import org.magicwerk.brownies.collections.test.TestFactories.CircularArrayListFactory;
+import org.magicwerk.brownies.collections.test.TestFactories.CollectionFactory;
+import org.magicwerk.brownies.collections.test.TestFactories.DualArrayDequeFactory;
+import org.magicwerk.brownies.collections.test.TestFactories.DualRootishArrayDequeFactory;
+import org.magicwerk.brownies.collections.test.TestFactories.FastTableFactory;
+import org.magicwerk.brownies.collections.test.TestFactories.GapListFactory;
+import org.magicwerk.brownies.collections.test.TestFactories.LinkedListFactory;
+import org.magicwerk.brownies.collections.test.TestFactories.RandomRandomContentFactory;
+import org.magicwerk.brownies.collections.test.TestFactories.RootishArrayStackFactory;
+import org.magicwerk.brownies.collections.test.TestFactories.TreeListFactory;
 import org.magicwerk.brownies.core.StringTools;
 import org.magicwerk.brownies.core.SystemTools;
 import org.magicwerk.brownies.core.logback.LogbackTools;
@@ -605,7 +607,7 @@ public class TestRuns {
 			Random r = getRandom();
 			Object elem = new Object();
 			GapList<Object> elems = new GapList(localOps);
-			elems.init(localOps, elem);
+			elems.initMult(localOps, elem);
 			for (int i = 0; i < numOps; i++) {
 				int pos = (i == 0) ? 0 : r.nextInt(list.size());
 				if (all) {
@@ -691,7 +693,7 @@ public class TestRuns {
 
 			elem = 0;
 			GapList<Integer> elems = GapList.create(localOps);
-			elems.init(localOps, 0);
+			elems.initMult(localOps, 0);
 			return this;
 		}
 

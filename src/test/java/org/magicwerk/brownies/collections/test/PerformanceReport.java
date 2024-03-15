@@ -1,9 +1,11 @@
-package org.magicwerk.brownies.collections;
+package org.magicwerk.brownies.collections.test;
 
 import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
 import org.jdom2.Element;
+import org.magicwerk.brownies.collections.GapList;
+import org.magicwerk.brownies.collections.IList;
 import org.magicwerk.brownies.collections.primitive.DoubleGapList;
 import org.magicwerk.brownies.core.CheckTools;
 import org.magicwerk.brownies.core.CollectionTools;

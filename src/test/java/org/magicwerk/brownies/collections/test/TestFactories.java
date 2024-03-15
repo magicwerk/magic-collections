@@ -1,4 +1,4 @@
-package org.magicwerk.brownies.collections;
+package org.magicwerk.brownies.collections.test;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Random;
 
 import org.apache.commons.collections4.list.TreeList;
+import org.magicwerk.brownies.collections.BigList;
+import org.magicwerk.brownies.collections.GapList;
 import org.magicwerk.brownies.collections.ext.CircularArrayList;
 import org.magicwerk.brownies.collections.ext.DualArrayDeque;
 import org.magicwerk.brownies.collections.ext.DualRootishArrayDeque;
@@ -328,7 +330,6 @@ public class TestFactories {
 			}
 			return l;
 		}
-
 	}
 
 	public static class BigListFactory extends CollectionFactory<BigList> {

@@ -1,4 +1,4 @@
-package org.magicwerk.brownies.collections;
+package org.magicwerk.brownies.collections.test;
 
 import java.util.AbstractList;
 import java.util.ArrayList;
@@ -12,12 +12,14 @@ import java.util.Set;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
-import org.magicwerk.brownies.collections.TestFactories.ArrayListFactory;
-import org.magicwerk.brownies.collections.TestFactories.GapListFactory;
-import org.magicwerk.brownies.collections.TestRuns.FilterIListRun;
-import org.magicwerk.brownies.collections.TestRuns.FilterLambdaRun;
-import org.magicwerk.brownies.collections.ext.TList;
+import org.magicwerk.brownies.collections.BigList;
+import org.magicwerk.brownies.collections.GapList;
+import org.magicwerk.brownies.collections.IList;
 import org.magicwerk.brownies.collections.primitive.IntGapList;
+import org.magicwerk.brownies.collections.test.TestFactories.ArrayListFactory;
+import org.magicwerk.brownies.collections.test.TestFactories.GapListFactory;
+import org.magicwerk.brownies.collections.test.TestRuns.FilterIListRun;
+import org.magicwerk.brownies.collections.test.TestRuns.FilterLambdaRun;
 import org.magicwerk.brownies.core.ArrayTools;
 import org.magicwerk.brownies.core.CollectionTools;
 import org.magicwerk.brownies.core.SystemTools;
@@ -578,7 +580,7 @@ public class GapListTestPerformance {
 		Timer t = new Timer();
 		for (int i = 0; i < num; i++) {
 			GapList<Object> list = new GapList(0);
-			list.init(adds);
+			list.initAll(adds);
 		}
 		t.printElapsed();
 
@@ -1131,15 +1133,15 @@ public class GapListTestPerformance {
 	//		return l;
 	//	}
 
-	static TList allocTList(int size) {
-		Integer obj = Integer.valueOf(0);
-		TList l = new TList();
-		l.setMode(TList.NORMAL);
-		for (int i = 0; i < size; i++) {
-			l.add(i, obj);
-		}
-		return l;
-	}
+	//	static TList allocTList(int size) {
+	//		Integer obj = Integer.valueOf(0);
+	//		TList l = new TList();
+	//		l.setMode(TList.NORMAL);
+	//		for (int i = 0; i < size; i++) {
+	//			l.add(i, obj);
+	//		}
+	//		return l;
+	//	}
 
 	static interface IMutableObject {
 		public void setObject(Object o);

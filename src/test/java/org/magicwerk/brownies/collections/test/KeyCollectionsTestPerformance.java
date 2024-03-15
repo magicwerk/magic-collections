@@ -1,13 +1,16 @@
-package org.magicwerk.brownies.collections;
+package org.magicwerk.brownies.collections.test;
 
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 
-import org.magicwerk.brownies.collections.TestFactories.CollectionFactory;
-import org.magicwerk.brownies.collections.TestFactories.GapListFactory;
-import org.magicwerk.brownies.collections.TestRuns.AddLastRunList;
+import org.magicwerk.brownies.collections.KeyCollection;
+import org.magicwerk.brownies.collections.KeyList;
+import org.magicwerk.brownies.collections.KeyCollection.Builder;
+import org.magicwerk.brownies.collections.test.TestFactories.CollectionFactory;
+import org.magicwerk.brownies.collections.test.TestFactories.GapListFactory;
+import org.magicwerk.brownies.collections.test.TestRuns.AddLastRunList;
 import org.magicwerk.brownies.core.Timer;
 import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.magicwerk.brownies.tools.runner.Run;

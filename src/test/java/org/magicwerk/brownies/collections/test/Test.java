@@ -1,5 +1,7 @@
-package org.magicwerk.brownies.collections;
+package org.magicwerk.brownies.collections.test;
 
+import org.magicwerk.brownies.collections.GapList;
+import org.magicwerk.brownies.collections.IList;
 import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.magicwerk.brownies.test.MagicTestRunner;
 

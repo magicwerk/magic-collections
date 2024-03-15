@@ -1,10 +1,13 @@
-package org.magicwerk.brownies.collections;
+package org.magicwerk.brownies.collections.test;
 
 import java.io.NotSerializableException;
 import java.io.Serializable;
 import java.util.Arrays;
 import java.util.function.Function;
 
+import org.magicwerk.brownies.collections.GapList;
+import org.magicwerk.brownies.collections.Key1List;
+import org.magicwerk.brownies.collections.Key1List.Builder;
 import org.magicwerk.brownies.core.CheckTools;
 import org.magicwerk.brownies.core.ExceptionTools;
 import org.magicwerk.brownies.core.logback.LogbackTools;
