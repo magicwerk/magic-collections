@@ -442,7 +442,6 @@ public class ShowStreamPerformance {
 			//opts.setRunTimeMillis(100);
 
 			JmhRunner runner = new JmhRunner();
-			runner.setVerbose(true);
 			runner.setFastMode(false);
 			runner.runJmh(opts);
 		}
@@ -561,7 +560,6 @@ public class ShowStreamPerformance {
 
 		JmhRunner runner = new JmhRunner();
 		runner.setFastMode(false);
-		runner.setVerbose(true);
 		runner.runJmh(opts);
 	}
 

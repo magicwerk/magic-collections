@@ -77,7 +77,6 @@ public class ListTestPerformance {
 		opts.setLogFile(FilePath.of("output/ListTestPerformance.log"));
 
 		JmhRunner runner = new JmhRunner();
-		runner.setVerbose(true);
 		runner.runJmh(opts);
 	}
 
