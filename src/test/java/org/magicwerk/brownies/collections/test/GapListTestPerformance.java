@@ -28,9 +28,9 @@ import org.magicwerk.brownies.core.files.FilePath;
 import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.magicwerk.brownies.core.stat.NumberStat;
 import org.magicwerk.brownies.core.stat.StatValues.StoreValues;
-import org.magicwerk.brownies.test.JavaEnvironment;
-import org.magicwerk.brownies.test.JavaEnvironment.JavaVersion;
 import org.magicwerk.brownies.test.TestTools;
+import org.magicwerk.brownies.tools.dev.jvm.JavaEnvironment;
+import org.magicwerk.brownies.tools.dev.jvm.JavaVersion;
 import org.magicwerk.brownies.tools.dev.jvm.JmhReporter;
 import org.magicwerk.brownies.tools.dev.jvm.JmhRunner;
 import org.magicwerk.brownies.tools.dev.jvm.JmhRunner.Options;
@@ -500,7 +500,7 @@ public class GapListTestPerformance {
 					if (list instanceof ArrayList) {
 						copy = (List) ((ArrayList) list).clone();
 					} else {
-						copy = (List) ((GapList) list).clone();
+						copy = ((GapList) list).clone();
 					}
 					t.start();
 					list.removeAll(objs);
@@ -607,8 +607,7 @@ public class GapListTestPerformance {
 		//String[] jvmArgs = new String[] { "-Xms512m", "-Xmx512m" };
 		String[] jvmArgs = new String[] { "-Xms1024m", "-Xmx1024m" };
 
-		JavaEnvironment bh = new JavaEnvironment();
-		runner.addJavaArgsRun(bh.getJavaExe(JavaVersion.JAVA_8), jvmArgs);
+		runner.addJavaArgsRun(JavaEnvironment.getJavaExe(JavaVersion.JAVA_8), jvmArgs);
 		//runner.addJavaArgsRun(bh.getJavaExe(JavaVersion.JAVA_11), jvmArgs);
 
 		//LogbackTools.setAllLevels(Level.INFO);
