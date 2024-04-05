@@ -296,14 +296,8 @@ public class PerformanceReport {
 
 	/**
 	 * Create grid from a table.
-	 *
-	 * @param table
-	 * @param rowKeys
-	 * @param colKeys
-	 * @param cellKey
-	 * @return
 	 */
-	static Grid<Object> createGrid(Table table, List<String> rowKeys, List<String> colKeys, String cellKey) {
+	static Grid<Object> createGrid(Table table, IList<String> rowKeys, IList<String> colKeys, String cellKey) {
 		PivotTable<Object> pt = new PivotTableCreator().setTable(table).setRowKeys(rowKeys).setColKeys(colKeys).setCellKeys(GapList.create(cellKey)).create();
 		Grid<Object> grid = (Grid<Object>) pt.getGrid();
 
