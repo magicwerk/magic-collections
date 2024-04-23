@@ -22,7 +22,7 @@ import org.slf4j.Logger;
  * - JITWatch: 
  * - - Expand org.magicwerk.brownies.collections.sandbox.ShowStreamPerformanceJit$TestInline
  * - - Select countIfStream() to show TriView
- * - - Select Chain to show Compile Chaing
+ * - - Select Chain to show Compile Chain
  */
 public class ShowStreamPerformanceJit {
 
