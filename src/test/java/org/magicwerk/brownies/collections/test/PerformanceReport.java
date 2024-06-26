@@ -2,7 +2,6 @@ package org.magicwerk.brownies.collections.test;
 
 import java.util.List;
 
-import org.apache.commons.lang3.StringUtils;
 import org.jdom2.Element;
 import org.magicwerk.brownies.collections.GapList;
 import org.magicwerk.brownies.collections.IList;
@@ -10,6 +9,7 @@ import org.magicwerk.brownies.collections.primitive.DoubleGapList;
 import org.magicwerk.brownies.core.CheckTools;
 import org.magicwerk.brownies.core.CollectionTools;
 import org.magicwerk.brownies.core.MathTools;
+import org.magicwerk.brownies.core.StringTools;
 import org.magicwerk.brownies.core.TypeTools;
 import org.magicwerk.brownies.core.collections.Grid;
 import org.magicwerk.brownies.core.collections.PivotTable;
@@ -328,7 +328,7 @@ public class PerformanceReport {
 
 	static void addCmpGapArrayListColumns(Grid<Object> grid) {
 		for (int c = 0; c < grid.getNumCols(); c++) {
-			if (!StringUtils.isEmpty((String) grid.getElem(0, c))) {
+			if (!StringTools.isEmpty((String) grid.getElem(0, c))) {
 				addCmpGapArrayListColumn(grid, c);
 			}
 		}
