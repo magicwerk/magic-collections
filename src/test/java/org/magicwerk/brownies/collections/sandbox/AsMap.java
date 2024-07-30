@@ -1,11 +1,5 @@
 package org.magicwerk.brownies.collections.sandbox;
 
-import java.util.Collection;
-import java.util.Map;
-import java.util.Set;
-
-import org.magicwerk.brownies.collections.KeyListImpl;
-
 public class AsMap {
     /**
      * Returns a view on the MapList as Map.

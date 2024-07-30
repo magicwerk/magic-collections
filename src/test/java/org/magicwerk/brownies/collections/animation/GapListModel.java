@@ -1,16 +1,8 @@
 package org.magicwerk.brownies.collections.animation;
 
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import java.util.List;
-
-import org.magicwerk.brownies.core.reflect.ReflectTools;
-import org.magicwerk.brownies.core.strings.StringFormatter;
 import org.magicwerk.brownies.collections.GapList;
-import org.magicwerk.brownies.core.ArrayTools;
-import org.magicwerk.brownies.core.CheckTools;
-import org.magicwerk.brownies.core.CollectionTools;
 import org.magicwerk.brownies.core.ObjectTools;
+import org.magicwerk.brownies.core.reflect.ReflectTools;
 
 public class GapListModel {
 

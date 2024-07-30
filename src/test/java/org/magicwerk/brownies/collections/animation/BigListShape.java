@@ -1,5 +1,8 @@
 package org.magicwerk.brownies.collections.animation;
 
+import org.magicwerk.brownies.collections.BigList;
+import org.magicwerk.brownies.core.CheckTools;
+
 import javafx.geometry.VPos;
 import javafx.scene.Group;
 import javafx.scene.Node;
@@ -7,9 +10,6 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.text.FontSmoothingType;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextAlignment;
-
-import org.magicwerk.brownies.collections.BigList;
-import org.magicwerk.brownies.core.CheckTools;
 
 /**
  * A JavaFX group visualizing a BigList.

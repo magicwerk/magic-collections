@@ -2,15 +2,15 @@ package org.magicwerk.brownies.collections.animation;
 
 import java.util.List;
 
+import org.magicwerk.brownies.collections.BigList;
+import org.magicwerk.brownies.collections.GapList;
+
 import javafx.geometry.VPos;
 import javafx.scene.Group;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.FontSmoothingType;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextAlignment;
-
-import org.magicwerk.brownies.collections.BigList;
-import org.magicwerk.brownies.collections.GapList;
 
 /**
  * BigListBlockShape visualizes a block of a BigList.

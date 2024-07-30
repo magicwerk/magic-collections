@@ -1,9 +1,9 @@
 package org.magicwerk.brownies.collections.animation;
 
+import org.magicwerk.brownies.collections.BigList;
+
 import javafx.scene.Group;
 import javafx.scene.Node;
-
-import org.magicwerk.brownies.collections.BigList;
 
 /**
  * A JavaFX group visualizing a BigList and its copy.

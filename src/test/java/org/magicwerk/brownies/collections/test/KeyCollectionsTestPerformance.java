@@ -7,7 +7,6 @@ import java.util.List;
 
 import org.magicwerk.brownies.collections.KeyCollection;
 import org.magicwerk.brownies.collections.KeyList;
-import org.magicwerk.brownies.collections.KeyCollection.Builder;
 import org.magicwerk.brownies.collections.test.TestFactories.CollectionFactory;
 import org.magicwerk.brownies.collections.test.TestFactories.GapListFactory;
 import org.magicwerk.brownies.collections.test.TestRuns.AddLastRunList;

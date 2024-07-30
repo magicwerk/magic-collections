@@ -4,6 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 
+import org.magicwerk.brownies.collections.GapList;
+import org.magicwerk.brownies.collections.animation.ListChanges.AddChange;
+import org.magicwerk.brownies.collections.animation.ListChanges.CapacityChange;
+import org.magicwerk.brownies.collections.animation.ListChanges.MoveChange;
+import org.magicwerk.brownies.collections.animation.ListChanges.Operation;
+import org.magicwerk.brownies.collections.animation.ListChanges.RemoveChange;
+
 import javafx.animation.Animation;
 import javafx.animation.FadeTransition;
 import javafx.animation.FillTransition;
@@ -21,13 +28,6 @@ import javafx.scene.Node;
 import javafx.scene.text.FontSmoothingType;
 import javafx.scene.text.Text;
 import javafx.util.Duration;
-
-import org.magicwerk.brownies.collections.GapList;
-import org.magicwerk.brownies.collections.animation.ListChanges.AddChange;
-import org.magicwerk.brownies.collections.animation.ListChanges.CapacityChange;
-import org.magicwerk.brownies.collections.animation.ListChanges.MoveChange;
-import org.magicwerk.brownies.collections.animation.ListChanges.Operation;
-import org.magicwerk.brownies.collections.animation.ListChanges.RemoveChange;
 
 public class ListShape extends Group {
 	/**

@@ -11,6 +11,7 @@ import org.magicwerk.brownies.collections.GapList;
 import org.magicwerk.brownies.collections.IList;
 import org.magicwerk.brownies.core.CheckTools;
 import org.magicwerk.brownies.core.CollectionTools;
+import org.magicwerk.brownies.core.LogTools;
 import org.magicwerk.brownies.core.MathTools;
 import org.magicwerk.brownies.core.ObjectTools;
 import org.magicwerk.brownies.core.StringTools;
@@ -19,7 +20,6 @@ import org.magicwerk.brownies.core.files.FilePath;
 import org.magicwerk.brownies.core.files.FileTools;
 import org.magicwerk.brownies.core.function.IFormatter;
 import org.magicwerk.brownies.core.function.Predicates;
-import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.magicwerk.brownies.core.print.PrintTools;
 import org.magicwerk.brownies.core.reflect.ClassTools;
 import org.magicwerk.brownies.core.time.DurationTools;
@@ -50,7 +50,7 @@ import org.slf4j.Logger;
  */
 public class ListTestPerformanceReport {
 
-	static final Logger LOG = LogbackTools.getLogger();
+	static final Logger LOG = LogTools.getLogger();
 
 	static Type<Double> FactorNumberType = Type.builder(Double.class).with(new NumberFormatter<Double>(2)).toType();
 	static IFormatter<Double> timeFormatter = s -> DurationTools.formatSeconds(s);
