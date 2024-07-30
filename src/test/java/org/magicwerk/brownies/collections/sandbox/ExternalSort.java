@@ -21,9 +21,7 @@ import org.slf4j.LoggerFactory;
 import ch.qos.logback.classic.Logger;
 
 /**
- *
- *
- * @author Thomas Mauch
+ * Sort using temporary files.
  */
 public class ExternalSort<E> {
 	/** Logger */
