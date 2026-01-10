@@ -860,6 +860,33 @@
       <error></error>
     </traceStep>
   </traceTest>
+  <traceTest name="testDistinct">
+    <runDate>2026-01-10T17:24:55.2708778+01:00</runDate>
+    <runDuration>0.0086068</runDuration>
+    <exception></exception>
+    <traceClass>org.magicwerk.brownies.collections.KeyCollection</traceClass>
+    <traceMethod>/countDistinct|getDistinct/</traceMethod>
+    <traceStep>
+      <description>
+        <paramText outputType="TEXT" param="Description">"getDistinct"</paramText>
+      </description>
+      <parameters></parameters>
+      <result>
+        <paramText outputType="VALUE" param="Result">"{ \"a\", \"b\", \"c\" }"</paramText>
+      </result>
+      <error></error>
+    </traceStep>
+    <traceStep>
+      <description>
+        <paramText outputType="TEXT" param="Description">"countDistinct"</paramText>
+      </description>
+      <parameters></parameters>
+      <result>
+        <paramText outputType="VALUE" param="Result">"3"</paramText>
+      </result>
+      <error></error>
+    </traceStep>
+  </traceTest>
   <captureTest name="testElemCount">
     <runDate>2022-01-22T01:10:24.855+01:00</runDate>
     <runDuration>0.0624454</runDuration>

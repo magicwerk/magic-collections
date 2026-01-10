@@ -22,11 +22,13 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
+import java.util.function.Supplier;
 
 import org.magictest.client.Assert;
 import org.magictest.client.Capture;
@@ -60,11 +62,44 @@ public class KeyCollectionTest {
 	}
 
 	static void test() {
-		//testIterator();
-		//testPut();
-		testElemCount();
+		testDistinct();
+		//testElemCount();
 		//testEquals();
 		//testKey();
+		//testIterator();
+		//testPut();
+	}
+
+	@Trace(traceMethod = "/countDistinct|getDistinct/")
+	public static void testDistinct() {
+		KeyCollection<String> coll = new KeyCollection.Builder<String>().withElemCount(true).build();
+		CheckTools.check(coll.hasElemCount() == true);
+		coll.addAll(GapList.create("a", "b", "a", "c", "a", "b"));
+		IList<String> elems = collect(coll.iterator(), GapList::new);
+		CheckTools.check(elems.size() == 6);
+
+		Set<String> keys0 = coll.getDistinct();
+		Set<String> keys1 = collect(coll.iteratorDistinct(), HashSet::new);
+		LOG.info("{} - {}", keys0, keys1);
+		CheckTools.check(keys0.equals(keys1));
+		int size = coll.countDistinct();
+		CheckTools.check(size == keys1.size());
+	}
+
+	@Trace(traceMethod = "iterator")
+	public static void testDistinct2() {
+		KeyCollection<String> coll = new KeyCollection.Builder<String>().withElemCount(true).build();
+		coll.addAll(GapList.create("a", "b", "a", "c", "a", "b"));
+		IList<String> elems = collect(coll.iteratorDistinct(), GapList::new);
+	}
+
+	// Copy of CollectionTools.collect()
+	static <E, C extends Collection<E>> C collect(Iterator<E> iter, Supplier<C> factory) {
+		C coll = factory.get();
+		while (iter.hasNext()) {
+			coll.add(iter.next());
+		}
+		return coll;
 	}
 
 	@Capture
@@ -366,7 +401,7 @@ public class KeyCollectionTest {
 		alist.add(new ComparableName("b", 3));
 		try {
 			// Without null-aware comparator, null values are not allowed
-			ArrayList alist2 = new ArrayList(alist);
+			List<ComparableName> alist2 = new ArrayList<>(alist);
 			alist2.add(null);
 			Collections.sort(alist2);
 			throw new AssertionError();
