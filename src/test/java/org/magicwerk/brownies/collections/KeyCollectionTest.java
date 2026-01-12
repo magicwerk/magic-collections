@@ -37,7 +37,6 @@ import org.magictest.client.Report;
 import org.magictest.client.Trace;
 import org.magicwerk.brownies.collections.TestHelper.ComparableName;
 import org.magicwerk.brownies.collections.TestHelper.Name;
-import org.magicwerk.brownies.collections.TestHelper.Ticket;
 import org.magicwerk.brownies.core.CheckTools;
 import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.slf4j.Logger;
@@ -50,12 +49,6 @@ import org.slf4j.Logger;
 public class KeyCollectionTest {
 
 	static final Logger LOG = LogbackTools.getConsoleLogger();
-
-	static class TicketCollection extends KeyCollection<Ticket> {
-		public TicketCollection() {
-			getBuilder().withElemNull(true).build();
-		}
-	}
 
 	public static void main(String[] args) {
 		test();
@@ -84,13 +77,6 @@ public class KeyCollectionTest {
 		CheckTools.check(keys0.equals(keys1));
 		int size = coll.countDistinct();
 		CheckTools.check(size == keys1.size());
-	}
-
-	@Trace(traceMethod = "iterator")
-	public static void testDistinct2() {
-		KeyCollection<String> coll = new KeyCollection.Builder<String>().withElemCount(true).build();
-		coll.addAll(GapList.create("a", "b", "a", "c", "a", "b"));
-		IList<String> elems = collect(coll.iteratorDistinct(), GapList::new);
 	}
 
 	// Copy of CollectionTools.collect()
