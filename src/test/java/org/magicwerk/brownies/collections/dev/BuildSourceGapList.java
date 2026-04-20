@@ -29,12 +29,14 @@ public class BuildSourceGapList extends FileBuilder {
 		String srcClass = "org.magicwerk.brownies.collections.GapList";
 		String src = readJavaFile(srcClass);
 		CompilationUnit cu = readSource(src);
-
 		visitor = new RefactorVisitor();
+
+		// Remove methods sort() / binarySearch()
 		addRefactor("int binarySearch", ", Comparator\\<\\? super K\\> comparator", "");
 		addRefactor("int binarySearch", ", \\(Comparator\\<Object\\>\\) comparator", "");
 		addRefactor(" sort", ", Comparator\\<\\? super E\\> comparator", "");
 
+		// Handle readObject()
 		visitor.addRefactorMethods(new RefactorMethod() {
 			@Override
 			public boolean match(MethodSource method) {
@@ -51,6 +53,8 @@ public class BuildSourceGapList extends FileBuilder {
 				return false;
 			}
 		});
+
+		// Handle writeObject()
 		visitor.addRefactorMethods(new RefactorMethod() {
 			@Override
 			public boolean match(MethodSource method) {
@@ -65,6 +69,8 @@ public class BuildSourceGapList extends FileBuilder {
 				return false;
 			}
 		});
+
+		// Handle other methods
 		visitor.addRefactorMethods(new RefactorMethod() {
 			@Override
 			public boolean match(MethodSource method) {
@@ -143,7 +149,7 @@ public class BuildSourceGapList extends FileBuilder {
 		src = substitute("{NAME}GapList\\<R\\>", src, "GapList<R>");
 		src = substitute("Function\\<E, R\\>", src, "Function<{WRAPPER}, R>");
 
-		if ("char".equals(BuildSourceGapList.this.builder.getPrimitiveType())) {
+		if (false && "char".equals(BuildSourceGapList.this.builder.getPrimitiveType())) { // FIXME
 			String add = "   // Special string methods \r\n"
 					+ "\r\n"
 					+ "	public static CharGapList create(String str) {\r\n"

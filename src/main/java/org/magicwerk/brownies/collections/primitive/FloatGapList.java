@@ -353,7 +353,7 @@ public class FloatGapList extends IFloatList {
      * Initialize the list to be empty.
      * The list will have the default initial capacity.
      */
-    void init() {
+    protected void init() {
         init(EMPTY_VALUES, 0);
     }
 
@@ -363,7 +363,7 @@ public class FloatGapList extends IFloatList {
      *
      * @param coll collection with elements
      */
-    void init(Collection<Float> coll) {
+    protected void init(Collection<Float> coll) {
         float[] array = toArray(coll);
         init(array, array.length);
     }
@@ -374,7 +374,7 @@ public class FloatGapList extends IFloatList {
      *
      * @param elems array with elements
      */
-    void init(float... elems) {
+    protected void init(float... elems) {
         float[] array = elems.clone();
         init(array, array.length);
     }
@@ -446,7 +446,7 @@ public class FloatGapList extends IFloatList {
         int oldCapacity = values.length;
         int newCapacity = calculateNewCapacity(minCapacity);
         boolean capacityFits = (newCapacity <= oldCapacity);
-        boolean alreadyNormalized = isNormalized();
+        boolean alreadyNormalized = isNormalizedOrder();
         if (capacityFits && alreadyNormalized) {
             return;
         }
@@ -458,8 +458,19 @@ public class FloatGapList extends IFloatList {
     /**
      * Checks whether elements are stored normalized, i.e. start is at position 0 and there is no gap.
      */
-    boolean isNormalized() {
+    boolean isNormalizedOrder() {
         return start == 0 && gapSize == 0;
+    }
+
+    /**
+     * Checks whether elements are stored normalized, i.e. start is at position 0 and there is no gap, and the array has has the correct size.
+     */
+    protected boolean isNormalizedArray() {
+        return start == 0 && values.length == size;
+    }
+
+    protected float[] doGetArray() {
+        return values;
     }
 
     /**
@@ -468,7 +479,7 @@ public class FloatGapList extends IFloatList {
      * @param values	new values array
      * @param size		new size
      */
-    void init(float[] values, int size) {
+    protected void init(float[] values, int size) {
         assert (size <= values.length);
         this.values = (float[]) values;
         this.size = size;
@@ -635,7 +646,7 @@ public class FloatGapList extends IFloatList {
      * @param len	number of elements used in the buffer
      */
     void releaseAddBuffer(int index, int len) {
-        assert (isNormalized());
+        assert (isNormalizedOrder());
         assert (index + len <= size);
         if (index + len < size) {
             size = index + len;

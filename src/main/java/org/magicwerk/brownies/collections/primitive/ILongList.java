@@ -48,7 +48,7 @@ import java.util.function.UnaryOperator;
  * @see	    java.util.ArrayList
  * @see	    java.util.LinkedList
  */
-public abstract class ILongList implements ILongListable, IPrimitiveList {
+public abstract class ILongList implements IILongList,  ILongListable, IPrimitiveList {
 
     /**
      * Copies the collection values into an array.
@@ -85,12 +85,12 @@ public abstract class ILongList implements ILongListable, IPrimitiveList {
      *
      * @return a clone of this list
      */
-    public ILongList clone() {
+    public IILongList clone() {
         try {
             @SuppressWarnings("unchecked")
-            ILongList list = (ILongList) super.clone();
-            list.doClone(this);
-            return list;
+            ILongList copy = (ILongList) super.clone();
+            copy.doClone(this);
+            return copy;
         } catch (CloneNotSupportedException e) {
             // This shouldn't happen, since we are Cloneable
             throw new AssertionError(e);
@@ -103,7 +103,7 @@ public abstract class ILongList implements ILongListable, IPrimitiveList {
      *
      * @return  an empty copy of this list
      */
-    public ILongList crop() {
+    public IILongList crop() {
         return doCreate(0);
     }
 
@@ -321,7 +321,7 @@ public abstract class ILongList implements ILongListable, IPrimitiveList {
             return false;
         }
         @SuppressWarnings("unchecked")
-        ILongList list = (ILongList) obj;
+        IILongList list = (ILongList) obj;
         int size = size();
         if (size != list.size()) {
             return false;
@@ -430,8 +430,8 @@ public abstract class ILongList implements ILongListable, IPrimitiveList {
      * @param elem	element to look for
      * @return		all elements in the list equal to the specified element
      */
-    public ILongList getAll(long elem) {
-        ILongList list = doCreate(-1);
+    public IILongList getAll(long elem) {
+        IILongList list = doCreate(-1);
         int size = size();
         for (int i = 0; i < size; i++) {
             long e = doGet(i);
@@ -562,8 +562,8 @@ public abstract class ILongList implements ILongListable, IPrimitiveList {
      * @param predicate	predicate used for filtering
      * @return			created list
      */
-    public ILongList filter(Predicate<Long> predicate) {
-        ILongList list = doCreate(-1);
+    public IILongList filter(Predicate<Long> predicate) {
+        IILongList list = doCreate(-1);
         int size = size();
         for (int i = 0; i < size; i++) {
             long e = doGet(i);
@@ -633,7 +633,7 @@ public abstract class ILongList implements ILongListable, IPrimitiveList {
      * @param predicate	predicate
      * @return			elements which have been removed from the list
      */
-    public ILongList extractIf(Predicate<Long> predicate) {
+    public IILongList extractIf(Predicate<Long> predicate) {
         // Design: high performance if all or none elements are removed
         // meaning of removed: ==this: all elements are removed, 0: none elements are removed, else: some elements are removed
         ILongList removed = this;
@@ -903,8 +903,8 @@ public abstract class ILongList implements ILongListable, IPrimitiveList {
      * @param elem	element
      * @return		removed equal elements (never null)
      */
-    public ILongList removeAll(long elem) {
-        ILongList list = doCreate(-1);
+    public IILongList removeAll(long elem) {
+        IILongList list = doCreate(-1);
         int size = size();
         for (int i = 0; i < size; i++) {
             long e = doGet(i);
@@ -938,14 +938,14 @@ public abstract class ILongList implements ILongListable, IPrimitiveList {
     /**
      * @see #removeAll(Collection)
      */
-    public boolean removeAll(ILongList coll) {
+    public boolean removeAll(IILongList list) {
         // There is a special implementation accepting an ILongList
         // so the method is also available in the primitive classes.
-        checkNonNull(coll);
+        checkNonNull(list);
         boolean modified = false;
         int size = size();
         for (int i = 0; i < size; i++) {
-            if (coll.contains(doGet(i))) {
+            if (list.contains(doGet(i))) {
                 doRemove(i);
                 size--;
                 i--;
@@ -975,14 +975,14 @@ public abstract class ILongList implements ILongListable, IPrimitiveList {
     /**
      * @see #retainAll(Collection)
      */
-    public boolean retainAll(ILongList coll) {
+    public boolean retainAll(IILongList list) {
         // There is a special implementation accepting an ILongList
         // so the method is also available in the primitive classes.
-        checkNonNull(coll);
+        checkNonNull(list);
         boolean modified = false;
         int size = size();
         for (int i = 0; i < size; i++) {
-            if (!coll.contains(doGet(i))) {
+            if (!list.contains(doGet(i))) {
                 doRemove(i);
                 size--;
                 i--;
@@ -1549,9 +1549,9 @@ public abstract class ILongList implements ILongListable, IPrimitiveList {
      * @param len   number of elements to retrieve
      * @return      list containing the specified range of elements
      */
-    public ILongList getAll(int index, int len) {
+    public IILongList getAll(int index, int len) {
         checkRange(index, len);
-        ILongList list = doCreate(len);
+        IILongList list = doCreate(len);
         for (int i = 0; i < len; i++) {
             list.add(doGet(index + i));
         }
@@ -1565,9 +1565,9 @@ public abstract class ILongList implements ILongListable, IPrimitiveList {
      * @param len   number of elements to retrieve
      * @return      list containing the specified range of elements
      */
-    public ILongList extract(int index, int len) {
+    public IILongList extract(int index, int len) {
         checkRange(index, len);
-        ILongList list = doCreate(len);
+        IILongList list = doCreate(len);
         for (int i = 0; i < len; i++) {
             list.add(doGet(index + i));
         }
@@ -1619,7 +1619,7 @@ public abstract class ILongList implements ILongListable, IPrimitiveList {
      * @return <tt>true</tt> if this list changed as a result of the call
      * @throws NullPointerException if the specified list is null
      */
-    public boolean addAll(ILongList list) {
+    public boolean addAll(IILongList list) {
         return doAddAll(-1, list);
     }
 
@@ -1636,7 +1636,7 @@ public abstract class ILongList implements ILongListable, IPrimitiveList {
      * @throws IndexOutOfBoundsException if the index is invalid
      * @throws NullPointerException if the specified collection is null
      */
-    public boolean addAll(int index, ILongList list) {
+    public boolean addAll(int index, IILongList list) {
         checkIndexAdd(index);
         return doAddAll(index, list);
     }
@@ -1742,7 +1742,7 @@ public abstract class ILongList implements ILongListable, IPrimitiveList {
      * @param index index of first element to set
      * @param list  list with elements to set
      */
-    public void setAll(int index, ILongList list) {
+    public void setAll(int index, IILongList list) {
         int listSize = list.size();
         checkRange(index, listSize);
         doReplace(index, listSize, list);
@@ -1798,7 +1798,7 @@ public abstract class ILongList implements ILongListable, IPrimitiveList {
      * @param index index of first element to set or add
      * @param list  list with elements to set or add
      */
-    public void putAll(int index, ILongList list) {
+    public void putAll(int index, IILongList list) {
         doPutAll(index, list);
     }
 
@@ -1857,7 +1857,7 @@ public abstract class ILongList implements ILongListable, IPrimitiveList {
      * @param list 	list with elements
      * @throws 		IndexOutOfBoundsException if the length is invalid
      */
-    public void initAll(ILongList list) {
+    public void initAll(IILongList list) {
         doInitAll(list);
     }
 
@@ -1992,7 +1992,7 @@ public abstract class ILongList implements ILongListable, IPrimitiveList {
      * @param list  list with elements which replace the old elements, use null if elements should only be removed
      * @throws 		IndexOutOfBoundsException if the range is invalid
      */
-    public void replaceAll(int index, int len, ILongList list) {
+    public void replaceAll(int index, int len, IILongList list) {
         replace(index, len, list);
     }
 

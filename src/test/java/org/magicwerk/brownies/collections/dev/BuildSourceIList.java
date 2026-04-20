@@ -2,6 +2,10 @@ package org.magicwerk.brownies.collections.dev;
 
 import java.util.regex.Pattern;
 
+import org.magictest.ext.org.magicwerk.brownies.core.files.FilePath;
+import org.magictest.ext.org.magicwerk.brownies.core.files.FileTools;
+import org.magicwerk.brownies.collections.GapList;
+import org.magicwerk.brownies.collections.IList;
 import org.magicwerk.brownies.collections.dev.BuildSource.Builder;
 import org.magicwerk.brownies.collections.dev.BuildSource.FileBuilder;
 import org.magicwerk.brownies.collections.dev.RefactorVisitor.RefactorMethod;
@@ -11,11 +15,16 @@ import org.magicwerk.brownies.core.regex.RegexBuilder;
 import org.magicwerk.brownies.core.regex.RegexReplacer;
 import org.magicwerk.brownies.core.strings.StringFormatter;
 import org.magicwerk.brownies.javassist.sources.JavaParserTools;
+import org.magicwerk.brownies.javassist.sources.ParserVisitor;
 
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.Modifier;
+import com.github.javaparser.ast.Node;
+import com.github.javaparser.ast.body.ConstructorDeclaration;
+import com.github.javaparser.ast.body.FieldDeclaration;
 import com.github.javaparser.ast.body.MethodDeclaration;
 import com.github.javaparser.ast.body.TypeDeclaration;
+import com.github.javaparser.ast.stmt.BlockStmt;
 
 /**
  * Create source files IIntList, etc. out of file IList
@@ -175,16 +184,79 @@ public class BuildSourceIList extends FileBuilder {
 		String typeName = applyTemplate("I{NAME}List");
 		String javaFile = typeName + ".java";
 
+		// Write interface "II{NAME}List"
 		cu = readSource(src);
+		CompilationUnit cu2 = createInterface(cu);
+		String text2 = writeSource(cu2);
+
+		String typeName2 = applyTemplate("II{NAME}List");
+		String javaFile2 = typeName2 + ".java";
+		String dstFile2 = PathTools.getPath(
+				srcDir,
+				ClassTools.getPathFromClass(ClassTools.getParentPackage(srcClass)),
+				"primitive",
+				javaFile2);
+		text2 = text2.replace("class " + typeName, "interface " + typeName);
+		text2 = text2.replace(typeName, typeName2);
+		//text2 = RegexTools.remove("implements \\w+, IPrimitiveList", text2);
+		text2 = text2.replace(" implements II", " extends I");
+		FileTools.writeFile().setFile(FilePath.of(dstFile2)).setText(text2).write();
+
+		// Write abstract implementation "I{NAME}List"
 		TypeDeclaration<?> type = JavaParserTools.getDeclaredType(cu, typeName);
 		handleIListPrimitive(type);
 		src = writeSource(cu);
+		src = src.replace(typeName + " implements", typeName + " implements " + typeName2 + ", ");
 
+		src = src.replace(typeName + " list", typeName2 + " list");
+		src = src.replace("public " + typeName, "public " + typeName2);
 		String dstFile = PathTools.getPath(srcDir, ClassTools.getPathFromClass(ClassTools.getParentPackage(srcClass)), "primitive", javaFile);
 		setFile(dstFile);
 		setFileContent(src);
 	}
 
+	CompilationUnit createInterface(CompilationUnit cu) {
+		CompilationUnit cu2 = cu.clone();
+		TypeDeclaration<?> type = JavaParserTools.getDefaultType(cu2);
+		IList<Node> removes = GapList.create();
+		ParserVisitor<CompilationUnit> visitor = new ParserVisitor<CompilationUnit>() {
+
+			@Override
+			public void visit(TypeDeclaration<?> node, CompilationUnit arg) {
+				if (node != type) {
+					removes.add(node);
+				} else {
+					super.visit(node, arg);
+				}
+			}
+
+			@Override
+			public void visit(FieldDeclaration node, CompilationUnit arg) {
+				removes.add(node);
+			}
+
+			@Override
+			public void visit(ConstructorDeclaration node, CompilationUnit arg) {
+				node.remove();
+			}
+
+			@Override
+			public void visit(MethodDeclaration node, CompilationUnit arg) {
+				if (node.isPublic() && !node.isStatic()) {
+					node.getBody().ifPresent(BlockStmt::remove);
+					node.getAnnotations().clear();
+				} else {
+					removes.add(node);
+				}
+			}
+
+		};
+		visitor.visit(cu2, null);
+		removes.forEach(Node::remove);
+		return cu2;
+	}
+
+	/** Add method IPrimitiveList.getPrimitiveClass() */
 	void handleIListPrimitive(TypeDeclaration<?> type) {
 		String src = ""
 				+ "	// Implementation of IPrimitiveList \r\n"
@@ -216,7 +288,7 @@ public class BuildSourceIList extends FileBuilder {
 		src = substitute("\\(obj == (false|0|\\().*\\)", src, "(obj == null)");
 
 		// CharSequence
-		if ("char".equals(BuildSourceIList.this.builder.getPrimitiveType())) {
+		if (false && "char".equals(BuildSourceIList.this.builder.getPrimitiveType())) { // FIXME
 			src = src.replace("implements ICharListable, IPrimitiveList", "implements ICharListable, IPrimitiveList, CharSequence");
 
 			Pattern p = Pattern.compile("(public String toString\\(\\) \\{)(.*)(public boolean isEmpty\\(\\))", Pattern.DOTALL);

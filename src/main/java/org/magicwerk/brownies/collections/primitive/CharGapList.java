@@ -353,7 +353,7 @@ public class CharGapList extends ICharList {
      * Initialize the list to be empty.
      * The list will have the default initial capacity.
      */
-    void init() {
+    protected void init() {
         init(EMPTY_VALUES, 0);
     }
 
@@ -363,7 +363,7 @@ public class CharGapList extends ICharList {
      *
      * @param coll collection with elements
      */
-    void init(Collection<Character> coll) {
+    protected void init(Collection<Character> coll) {
         char[] array = toArray(coll);
         init(array, array.length);
     }
@@ -374,7 +374,7 @@ public class CharGapList extends ICharList {
      *
      * @param elems array with elements
      */
-    void init(char... elems) {
+    protected void init(char... elems) {
         char[] array = elems.clone();
         init(array, array.length);
     }
@@ -446,7 +446,7 @@ public class CharGapList extends ICharList {
         int oldCapacity = values.length;
         int newCapacity = calculateNewCapacity(minCapacity);
         boolean capacityFits = (newCapacity <= oldCapacity);
-        boolean alreadyNormalized = isNormalized();
+        boolean alreadyNormalized = isNormalizedOrder();
         if (capacityFits && alreadyNormalized) {
             return;
         }
@@ -458,8 +458,19 @@ public class CharGapList extends ICharList {
     /**
      * Checks whether elements are stored normalized, i.e. start is at position 0 and there is no gap.
      */
-    boolean isNormalized() {
+    boolean isNormalizedOrder() {
         return start == 0 && gapSize == 0;
+    }
+
+    /**
+     * Checks whether elements are stored normalized, i.e. start is at position 0 and there is no gap, and the array has has the correct size.
+     */
+    protected boolean isNormalizedArray() {
+        return start == 0 && values.length == size;
+    }
+
+    protected char[] doGetArray() {
+        return values;
     }
 
     /**
@@ -468,7 +479,7 @@ public class CharGapList extends ICharList {
      * @param values	new values array
      * @param size		new size
      */
-    void init(char[] values, int size) {
+    protected void init(char[] values, int size) {
         assert (size <= values.length);
         this.values = (char[]) values;
         this.size = size;
@@ -635,7 +646,7 @@ public class CharGapList extends ICharList {
      * @param len	number of elements used in the buffer
      */
     void releaseAddBuffer(int index, int len) {
-        assert (isNormalized());
+        assert (isNormalizedOrder());
         assert (index + len <= size);
         if (index + len < size) {
             size = index + len;
@@ -1547,38 +1558,6 @@ public class CharGapList extends ICharList {
          */
         private void error() {
             throw new UnsupportedOperationException("list is immutable");
-        }
-    }
-
-    // Special string methods
-    public static CharGapList create(String str) {
-        return new CharGapList(str);
-    }
-
-    public CharGapList(String str) {
-        init(str);
-    }
-
-    public void init(String str) {
-        char[] array = str.toCharArray();
-        init(array, array.length);
-    }
-
-    public void init(CharSequence str) {
-        int len = str.length();
-        char[] array = new char[len];
-        for (int i = 0; i < len; i++) {
-            array[i] = str.charAt(i);
-        }
-        init(array, array.length);
-    }
-
-    @Override
-    public String toString() {
-        if (start == 0 && values.length == size) {
-            return new String(values);
-        } else {
-            return new String(toArray());
         }
     }
 

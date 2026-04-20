@@ -98,9 +98,9 @@ public abstract class IList<E>
 	public IList<E> clone() {
 		try {
 			@SuppressWarnings("unchecked")
-			IList<E> list = (IList<E>) super.clone();
-			list.doClone(this);
-			return list;
+			IList<E> copy = (IList<E>) super.clone();
+			copy.doClone(this);
+			return copy;
 		} catch (CloneNotSupportedException e) {
 			// This shouldn't happen, since we are Cloneable
 			throw new AssertionError(e);
@@ -1020,14 +1020,14 @@ public abstract class IList<E>
 	/**
 	 * @see #removeAll(Collection)
 	 */
-	public boolean removeAll(IList<?> coll) {
+	public boolean removeAll(IList<?> list) {
 		// There is a special implementation accepting an IList
 		// so the method is also available in the primitive classes.
-		checkNonNull(coll);
+		checkNonNull(list);
 		boolean modified = false;
 		int size = size();
 		for (int i = 0; i < size; i++) {
-			if (coll.contains(doGet(i))) {
+			if (list.contains(doGet(i))) {
 				doRemove(i);
 				size--;
 				i--;
@@ -1058,14 +1058,14 @@ public abstract class IList<E>
 	/**
 	 * @see #retainAll(Collection)
 	 */
-	public boolean retainAll(IList<?> coll) {
+	public boolean retainAll(IList<?> list) {
 		// There is a special implementation accepting an IList
 		// so the method is also available in the primitive classes.
-		checkNonNull(coll);
+		checkNonNull(list);
 		boolean modified = false;
 		int size = size();
 		for (int i = 0; i < size; i++) {
-			if (!coll.contains(doGet(i))) {
+			if (!list.contains(doGet(i))) {
 				doRemove(i);
 				size--;
 				i--;

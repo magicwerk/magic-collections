@@ -87,7 +87,7 @@ public class GapListsTest {
 	public static void testReader() {
 		try {
 			StringReader reader = new StringReader("de");
-			CharGapList list = CharGapList.create("ab");
+			CharGapList list = CharGapList.create(new char[] { 'a', 'b' });
 			int index = list.size();
 			int len = 20;
 			int read = GapLists.read(reader, list, len);

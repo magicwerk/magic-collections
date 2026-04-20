@@ -224,7 +224,7 @@ public class GapListTest {
 	}
 
 	static void printBufferInfo(GapList<String> list) {
-		StringFormatter.println("{} (size={}, capacity={}, normalized={})", list, list.size(), list.capacity(), list.isNormalized());
+		StringFormatter.println("{} (size={}, capacity={}, normalized={})", list, list.size(), list.capacity(), list.isNormalizedOrder());
 	}
 
 	// End test buffer

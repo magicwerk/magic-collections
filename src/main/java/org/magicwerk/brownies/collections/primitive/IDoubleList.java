@@ -48,7 +48,7 @@ import java.util.function.UnaryOperator;
  * @see	    java.util.ArrayList
  * @see	    java.util.LinkedList
  */
-public abstract class IDoubleList implements IDoubleListable, IPrimitiveList {
+public abstract class IDoubleList implements IIDoubleList,  IDoubleListable, IPrimitiveList {
 
     /**
      * Copies the collection values into an array.
@@ -85,12 +85,12 @@ public abstract class IDoubleList implements IDoubleListable, IPrimitiveList {
      *
      * @return a clone of this list
      */
-    public IDoubleList clone() {
+    public IIDoubleList clone() {
         try {
             @SuppressWarnings("unchecked")
-            IDoubleList list = (IDoubleList) super.clone();
-            list.doClone(this);
-            return list;
+            IDoubleList copy = (IDoubleList) super.clone();
+            copy.doClone(this);
+            return copy;
         } catch (CloneNotSupportedException e) {
             // This shouldn't happen, since we are Cloneable
             throw new AssertionError(e);
@@ -103,7 +103,7 @@ public abstract class IDoubleList implements IDoubleListable, IPrimitiveList {
      *
      * @return  an empty copy of this list
      */
-    public IDoubleList crop() {
+    public IIDoubleList crop() {
         return doCreate(0);
     }
 
@@ -321,7 +321,7 @@ public abstract class IDoubleList implements IDoubleListable, IPrimitiveList {
             return false;
         }
         @SuppressWarnings("unchecked")
-        IDoubleList list = (IDoubleList) obj;
+        IIDoubleList list = (IDoubleList) obj;
         int size = size();
         if (size != list.size()) {
             return false;
@@ -431,8 +431,8 @@ public abstract class IDoubleList implements IDoubleListable, IPrimitiveList {
      * @param elem	element to look for
      * @return		all elements in the list equal to the specified element
      */
-    public IDoubleList getAll(double elem) {
-        IDoubleList list = doCreate(-1);
+    public IIDoubleList getAll(double elem) {
+        IIDoubleList list = doCreate(-1);
         int size = size();
         for (int i = 0; i < size; i++) {
             double e = doGet(i);
@@ -563,8 +563,8 @@ public abstract class IDoubleList implements IDoubleListable, IPrimitiveList {
      * @param predicate	predicate used for filtering
      * @return			created list
      */
-    public IDoubleList filter(Predicate<Double> predicate) {
-        IDoubleList list = doCreate(-1);
+    public IIDoubleList filter(Predicate<Double> predicate) {
+        IIDoubleList list = doCreate(-1);
         int size = size();
         for (int i = 0; i < size; i++) {
             double e = doGet(i);
@@ -634,7 +634,7 @@ public abstract class IDoubleList implements IDoubleListable, IPrimitiveList {
      * @param predicate	predicate
      * @return			elements which have been removed from the list
      */
-    public IDoubleList extractIf(Predicate<Double> predicate) {
+    public IIDoubleList extractIf(Predicate<Double> predicate) {
         // Design: high performance if all or none elements are removed
         // meaning of removed: ==this: all elements are removed, 0: none elements are removed, else: some elements are removed
         IDoubleList removed = this;
@@ -904,8 +904,8 @@ public abstract class IDoubleList implements IDoubleListable, IPrimitiveList {
      * @param elem	element
      * @return		removed equal elements (never null)
      */
-    public IDoubleList removeAll(double elem) {
-        IDoubleList list = doCreate(-1);
+    public IIDoubleList removeAll(double elem) {
+        IIDoubleList list = doCreate(-1);
         int size = size();
         for (int i = 0; i < size; i++) {
             double e = doGet(i);
@@ -939,14 +939,14 @@ public abstract class IDoubleList implements IDoubleListable, IPrimitiveList {
     /**
      * @see #removeAll(Collection)
      */
-    public boolean removeAll(IDoubleList coll) {
+    public boolean removeAll(IIDoubleList list) {
         // There is a special implementation accepting an IDoubleList
         // so the method is also available in the primitive classes.
-        checkNonNull(coll);
+        checkNonNull(list);
         boolean modified = false;
         int size = size();
         for (int i = 0; i < size; i++) {
-            if (coll.contains(doGet(i))) {
+            if (list.contains(doGet(i))) {
                 doRemove(i);
                 size--;
                 i--;
@@ -976,14 +976,14 @@ public abstract class IDoubleList implements IDoubleListable, IPrimitiveList {
     /**
      * @see #retainAll(Collection)
      */
-    public boolean retainAll(IDoubleList coll) {
+    public boolean retainAll(IIDoubleList list) {
         // There is a special implementation accepting an IDoubleList
         // so the method is also available in the primitive classes.
-        checkNonNull(coll);
+        checkNonNull(list);
         boolean modified = false;
         int size = size();
         for (int i = 0; i < size; i++) {
-            if (!coll.contains(doGet(i))) {
+            if (!list.contains(doGet(i))) {
                 doRemove(i);
                 size--;
                 i--;
@@ -1550,9 +1550,9 @@ public abstract class IDoubleList implements IDoubleListable, IPrimitiveList {
      * @param len   number of elements to retrieve
      * @return      list containing the specified range of elements
      */
-    public IDoubleList getAll(int index, int len) {
+    public IIDoubleList getAll(int index, int len) {
         checkRange(index, len);
-        IDoubleList list = doCreate(len);
+        IIDoubleList list = doCreate(len);
         for (int i = 0; i < len; i++) {
             list.add(doGet(index + i));
         }
@@ -1566,9 +1566,9 @@ public abstract class IDoubleList implements IDoubleListable, IPrimitiveList {
      * @param len   number of elements to retrieve
      * @return      list containing the specified range of elements
      */
-    public IDoubleList extract(int index, int len) {
+    public IIDoubleList extract(int index, int len) {
         checkRange(index, len);
-        IDoubleList list = doCreate(len);
+        IIDoubleList list = doCreate(len);
         for (int i = 0; i < len; i++) {
             list.add(doGet(index + i));
         }
@@ -1620,7 +1620,7 @@ public abstract class IDoubleList implements IDoubleListable, IPrimitiveList {
      * @return <tt>true</tt> if this list changed as a result of the call
      * @throws NullPointerException if the specified list is null
      */
-    public boolean addAll(IDoubleList list) {
+    public boolean addAll(IIDoubleList list) {
         return doAddAll(-1, list);
     }
 
@@ -1637,7 +1637,7 @@ public abstract class IDoubleList implements IDoubleListable, IPrimitiveList {
      * @throws IndexOutOfBoundsException if the index is invalid
      * @throws NullPointerException if the specified collection is null
      */
-    public boolean addAll(int index, IDoubleList list) {
+    public boolean addAll(int index, IIDoubleList list) {
         checkIndexAdd(index);
         return doAddAll(index, list);
     }
@@ -1743,7 +1743,7 @@ public abstract class IDoubleList implements IDoubleListable, IPrimitiveList {
      * @param index index of first element to set
      * @param list  list with elements to set
      */
-    public void setAll(int index, IDoubleList list) {
+    public void setAll(int index, IIDoubleList list) {
         int listSize = list.size();
         checkRange(index, listSize);
         doReplace(index, listSize, list);
@@ -1799,7 +1799,7 @@ public abstract class IDoubleList implements IDoubleListable, IPrimitiveList {
      * @param index index of first element to set or add
      * @param list  list with elements to set or add
      */
-    public void putAll(int index, IDoubleList list) {
+    public void putAll(int index, IIDoubleList list) {
         doPutAll(index, list);
     }
 
@@ -1858,7 +1858,7 @@ public abstract class IDoubleList implements IDoubleListable, IPrimitiveList {
      * @param list 	list with elements
      * @throws 		IndexOutOfBoundsException if the length is invalid
      */
-    public void initAll(IDoubleList list) {
+    public void initAll(IIDoubleList list) {
         doInitAll(list);
     }
 
@@ -1993,7 +1993,7 @@ public abstract class IDoubleList implements IDoubleListable, IPrimitiveList {
      * @param list  list with elements which replace the old elements, use null if elements should only be removed
      * @throws 		IndexOutOfBoundsException if the range is invalid
      */
-    public void replaceAll(int index, int len, IDoubleList list) {
+    public void replaceAll(int index, int len, IIDoubleList list) {
         replace(index, len, list);
     }
 

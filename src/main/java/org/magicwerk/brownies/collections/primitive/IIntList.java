@@ -48,7 +48,7 @@ import java.util.function.UnaryOperator;
  * @see	    java.util.ArrayList
  * @see	    java.util.LinkedList
  */
-public abstract class IIntList implements IIntListable, IPrimitiveList {
+public abstract class IIntList implements IIIntList,  IIntListable, IPrimitiveList {
 
     /**
      * Copies the collection values into an array.
@@ -85,12 +85,12 @@ public abstract class IIntList implements IIntListable, IPrimitiveList {
      *
      * @return a clone of this list
      */
-    public IIntList clone() {
+    public IIIntList clone() {
         try {
             @SuppressWarnings("unchecked")
-            IIntList list = (IIntList) super.clone();
-            list.doClone(this);
-            return list;
+            IIntList copy = (IIntList) super.clone();
+            copy.doClone(this);
+            return copy;
         } catch (CloneNotSupportedException e) {
             // This shouldn't happen, since we are Cloneable
             throw new AssertionError(e);
@@ -103,7 +103,7 @@ public abstract class IIntList implements IIntListable, IPrimitiveList {
      *
      * @return  an empty copy of this list
      */
-    public IIntList crop() {
+    public IIIntList crop() {
         return doCreate(0);
     }
 
@@ -321,7 +321,7 @@ public abstract class IIntList implements IIntListable, IPrimitiveList {
             return false;
         }
         @SuppressWarnings("unchecked")
-        IIntList list = (IIntList) obj;
+        IIIntList list = (IIntList) obj;
         int size = size();
         if (size != list.size()) {
             return false;
@@ -430,8 +430,8 @@ public abstract class IIntList implements IIntListable, IPrimitiveList {
      * @param elem	element to look for
      * @return		all elements in the list equal to the specified element
      */
-    public IIntList getAll(int elem) {
-        IIntList list = doCreate(-1);
+    public IIIntList getAll(int elem) {
+        IIIntList list = doCreate(-1);
         int size = size();
         for (int i = 0; i < size; i++) {
             int e = doGet(i);
@@ -562,8 +562,8 @@ public abstract class IIntList implements IIntListable, IPrimitiveList {
      * @param predicate	predicate used for filtering
      * @return			created list
      */
-    public IIntList filter(Predicate<Integer> predicate) {
-        IIntList list = doCreate(-1);
+    public IIIntList filter(Predicate<Integer> predicate) {
+        IIIntList list = doCreate(-1);
         int size = size();
         for (int i = 0; i < size; i++) {
             int e = doGet(i);
@@ -633,7 +633,7 @@ public abstract class IIntList implements IIntListable, IPrimitiveList {
      * @param predicate	predicate
      * @return			elements which have been removed from the list
      */
-    public IIntList extractIf(Predicate<Integer> predicate) {
+    public IIIntList extractIf(Predicate<Integer> predicate) {
         // Design: high performance if all or none elements are removed
         // meaning of removed: ==this: all elements are removed, 0: none elements are removed, else: some elements are removed
         IIntList removed = this;
@@ -903,8 +903,8 @@ public abstract class IIntList implements IIntListable, IPrimitiveList {
      * @param elem	element
      * @return		removed equal elements (never null)
      */
-    public IIntList removeAll(int elem) {
-        IIntList list = doCreate(-1);
+    public IIIntList removeAll(int elem) {
+        IIIntList list = doCreate(-1);
         int size = size();
         for (int i = 0; i < size; i++) {
             int e = doGet(i);
@@ -938,14 +938,14 @@ public abstract class IIntList implements IIntListable, IPrimitiveList {
     /**
      * @see #removeAll(Collection)
      */
-    public boolean removeAll(IIntList coll) {
+    public boolean removeAll(IIIntList list) {
         // There is a special implementation accepting an IIntList
         // so the method is also available in the primitive classes.
-        checkNonNull(coll);
+        checkNonNull(list);
         boolean modified = false;
         int size = size();
         for (int i = 0; i < size; i++) {
-            if (coll.contains(doGet(i))) {
+            if (list.contains(doGet(i))) {
                 doRemove(i);
                 size--;
                 i--;
@@ -975,14 +975,14 @@ public abstract class IIntList implements IIntListable, IPrimitiveList {
     /**
      * @see #retainAll(Collection)
      */
-    public boolean retainAll(IIntList coll) {
+    public boolean retainAll(IIIntList list) {
         // There is a special implementation accepting an IIntList
         // so the method is also available in the primitive classes.
-        checkNonNull(coll);
+        checkNonNull(list);
         boolean modified = false;
         int size = size();
         for (int i = 0; i < size; i++) {
-            if (!coll.contains(doGet(i))) {
+            if (!list.contains(doGet(i))) {
                 doRemove(i);
                 size--;
                 i--;
@@ -1549,9 +1549,9 @@ public abstract class IIntList implements IIntListable, IPrimitiveList {
      * @param len   number of elements to retrieve
      * @return      list containing the specified range of elements
      */
-    public IIntList getAll(int index, int len) {
+    public IIIntList getAll(int index, int len) {
         checkRange(index, len);
-        IIntList list = doCreate(len);
+        IIIntList list = doCreate(len);
         for (int i = 0; i < len; i++) {
             list.add(doGet(index + i));
         }
@@ -1565,9 +1565,9 @@ public abstract class IIntList implements IIntListable, IPrimitiveList {
      * @param len   number of elements to retrieve
      * @return      list containing the specified range of elements
      */
-    public IIntList extract(int index, int len) {
+    public IIIntList extract(int index, int len) {
         checkRange(index, len);
-        IIntList list = doCreate(len);
+        IIIntList list = doCreate(len);
         for (int i = 0; i < len; i++) {
             list.add(doGet(index + i));
         }
@@ -1619,7 +1619,7 @@ public abstract class IIntList implements IIntListable, IPrimitiveList {
      * @return <tt>true</tt> if this list changed as a result of the call
      * @throws NullPointerException if the specified list is null
      */
-    public boolean addAll(IIntList list) {
+    public boolean addAll(IIIntList list) {
         return doAddAll(-1, list);
     }
 
@@ -1636,7 +1636,7 @@ public abstract class IIntList implements IIntListable, IPrimitiveList {
      * @throws IndexOutOfBoundsException if the index is invalid
      * @throws NullPointerException if the specified collection is null
      */
-    public boolean addAll(int index, IIntList list) {
+    public boolean addAll(int index, IIIntList list) {
         checkIndexAdd(index);
         return doAddAll(index, list);
     }
@@ -1742,7 +1742,7 @@ public abstract class IIntList implements IIntListable, IPrimitiveList {
      * @param index index of first element to set
      * @param list  list with elements to set
      */
-    public void setAll(int index, IIntList list) {
+    public void setAll(int index, IIIntList list) {
         int listSize = list.size();
         checkRange(index, listSize);
         doReplace(index, listSize, list);
@@ -1798,7 +1798,7 @@ public abstract class IIntList implements IIntListable, IPrimitiveList {
      * @param index index of first element to set or add
      * @param list  list with elements to set or add
      */
-    public void putAll(int index, IIntList list) {
+    public void putAll(int index, IIIntList list) {
         doPutAll(index, list);
     }
 
@@ -1857,7 +1857,7 @@ public abstract class IIntList implements IIntListable, IPrimitiveList {
      * @param list 	list with elements
      * @throws 		IndexOutOfBoundsException if the length is invalid
      */
-    public void initAll(IIntList list) {
+    public void initAll(IIIntList list) {
         doInitAll(list);
     }
 
@@ -1992,7 +1992,7 @@ public abstract class IIntList implements IIntListable, IPrimitiveList {
      * @param list  list with elements which replace the old elements, use null if elements should only be removed
      * @throws 		IndexOutOfBoundsException if the range is invalid
      */
-    public void replaceAll(int index, int len, IIntList list) {
+    public void replaceAll(int index, int len, IIIntList list) {
         replace(index, len, list);
     }
 

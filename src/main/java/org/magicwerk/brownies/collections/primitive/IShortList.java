@@ -48,7 +48,7 @@ import java.util.function.UnaryOperator;
  * @see	    java.util.ArrayList
  * @see	    java.util.LinkedList
  */
-public abstract class IShortList implements IShortListable, IPrimitiveList {
+public abstract class IShortList implements IIShortList,  IShortListable, IPrimitiveList {
 
     /**
      * Copies the collection values into an array.
@@ -85,12 +85,12 @@ public abstract class IShortList implements IShortListable, IPrimitiveList {
      *
      * @return a clone of this list
      */
-    public IShortList clone() {
+    public IIShortList clone() {
         try {
             @SuppressWarnings("unchecked")
-            IShortList list = (IShortList) super.clone();
-            list.doClone(this);
-            return list;
+            IShortList copy = (IShortList) super.clone();
+            copy.doClone(this);
+            return copy;
         } catch (CloneNotSupportedException e) {
             // This shouldn't happen, since we are Cloneable
             throw new AssertionError(e);
@@ -103,7 +103,7 @@ public abstract class IShortList implements IShortListable, IPrimitiveList {
      *
      * @return  an empty copy of this list
      */
-    public IShortList crop() {
+    public IIShortList crop() {
         return doCreate(0);
     }
 
@@ -321,7 +321,7 @@ public abstract class IShortList implements IShortListable, IPrimitiveList {
             return false;
         }
         @SuppressWarnings("unchecked")
-        IShortList list = (IShortList) obj;
+        IIShortList list = (IShortList) obj;
         int size = size();
         if (size != list.size()) {
             return false;
@@ -430,8 +430,8 @@ public abstract class IShortList implements IShortListable, IPrimitiveList {
      * @param elem	element to look for
      * @return		all elements in the list equal to the specified element
      */
-    public IShortList getAll(short elem) {
-        IShortList list = doCreate(-1);
+    public IIShortList getAll(short elem) {
+        IIShortList list = doCreate(-1);
         int size = size();
         for (int i = 0; i < size; i++) {
             short e = doGet(i);
@@ -562,8 +562,8 @@ public abstract class IShortList implements IShortListable, IPrimitiveList {
      * @param predicate	predicate used for filtering
      * @return			created list
      */
-    public IShortList filter(Predicate<Short> predicate) {
-        IShortList list = doCreate(-1);
+    public IIShortList filter(Predicate<Short> predicate) {
+        IIShortList list = doCreate(-1);
         int size = size();
         for (int i = 0; i < size; i++) {
             short e = doGet(i);
@@ -633,7 +633,7 @@ public abstract class IShortList implements IShortListable, IPrimitiveList {
      * @param predicate	predicate
      * @return			elements which have been removed from the list
      */
-    public IShortList extractIf(Predicate<Short> predicate) {
+    public IIShortList extractIf(Predicate<Short> predicate) {
         // Design: high performance if all or none elements are removed
         // meaning of removed: ==this: all elements are removed, (short) 0: none elements are removed, else: some elements are removed
         IShortList removed = this;
@@ -903,8 +903,8 @@ public abstract class IShortList implements IShortListable, IPrimitiveList {
      * @param elem	element
      * @return		removed equal elements (never null)
      */
-    public IShortList removeAll(short elem) {
-        IShortList list = doCreate(-1);
+    public IIShortList removeAll(short elem) {
+        IIShortList list = doCreate(-1);
         int size = size();
         for (int i = 0; i < size; i++) {
             short e = doGet(i);
@@ -938,14 +938,14 @@ public abstract class IShortList implements IShortListable, IPrimitiveList {
     /**
      * @see #removeAll(Collection)
      */
-    public boolean removeAll(IShortList coll) {
+    public boolean removeAll(IIShortList list) {
         // There is a special implementation accepting an IShortList
         // so the method is also available in the primitive classes.
-        checkNonNull(coll);
+        checkNonNull(list);
         boolean modified = false;
         int size = size();
         for (int i = 0; i < size; i++) {
-            if (coll.contains(doGet(i))) {
+            if (list.contains(doGet(i))) {
                 doRemove(i);
                 size--;
                 i--;
@@ -975,14 +975,14 @@ public abstract class IShortList implements IShortListable, IPrimitiveList {
     /**
      * @see #retainAll(Collection)
      */
-    public boolean retainAll(IShortList coll) {
+    public boolean retainAll(IIShortList list) {
         // There is a special implementation accepting an IShortList
         // so the method is also available in the primitive classes.
-        checkNonNull(coll);
+        checkNonNull(list);
         boolean modified = false;
         int size = size();
         for (int i = 0; i < size; i++) {
-            if (!coll.contains(doGet(i))) {
+            if (!list.contains(doGet(i))) {
                 doRemove(i);
                 size--;
                 i--;
@@ -1549,9 +1549,9 @@ public abstract class IShortList implements IShortListable, IPrimitiveList {
      * @param len   number of elements to retrieve
      * @return      list containing the specified range of elements
      */
-    public IShortList getAll(int index, int len) {
+    public IIShortList getAll(int index, int len) {
         checkRange(index, len);
-        IShortList list = doCreate(len);
+        IIShortList list = doCreate(len);
         for (int i = 0; i < len; i++) {
             list.add(doGet(index + i));
         }
@@ -1565,9 +1565,9 @@ public abstract class IShortList implements IShortListable, IPrimitiveList {
      * @param len   number of elements to retrieve
      * @return      list containing the specified range of elements
      */
-    public IShortList extract(int index, int len) {
+    public IIShortList extract(int index, int len) {
         checkRange(index, len);
-        IShortList list = doCreate(len);
+        IIShortList list = doCreate(len);
         for (int i = 0; i < len; i++) {
             list.add(doGet(index + i));
         }
@@ -1619,7 +1619,7 @@ public abstract class IShortList implements IShortListable, IPrimitiveList {
      * @return <tt>true</tt> if this list changed as a result of the call
      * @throws NullPointerException if the specified list is null
      */
-    public boolean addAll(IShortList list) {
+    public boolean addAll(IIShortList list) {
         return doAddAll(-1, list);
     }
 
@@ -1636,7 +1636,7 @@ public abstract class IShortList implements IShortListable, IPrimitiveList {
      * @throws IndexOutOfBoundsException if the index is invalid
      * @throws NullPointerException if the specified collection is null
      */
-    public boolean addAll(int index, IShortList list) {
+    public boolean addAll(int index, IIShortList list) {
         checkIndexAdd(index);
         return doAddAll(index, list);
     }
@@ -1742,7 +1742,7 @@ public abstract class IShortList implements IShortListable, IPrimitiveList {
      * @param index index of first element to set
      * @param list  list with elements to set
      */
-    public void setAll(int index, IShortList list) {
+    public void setAll(int index, IIShortList list) {
         int listSize = list.size();
         checkRange(index, listSize);
         doReplace(index, listSize, list);
@@ -1798,7 +1798,7 @@ public abstract class IShortList implements IShortListable, IPrimitiveList {
      * @param index index of first element to set or add
      * @param list  list with elements to set or add
      */
-    public void putAll(int index, IShortList list) {
+    public void putAll(int index, IIShortList list) {
         doPutAll(index, list);
     }
 
@@ -1857,7 +1857,7 @@ public abstract class IShortList implements IShortListable, IPrimitiveList {
      * @param list 	list with elements
      * @throws 		IndexOutOfBoundsException if the length is invalid
      */
-    public void initAll(IShortList list) {
+    public void initAll(IIShortList list) {
         doInitAll(list);
     }
 
@@ -1992,7 +1992,7 @@ public abstract class IShortList implements IShortListable, IPrimitiveList {
      * @param list  list with elements which replace the old elements, use null if elements should only be removed
      * @throws 		IndexOutOfBoundsException if the range is invalid
      */
-    public void replaceAll(int index, int len, IShortList list) {
+    public void replaceAll(int index, int len, IIShortList list) {
         replace(index, len, list);
     }
 

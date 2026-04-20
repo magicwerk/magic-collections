@@ -48,7 +48,7 @@ import java.util.function.UnaryOperator;
  * @see	    java.util.ArrayList
  * @see	    java.util.LinkedList
  */
-public abstract class IFloatList implements IFloatListable, IPrimitiveList {
+public abstract class IFloatList implements IIFloatList,  IFloatListable, IPrimitiveList {
 
     /**
      * Copies the collection values into an array.
@@ -85,12 +85,12 @@ public abstract class IFloatList implements IFloatListable, IPrimitiveList {
      *
      * @return a clone of this list
      */
-    public IFloatList clone() {
+    public IIFloatList clone() {
         try {
             @SuppressWarnings("unchecked")
-            IFloatList list = (IFloatList) super.clone();
-            list.doClone(this);
-            return list;
+            IFloatList copy = (IFloatList) super.clone();
+            copy.doClone(this);
+            return copy;
         } catch (CloneNotSupportedException e) {
             // This shouldn't happen, since we are Cloneable
             throw new AssertionError(e);
@@ -103,7 +103,7 @@ public abstract class IFloatList implements IFloatListable, IPrimitiveList {
      *
      * @return  an empty copy of this list
      */
-    public IFloatList crop() {
+    public IIFloatList crop() {
         return doCreate(0);
     }
 
@@ -321,7 +321,7 @@ public abstract class IFloatList implements IFloatListable, IPrimitiveList {
             return false;
         }
         @SuppressWarnings("unchecked")
-        IFloatList list = (IFloatList) obj;
+        IIFloatList list = (IFloatList) obj;
         int size = size();
         if (size != list.size()) {
             return false;
@@ -431,8 +431,8 @@ public abstract class IFloatList implements IFloatListable, IPrimitiveList {
      * @param elem	element to look for
      * @return		all elements in the list equal to the specified element
      */
-    public IFloatList getAll(float elem) {
-        IFloatList list = doCreate(-1);
+    public IIFloatList getAll(float elem) {
+        IIFloatList list = doCreate(-1);
         int size = size();
         for (int i = 0; i < size; i++) {
             float e = doGet(i);
@@ -563,8 +563,8 @@ public abstract class IFloatList implements IFloatListable, IPrimitiveList {
      * @param predicate	predicate used for filtering
      * @return			created list
      */
-    public IFloatList filter(Predicate<Float> predicate) {
-        IFloatList list = doCreate(-1);
+    public IIFloatList filter(Predicate<Float> predicate) {
+        IIFloatList list = doCreate(-1);
         int size = size();
         for (int i = 0; i < size; i++) {
             float e = doGet(i);
@@ -634,7 +634,7 @@ public abstract class IFloatList implements IFloatListable, IPrimitiveList {
      * @param predicate	predicate
      * @return			elements which have been removed from the list
      */
-    public IFloatList extractIf(Predicate<Float> predicate) {
+    public IIFloatList extractIf(Predicate<Float> predicate) {
         // Design: high performance if all or none elements are removed
         // meaning of removed: ==this: all elements are removed, 0: none elements are removed, else: some elements are removed
         IFloatList removed = this;
@@ -904,8 +904,8 @@ public abstract class IFloatList implements IFloatListable, IPrimitiveList {
      * @param elem	element
      * @return		removed equal elements (never null)
      */
-    public IFloatList removeAll(float elem) {
-        IFloatList list = doCreate(-1);
+    public IIFloatList removeAll(float elem) {
+        IIFloatList list = doCreate(-1);
         int size = size();
         for (int i = 0; i < size; i++) {
             float e = doGet(i);
@@ -939,14 +939,14 @@ public abstract class IFloatList implements IFloatListable, IPrimitiveList {
     /**
      * @see #removeAll(Collection)
      */
-    public boolean removeAll(IFloatList coll) {
+    public boolean removeAll(IIFloatList list) {
         // There is a special implementation accepting an IFloatList
         // so the method is also available in the primitive classes.
-        checkNonNull(coll);
+        checkNonNull(list);
         boolean modified = false;
         int size = size();
         for (int i = 0; i < size; i++) {
-            if (coll.contains(doGet(i))) {
+            if (list.contains(doGet(i))) {
                 doRemove(i);
                 size--;
                 i--;
@@ -976,14 +976,14 @@ public abstract class IFloatList implements IFloatListable, IPrimitiveList {
     /**
      * @see #retainAll(Collection)
      */
-    public boolean retainAll(IFloatList coll) {
+    public boolean retainAll(IIFloatList list) {
         // There is a special implementation accepting an IFloatList
         // so the method is also available in the primitive classes.
-        checkNonNull(coll);
+        checkNonNull(list);
         boolean modified = false;
         int size = size();
         for (int i = 0; i < size; i++) {
-            if (!coll.contains(doGet(i))) {
+            if (!list.contains(doGet(i))) {
                 doRemove(i);
                 size--;
                 i--;
@@ -1550,9 +1550,9 @@ public abstract class IFloatList implements IFloatListable, IPrimitiveList {
      * @param len   number of elements to retrieve
      * @return      list containing the specified range of elements
      */
-    public IFloatList getAll(int index, int len) {
+    public IIFloatList getAll(int index, int len) {
         checkRange(index, len);
-        IFloatList list = doCreate(len);
+        IIFloatList list = doCreate(len);
         for (int i = 0; i < len; i++) {
             list.add(doGet(index + i));
         }
@@ -1566,9 +1566,9 @@ public abstract class IFloatList implements IFloatListable, IPrimitiveList {
      * @param len   number of elements to retrieve
      * @return      list containing the specified range of elements
      */
-    public IFloatList extract(int index, int len) {
+    public IIFloatList extract(int index, int len) {
         checkRange(index, len);
-        IFloatList list = doCreate(len);
+        IIFloatList list = doCreate(len);
         for (int i = 0; i < len; i++) {
             list.add(doGet(index + i));
         }
@@ -1620,7 +1620,7 @@ public abstract class IFloatList implements IFloatListable, IPrimitiveList {
      * @return <tt>true</tt> if this list changed as a result of the call
      * @throws NullPointerException if the specified list is null
      */
-    public boolean addAll(IFloatList list) {
+    public boolean addAll(IIFloatList list) {
         return doAddAll(-1, list);
     }
 
@@ -1637,7 +1637,7 @@ public abstract class IFloatList implements IFloatListable, IPrimitiveList {
      * @throws IndexOutOfBoundsException if the index is invalid
      * @throws NullPointerException if the specified collection is null
      */
-    public boolean addAll(int index, IFloatList list) {
+    public boolean addAll(int index, IIFloatList list) {
         checkIndexAdd(index);
         return doAddAll(index, list);
     }
@@ -1743,7 +1743,7 @@ public abstract class IFloatList implements IFloatListable, IPrimitiveList {
      * @param index index of first element to set
      * @param list  list with elements to set
      */
-    public void setAll(int index, IFloatList list) {
+    public void setAll(int index, IIFloatList list) {
         int listSize = list.size();
         checkRange(index, listSize);
         doReplace(index, listSize, list);
@@ -1799,7 +1799,7 @@ public abstract class IFloatList implements IFloatListable, IPrimitiveList {
      * @param index index of first element to set or add
      * @param list  list with elements to set or add
      */
-    public void putAll(int index, IFloatList list) {
+    public void putAll(int index, IIFloatList list) {
         doPutAll(index, list);
     }
 
@@ -1858,7 +1858,7 @@ public abstract class IFloatList implements IFloatListable, IPrimitiveList {
      * @param list 	list with elements
      * @throws 		IndexOutOfBoundsException if the length is invalid
      */
-    public void initAll(IFloatList list) {
+    public void initAll(IIFloatList list) {
         doInitAll(list);
     }
 
@@ -1993,7 +1993,7 @@ public abstract class IFloatList implements IFloatListable, IPrimitiveList {
      * @param list  list with elements which replace the old elements, use null if elements should only be removed
      * @throws 		IndexOutOfBoundsException if the range is invalid
      */
-    public void replaceAll(int index, int len, IFloatList list) {
+    public void replaceAll(int index, int len, IIFloatList list) {
         replace(index, len, list);
     }
 

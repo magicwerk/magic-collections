@@ -353,7 +353,7 @@ public class IntGapList extends IIntList {
      * Initialize the list to be empty.
      * The list will have the default initial capacity.
      */
-    void init() {
+    protected void init() {
         init(EMPTY_VALUES, 0);
     }
 
@@ -363,7 +363,7 @@ public class IntGapList extends IIntList {
      *
      * @param coll collection with elements
      */
-    void init(Collection<Integer> coll) {
+    protected void init(Collection<Integer> coll) {
         int[] array = toArray(coll);
         init(array, array.length);
     }
@@ -374,7 +374,7 @@ public class IntGapList extends IIntList {
      *
      * @param elems array with elements
      */
-    void init(int... elems) {
+    protected void init(int... elems) {
         int[] array = elems.clone();
         init(array, array.length);
     }
@@ -446,7 +446,7 @@ public class IntGapList extends IIntList {
         int oldCapacity = values.length;
         int newCapacity = calculateNewCapacity(minCapacity);
         boolean capacityFits = (newCapacity <= oldCapacity);
-        boolean alreadyNormalized = isNormalized();
+        boolean alreadyNormalized = isNormalizedOrder();
         if (capacityFits && alreadyNormalized) {
             return;
         }
@@ -458,8 +458,19 @@ public class IntGapList extends IIntList {
     /**
      * Checks whether elements are stored normalized, i.e. start is at position 0 and there is no gap.
      */
-    boolean isNormalized() {
+    boolean isNormalizedOrder() {
         return start == 0 && gapSize == 0;
+    }
+
+    /**
+     * Checks whether elements are stored normalized, i.e. start is at position 0 and there is no gap, and the array has has the correct size.
+     */
+    protected boolean isNormalizedArray() {
+        return start == 0 && values.length == size;
+    }
+
+    protected int[] doGetArray() {
+        return values;
     }
 
     /**
@@ -468,7 +479,7 @@ public class IntGapList extends IIntList {
      * @param values	new values array
      * @param size		new size
      */
-    void init(int[] values, int size) {
+    protected void init(int[] values, int size) {
         assert (size <= values.length);
         this.values = (int[]) values;
         this.size = size;
@@ -635,7 +646,7 @@ public class IntGapList extends IIntList {
      * @param len	number of elements used in the buffer
      */
     void releaseAddBuffer(int index, int len) {
-        assert (isNormalized());
+        assert (isNormalizedOrder());
         assert (index + len <= size);
         if (index + len < size) {
             size = index + len;

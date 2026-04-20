@@ -48,7 +48,7 @@ import java.util.function.UnaryOperator;
  * @see	    java.util.ArrayList
  * @see	    java.util.LinkedList
  */
-public abstract class IBooleanList implements IBooleanListable, IPrimitiveList {
+public abstract class IBooleanList implements IIBooleanList,  IBooleanListable, IPrimitiveList {
 
     /**
      * Copies the collection values into an array.
@@ -85,12 +85,12 @@ public abstract class IBooleanList implements IBooleanListable, IPrimitiveList {
      *
      * @return a clone of this list
      */
-    public IBooleanList clone() {
+    public IIBooleanList clone() {
         try {
             @SuppressWarnings("unchecked")
-            IBooleanList list = (IBooleanList) super.clone();
-            list.doClone(this);
-            return list;
+            IBooleanList copy = (IBooleanList) super.clone();
+            copy.doClone(this);
+            return copy;
         } catch (CloneNotSupportedException e) {
             // This shouldn't happen, since we are Cloneable
             throw new AssertionError(e);
@@ -103,7 +103,7 @@ public abstract class IBooleanList implements IBooleanListable, IPrimitiveList {
      *
      * @return  an empty copy of this list
      */
-    public IBooleanList crop() {
+    public IIBooleanList crop() {
         return doCreate(0);
     }
 
@@ -321,7 +321,7 @@ public abstract class IBooleanList implements IBooleanListable, IPrimitiveList {
             return false;
         }
         @SuppressWarnings("unchecked")
-        IBooleanList list = (IBooleanList) obj;
+        IIBooleanList list = (IBooleanList) obj;
         int size = size();
         if (size != list.size()) {
             return false;
@@ -431,8 +431,8 @@ public abstract class IBooleanList implements IBooleanListable, IPrimitiveList {
      * @param elem	element to look for
      * @return		all elements in the list equal to the specified element
      */
-    public IBooleanList getAll(boolean elem) {
-        IBooleanList list = doCreate(-1);
+    public IIBooleanList getAll(boolean elem) {
+        IIBooleanList list = doCreate(-1);
         int size = size();
         for (int i = 0; i < size; i++) {
             boolean e = doGet(i);
@@ -563,8 +563,8 @@ public abstract class IBooleanList implements IBooleanListable, IPrimitiveList {
      * @param predicate	predicate used for filtering
      * @return			created list
      */
-    public IBooleanList filter(Predicate<Boolean> predicate) {
-        IBooleanList list = doCreate(-1);
+    public IIBooleanList filter(Predicate<Boolean> predicate) {
+        IIBooleanList list = doCreate(-1);
         int size = size();
         for (int i = 0; i < size; i++) {
             boolean e = doGet(i);
@@ -634,7 +634,7 @@ public abstract class IBooleanList implements IBooleanListable, IPrimitiveList {
      * @param predicate	predicate
      * @return			elements which have been removed from the list
      */
-    public IBooleanList extractIf(Predicate<Boolean> predicate) {
+    public IIBooleanList extractIf(Predicate<Boolean> predicate) {
         // Design: high performance if all or none elements are removed
         // meaning of removed: ==this: all elements are removed, false: none elements are removed, else: some elements are removed
         IBooleanList removed = this;
@@ -904,8 +904,8 @@ public abstract class IBooleanList implements IBooleanListable, IPrimitiveList {
      * @param elem	element
      * @return		removed equal elements (never null)
      */
-    public IBooleanList removeAll(boolean elem) {
-        IBooleanList list = doCreate(-1);
+    public IIBooleanList removeAll(boolean elem) {
+        IIBooleanList list = doCreate(-1);
         int size = size();
         for (int i = 0; i < size; i++) {
             boolean e = doGet(i);
@@ -939,14 +939,14 @@ public abstract class IBooleanList implements IBooleanListable, IPrimitiveList {
     /**
      * @see #removeAll(Collection)
      */
-    public boolean removeAll(IBooleanList coll) {
+    public boolean removeAll(IIBooleanList list) {
         // There is a special implementation accepting an IBooleanList
         // so the method is also available in the primitive classes.
-        checkNonNull(coll);
+        checkNonNull(list);
         boolean modified = false;
         int size = size();
         for (int i = 0; i < size; i++) {
-            if (coll.contains(doGet(i))) {
+            if (list.contains(doGet(i))) {
                 doRemove(i);
                 size--;
                 i--;
@@ -976,14 +976,14 @@ public abstract class IBooleanList implements IBooleanListable, IPrimitiveList {
     /**
      * @see #retainAll(Collection)
      */
-    public boolean retainAll(IBooleanList coll) {
+    public boolean retainAll(IIBooleanList list) {
         // There is a special implementation accepting an IBooleanList
         // so the method is also available in the primitive classes.
-        checkNonNull(coll);
+        checkNonNull(list);
         boolean modified = false;
         int size = size();
         for (int i = 0; i < size; i++) {
-            if (!coll.contains(doGet(i))) {
+            if (!list.contains(doGet(i))) {
                 doRemove(i);
                 size--;
                 i--;
@@ -1550,9 +1550,9 @@ public abstract class IBooleanList implements IBooleanListable, IPrimitiveList {
      * @param len   number of elements to retrieve
      * @return      list containing the specified range of elements
      */
-    public IBooleanList getAll(int index, int len) {
+    public IIBooleanList getAll(int index, int len) {
         checkRange(index, len);
-        IBooleanList list = doCreate(len);
+        IIBooleanList list = doCreate(len);
         for (int i = 0; i < len; i++) {
             list.add(doGet(index + i));
         }
@@ -1566,9 +1566,9 @@ public abstract class IBooleanList implements IBooleanListable, IPrimitiveList {
      * @param len   number of elements to retrieve
      * @return      list containing the specified range of elements
      */
-    public IBooleanList extract(int index, int len) {
+    public IIBooleanList extract(int index, int len) {
         checkRange(index, len);
-        IBooleanList list = doCreate(len);
+        IIBooleanList list = doCreate(len);
         for (int i = 0; i < len; i++) {
             list.add(doGet(index + i));
         }
@@ -1620,7 +1620,7 @@ public abstract class IBooleanList implements IBooleanListable, IPrimitiveList {
      * @return <tt>true</tt> if this list changed as a result of the call
      * @throws NullPointerException if the specified list is null
      */
-    public boolean addAll(IBooleanList list) {
+    public boolean addAll(IIBooleanList list) {
         return doAddAll(-1, list);
     }
 
@@ -1637,7 +1637,7 @@ public abstract class IBooleanList implements IBooleanListable, IPrimitiveList {
      * @throws IndexOutOfBoundsException if the index is invalid
      * @throws NullPointerException if the specified collection is null
      */
-    public boolean addAll(int index, IBooleanList list) {
+    public boolean addAll(int index, IIBooleanList list) {
         checkIndexAdd(index);
         return doAddAll(index, list);
     }
@@ -1743,7 +1743,7 @@ public abstract class IBooleanList implements IBooleanListable, IPrimitiveList {
      * @param index index of first element to set
      * @param list  list with elements to set
      */
-    public void setAll(int index, IBooleanList list) {
+    public void setAll(int index, IIBooleanList list) {
         int listSize = list.size();
         checkRange(index, listSize);
         doReplace(index, listSize, list);
@@ -1799,7 +1799,7 @@ public abstract class IBooleanList implements IBooleanListable, IPrimitiveList {
      * @param index index of first element to set or add
      * @param list  list with elements to set or add
      */
-    public void putAll(int index, IBooleanList list) {
+    public void putAll(int index, IIBooleanList list) {
         doPutAll(index, list);
     }
 
@@ -1858,7 +1858,7 @@ public abstract class IBooleanList implements IBooleanListable, IPrimitiveList {
      * @param list 	list with elements
      * @throws 		IndexOutOfBoundsException if the length is invalid
      */
-    public void initAll(IBooleanList list) {
+    public void initAll(IIBooleanList list) {
         doInitAll(list);
     }
 
@@ -1993,7 +1993,7 @@ public abstract class IBooleanList implements IBooleanListable, IPrimitiveList {
      * @param list  list with elements which replace the old elements, use null if elements should only be removed
      * @throws 		IndexOutOfBoundsException if the range is invalid
      */
-    public void replaceAll(int index, int len, IBooleanList list) {
+    public void replaceAll(int index, int len, IIBooleanList list) {
         replace(index, len, list);
     }
 
