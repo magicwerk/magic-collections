@@ -268,11 +268,6 @@ public class BooleanBigList extends IBooleanList {
         return this instanceof ReadOnlyBooleanBigList;
     }
 
-    /**
-     * {@inheritDoc}
-     * <p>
-     * The copy is realized by a copy-on-write approach so also really large lists can efficiently be handled.
-     */
     @Override
     public BooleanBigList copy() {
         if (this instanceof ReadOnlyBooleanBigList) {
@@ -285,10 +280,21 @@ public class BooleanBigList extends IBooleanList {
     }
 
     /**
-     * {@inheritDoc}
+     * Returns a modifiable shallow copy of this list.
+     * The new list will contain the same elements as the source list, i.e. the elements themselves are not copied.
+     * The capacity of the list will be set to the number of elements, i.e. size and capacity are equal.
+     * The returned list will be modifiable, i.e. a read-only list will be copied and be modifiable again.
+     * Use {@link #clone} if a read-only list should not be copied.
      * <p>
-     * The copy is realized by a copy-on-write approach so also really large lists can efficiently be handled.
+     * The copy is realized by a copy-on-write approach so also large lists can efficiently be handled.
+     * If the copy is no longer needed, {@link #releaseShared} must be called to keep the reference counters correct.
      */
+    public BooleanBigList copyShared() {
+        BooleanBigList list = new BooleanBigList(false, null);
+        list.doClone(this, true);
+        return list;
+    }
+
     @Override
     public BooleanBigList clone() {
         if (this instanceof ReadOnlyBooleanBigList) {
@@ -312,11 +318,15 @@ public class BooleanBigList extends IBooleanList {
 
     @Override
     protected void doClone(IBooleanList that) {
+        doClone(that, false);
+    }
+
+    protected void doClone(IBooleanList that, boolean share) {
         BooleanBigList bigList = (BooleanBigList) that;
         bigList.releaseBooleanBlock();
         size = bigList.size;
         blockSize = bigList.blockSize;
-        rootNode = copy(bigList.rootNode);
+        rootNode = copy(bigList.rootNode, share);
         currNode = null;
         currBooleanBlockStart = 0;
         currBooleanBlockEnd = 0;
@@ -337,15 +347,6 @@ public class BooleanBigList extends IBooleanList {
         doInit(blockSize, 0);
     }
 
-    @Override
-    protected void finalize() {
-        // This list will be garbage collected, so unref all blocks.
-        // As it is not reachable by any live objects, if is safe to access it from the GC thread without synchronization
-        if (rootNode != null) {
-            doRelease();
-        }
-    }
-
     protected void doRelease() {
         BooleanBlockNode node = rootNode.min();
         while (node != null) {
@@ -359,7 +360,7 @@ public class BooleanBigList extends IBooleanList {
      * Calling this method manually can improve sharing of blocks as their reference count is updated before the GC is running.
      * Note that you must not use the instance after calling release (typically NullPointerException will result).
      */
-    public void release() {
+    public void releaseShared() {
         doRelease();
         rootNode = null;
         currBooleanBlockStart = -1;
@@ -376,18 +377,26 @@ public class BooleanBigList extends IBooleanList {
      * @param node	source node
      * @return		newly created copy of source
      */
-    private BooleanBlockNode copy(BooleanBlockNode node) {
+    private BooleanBlockNode copy(BooleanBlockNode node, boolean share) {
         BooleanBlockNode newNode = node.min();
         int index = newNode.block.size();
-        BooleanBlockNode newRoot = new BooleanBlockNode(null, index, newNode.block.ref(), null, null);
+        BooleanBlockNode newRoot = new BooleanBlockNode(null, index, copyBooleanBlock(newNode, share), null, null);
         while (true) {
             newNode = newNode.next();
             if (newNode == null) {
                 return newRoot;
             }
             index += newNode.block.size();
-            newRoot = newRoot.insert(index, newNode.block.ref());
+            newRoot = newRoot.insert(index, copyBooleanBlock(newNode, share));
             newRoot.parent = null;
+        }
+    }
+
+    private BooleanBlock copyBooleanBlock(BooleanBlockNode node, boolean share) {
+        if (share) {
+            return node.block.ref();
+        } else {
+            return new BooleanBlock(node.block);
         }
     }
 
@@ -1857,7 +1866,7 @@ public class BooleanBigList extends IBooleanList {
 
     // --- ImmutableBooleanBigList ---
     /**
-     * A read-only version of {@link Key1List}.
+     * A read-only version of {@link BooleanBigList}.
      * It is used to implement both unmodifiable and immutable lists.
      * Note that the client cannot change the list, but the content may change if the underlying list is changed.
      */

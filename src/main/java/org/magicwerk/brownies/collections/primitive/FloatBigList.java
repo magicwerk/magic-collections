@@ -268,11 +268,6 @@ public class FloatBigList extends IFloatList {
         return this instanceof ReadOnlyFloatBigList;
     }
 
-    /**
-     * {@inheritDoc}
-     * <p>
-     * The copy is realized by a copy-on-write approach so also really large lists can efficiently be handled.
-     */
     @Override
     public FloatBigList copy() {
         if (this instanceof ReadOnlyFloatBigList) {
@@ -285,10 +280,21 @@ public class FloatBigList extends IFloatList {
     }
 
     /**
-     * {@inheritDoc}
+     * Returns a modifiable shallow copy of this list.
+     * The new list will contain the same elements as the source list, i.e. the elements themselves are not copied.
+     * The capacity of the list will be set to the number of elements, i.e. size and capacity are equal.
+     * The returned list will be modifiable, i.e. a read-only list will be copied and be modifiable again.
+     * Use {@link #clone} if a read-only list should not be copied.
      * <p>
-     * The copy is realized by a copy-on-write approach so also really large lists can efficiently be handled.
+     * The copy is realized by a copy-on-write approach so also large lists can efficiently be handled.
+     * If the copy is no longer needed, {@link #releaseShared} must be called to keep the reference counters correct.
      */
+    public FloatBigList copyShared() {
+        FloatBigList list = new FloatBigList(false, null);
+        list.doClone(this, true);
+        return list;
+    }
+
     @Override
     public FloatBigList clone() {
         if (this instanceof ReadOnlyFloatBigList) {
@@ -312,11 +318,15 @@ public class FloatBigList extends IFloatList {
 
     @Override
     protected void doClone(IFloatList that) {
+        doClone(that, false);
+    }
+
+    protected void doClone(IFloatList that, boolean share) {
         FloatBigList bigList = (FloatBigList) that;
         bigList.releaseFloatBlock();
         size = bigList.size;
         blockSize = bigList.blockSize;
-        rootNode = copy(bigList.rootNode);
+        rootNode = copy(bigList.rootNode, share);
         currNode = null;
         currFloatBlockStart = 0;
         currFloatBlockEnd = 0;
@@ -337,15 +347,6 @@ public class FloatBigList extends IFloatList {
         doInit(blockSize, 0);
     }
 
-    @Override
-    protected void finalize() {
-        // This list will be garbage collected, so unref all blocks.
-        // As it is not reachable by any live objects, if is safe to access it from the GC thread without synchronization
-        if (rootNode != null) {
-            doRelease();
-        }
-    }
-
     protected void doRelease() {
         FloatBlockNode node = rootNode.min();
         while (node != null) {
@@ -359,7 +360,7 @@ public class FloatBigList extends IFloatList {
      * Calling this method manually can improve sharing of blocks as their reference count is updated before the GC is running.
      * Note that you must not use the instance after calling release (typically NullPointerException will result).
      */
-    public void release() {
+    public void releaseShared() {
         doRelease();
         rootNode = null;
         currFloatBlockStart = -1;
@@ -376,18 +377,26 @@ public class FloatBigList extends IFloatList {
      * @param node	source node
      * @return		newly created copy of source
      */
-    private FloatBlockNode copy(FloatBlockNode node) {
+    private FloatBlockNode copy(FloatBlockNode node, boolean share) {
         FloatBlockNode newNode = node.min();
         int index = newNode.block.size();
-        FloatBlockNode newRoot = new FloatBlockNode(null, index, newNode.block.ref(), null, null);
+        FloatBlockNode newRoot = new FloatBlockNode(null, index, copyFloatBlock(newNode, share), null, null);
         while (true) {
             newNode = newNode.next();
             if (newNode == null) {
                 return newRoot;
             }
             index += newNode.block.size();
-            newRoot = newRoot.insert(index, newNode.block.ref());
+            newRoot = newRoot.insert(index, copyFloatBlock(newNode, share));
             newRoot.parent = null;
+        }
+    }
+
+    private FloatBlock copyFloatBlock(FloatBlockNode node, boolean share) {
+        if (share) {
+            return node.block.ref();
+        } else {
+            return new FloatBlock(node.block);
         }
     }
 
@@ -1857,7 +1866,7 @@ public class FloatBigList extends IFloatList {
 
     // --- ImmutableFloatBigList ---
     /**
-     * A read-only version of {@link Key1List}.
+     * A read-only version of {@link FloatBigList}.
      * It is used to implement both unmodifiable and immutable lists.
      * Note that the client cannot change the list, but the content may change if the underlying list is changed.
      */

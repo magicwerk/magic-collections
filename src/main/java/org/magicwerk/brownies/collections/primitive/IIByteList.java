@@ -54,7 +54,7 @@ public abstract interface IIByteList extends IByteListable, IPrimitiveList {
      * Returns a modifiable shallow copy of this list.
      * The new list will contain the same elements as the source list, i.e. the elements themselves are not copied.
      * The capacity of the list will be set to the number of elements, i.e. size and capacity are equal.
-     * This returned list will be modifiable, i.e. a read-only list will be copied and be modifiable again.
+     * The returned list will be modifiable, i.e. a read-only list will be copied and be modifiable again.
      * Use {@link #clone} if a read-only list should not be copied.
      *
      * @return a modifiable copy of this list

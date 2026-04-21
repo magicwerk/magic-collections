@@ -188,7 +188,7 @@ public class BuildSourceBigList extends FileBuilder {
 						"import org.magicwerk.brownies.collections.GapList;\n" +
 						"import org.magicwerk.brownies.collections.BigList;");
 
-		if ("char".equals(BuildSourceBigList.this.builder.getPrimitiveType())) {
+		if (false && "char".equals(BuildSourceBigList.this.builder.getPrimitiveType())) {
 			String add = "   // Special string methods \r\n" +
 					"\r\n" +
 					"	public static CharBigList create(String str) {\r\n" +

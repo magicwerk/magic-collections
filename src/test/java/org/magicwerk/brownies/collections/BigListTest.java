@@ -47,7 +47,7 @@ public class BigListTest {
 		BigList<Integer> list = new BigList<Integer>();
 		list.addAll(Arrays.asList(1, 2, 3));
 
-		BigList<Integer> copy = list.copy();
+		BigList<Integer> copy = list.copyShared();
 		Assert.assertTrue(copy.equals(list));
 
 		copy.set(1, 9);
@@ -80,7 +80,7 @@ public class BigListTest {
 		Assert.assertTrue(refCount == 1);
 
 		// Create a copy of the source list (with reference counting)
-		List<Integer> copy = list.copy();
+		List<Integer> copy = list.copyShared();
 		refCount = (Integer) ReflectEl.getByExpr(list, "rootNode.block.refCount.value");
 		Assert.assertTrue(refCount == 2);
 
@@ -88,7 +88,7 @@ public class BigListTest {
 		refCount = (Integer) ReflectEl.getByExpr(list, "rootNode.block.refCount.value");
 		Assert.assertTrue(refCount == 1);
 
-		list.release();
+		list.releaseShared();
 		Object rootNode = ReflectEl.getByExpr(list, "rootNode");
 		Assert.assertTrue(rootNode == null);
 	}
@@ -108,7 +108,7 @@ public class BigListTest {
 		int num = 1000;
 		for (int i = 0; i < num; i++) {
 			// Create a copy of the source list (with reference counting)
-			List<Integer> copy = list.copy();
+			List<Integer> copy = list.copyShared();
 
 			// Modify the copy (so a copy of the block is made)
 			copy.set(0, i);

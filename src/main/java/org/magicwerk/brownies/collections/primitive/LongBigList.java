@@ -268,11 +268,6 @@ public class LongBigList extends ILongList {
         return this instanceof ReadOnlyLongBigList;
     }
 
-    /**
-     * {@inheritDoc}
-     * <p>
-     * The copy is realized by a copy-on-write approach so also really large lists can efficiently be handled.
-     */
     @Override
     public LongBigList copy() {
         if (this instanceof ReadOnlyLongBigList) {
@@ -285,10 +280,21 @@ public class LongBigList extends ILongList {
     }
 
     /**
-     * {@inheritDoc}
+     * Returns a modifiable shallow copy of this list.
+     * The new list will contain the same elements as the source list, i.e. the elements themselves are not copied.
+     * The capacity of the list will be set to the number of elements, i.e. size and capacity are equal.
+     * The returned list will be modifiable, i.e. a read-only list will be copied and be modifiable again.
+     * Use {@link #clone} if a read-only list should not be copied.
      * <p>
-     * The copy is realized by a copy-on-write approach so also really large lists can efficiently be handled.
+     * The copy is realized by a copy-on-write approach so also large lists can efficiently be handled.
+     * If the copy is no longer needed, {@link #releaseShared} must be called to keep the reference counters correct.
      */
+    public LongBigList copyShared() {
+        LongBigList list = new LongBigList(false, null);
+        list.doClone(this, true);
+        return list;
+    }
+
     @Override
     public LongBigList clone() {
         if (this instanceof ReadOnlyLongBigList) {
@@ -312,11 +318,15 @@ public class LongBigList extends ILongList {
 
     @Override
     protected void doClone(ILongList that) {
+        doClone(that, false);
+    }
+
+    protected void doClone(ILongList that, boolean share) {
         LongBigList bigList = (LongBigList) that;
         bigList.releaseLongBlock();
         size = bigList.size;
         blockSize = bigList.blockSize;
-        rootNode = copy(bigList.rootNode);
+        rootNode = copy(bigList.rootNode, share);
         currNode = null;
         currLongBlockStart = 0;
         currLongBlockEnd = 0;
@@ -337,15 +347,6 @@ public class LongBigList extends ILongList {
         doInit(blockSize, 0);
     }
 
-    @Override
-    protected void finalize() {
-        // This list will be garbage collected, so unref all blocks.
-        // As it is not reachable by any live objects, if is safe to access it from the GC thread without synchronization
-        if (rootNode != null) {
-            doRelease();
-        }
-    }
-
     protected void doRelease() {
         LongBlockNode node = rootNode.min();
         while (node != null) {
@@ -359,7 +360,7 @@ public class LongBigList extends ILongList {
      * Calling this method manually can improve sharing of blocks as their reference count is updated before the GC is running.
      * Note that you must not use the instance after calling release (typically NullPointerException will result).
      */
-    public void release() {
+    public void releaseShared() {
         doRelease();
         rootNode = null;
         currLongBlockStart = -1;
@@ -376,18 +377,26 @@ public class LongBigList extends ILongList {
      * @param node	source node
      * @return		newly created copy of source
      */
-    private LongBlockNode copy(LongBlockNode node) {
+    private LongBlockNode copy(LongBlockNode node, boolean share) {
         LongBlockNode newNode = node.min();
         int index = newNode.block.size();
-        LongBlockNode newRoot = new LongBlockNode(null, index, newNode.block.ref(), null, null);
+        LongBlockNode newRoot = new LongBlockNode(null, index, copyLongBlock(newNode, share), null, null);
         while (true) {
             newNode = newNode.next();
             if (newNode == null) {
                 return newRoot;
             }
             index += newNode.block.size();
-            newRoot = newRoot.insert(index, newNode.block.ref());
+            newRoot = newRoot.insert(index, copyLongBlock(newNode, share));
             newRoot.parent = null;
+        }
+    }
+
+    private LongBlock copyLongBlock(LongBlockNode node, boolean share) {
+        if (share) {
+            return node.block.ref();
+        } else {
+            return new LongBlock(node.block);
         }
     }
 
@@ -1857,7 +1866,7 @@ public class LongBigList extends ILongList {
 
     // --- ImmutableLongBigList ---
     /**
-     * A read-only version of {@link Key1List}.
+     * A read-only version of {@link LongBigList}.
      * It is used to implement both unmodifiable and immutable lists.
      * Note that the client cannot change the list, but the content may change if the underlying list is changed.
      */

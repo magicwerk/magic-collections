@@ -268,11 +268,6 @@ public class IntBigList extends IIntList {
         return this instanceof ReadOnlyIntBigList;
     }
 
-    /**
-     * {@inheritDoc}
-     * <p>
-     * The copy is realized by a copy-on-write approach so also really large lists can efficiently be handled.
-     */
     @Override
     public IntBigList copy() {
         if (this instanceof ReadOnlyIntBigList) {
@@ -285,10 +280,21 @@ public class IntBigList extends IIntList {
     }
 
     /**
-     * {@inheritDoc}
+     * Returns a modifiable shallow copy of this list.
+     * The new list will contain the same elements as the source list, i.e. the elements themselves are not copied.
+     * The capacity of the list will be set to the number of elements, i.e. size and capacity are equal.
+     * The returned list will be modifiable, i.e. a read-only list will be copied and be modifiable again.
+     * Use {@link #clone} if a read-only list should not be copied.
      * <p>
-     * The copy is realized by a copy-on-write approach so also really large lists can efficiently be handled.
+     * The copy is realized by a copy-on-write approach so also large lists can efficiently be handled.
+     * If the copy is no longer needed, {@link #releaseShared} must be called to keep the reference counters correct.
      */
+    public IntBigList copyShared() {
+        IntBigList list = new IntBigList(false, null);
+        list.doClone(this, true);
+        return list;
+    }
+
     @Override
     public IntBigList clone() {
         if (this instanceof ReadOnlyIntBigList) {
@@ -312,11 +318,15 @@ public class IntBigList extends IIntList {
 
     @Override
     protected void doClone(IIntList that) {
+        doClone(that, false);
+    }
+
+    protected void doClone(IIntList that, boolean share) {
         IntBigList bigList = (IntBigList) that;
         bigList.releaseIntBlock();
         size = bigList.size;
         blockSize = bigList.blockSize;
-        rootNode = copy(bigList.rootNode);
+        rootNode = copy(bigList.rootNode, share);
         currNode = null;
         currIntBlockStart = 0;
         currIntBlockEnd = 0;
@@ -337,15 +347,6 @@ public class IntBigList extends IIntList {
         doInit(blockSize, 0);
     }
 
-    @Override
-    protected void finalize() {
-        // This list will be garbage collected, so unref all blocks.
-        // As it is not reachable by any live objects, if is safe to access it from the GC thread without synchronization
-        if (rootNode != null) {
-            doRelease();
-        }
-    }
-
     protected void doRelease() {
         IntBlockNode node = rootNode.min();
         while (node != null) {
@@ -359,7 +360,7 @@ public class IntBigList extends IIntList {
      * Calling this method manually can improve sharing of blocks as their reference count is updated before the GC is running.
      * Note that you must not use the instance after calling release (typically NullPointerException will result).
      */
-    public void release() {
+    public void releaseShared() {
         doRelease();
         rootNode = null;
         currIntBlockStart = -1;
@@ -376,18 +377,26 @@ public class IntBigList extends IIntList {
      * @param node	source node
      * @return		newly created copy of source
      */
-    private IntBlockNode copy(IntBlockNode node) {
+    private IntBlockNode copy(IntBlockNode node, boolean share) {
         IntBlockNode newNode = node.min();
         int index = newNode.block.size();
-        IntBlockNode newRoot = new IntBlockNode(null, index, newNode.block.ref(), null, null);
+        IntBlockNode newRoot = new IntBlockNode(null, index, copyIntBlock(newNode, share), null, null);
         while (true) {
             newNode = newNode.next();
             if (newNode == null) {
                 return newRoot;
             }
             index += newNode.block.size();
-            newRoot = newRoot.insert(index, newNode.block.ref());
+            newRoot = newRoot.insert(index, copyIntBlock(newNode, share));
             newRoot.parent = null;
+        }
+    }
+
+    private IntBlock copyIntBlock(IntBlockNode node, boolean share) {
+        if (share) {
+            return node.block.ref();
+        } else {
+            return new IntBlock(node.block);
         }
     }
 
@@ -1857,7 +1866,7 @@ public class IntBigList extends IIntList {
 
     // --- ImmutableIntBigList ---
     /**
-     * A read-only version of {@link Key1List}.
+     * A read-only version of {@link IntBigList}.
      * It is used to implement both unmodifiable and immutable lists.
      * Note that the client cannot change the list, but the content may change if the underlying list is changed.
      */

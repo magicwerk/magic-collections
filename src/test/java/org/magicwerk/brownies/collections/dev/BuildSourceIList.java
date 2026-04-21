@@ -394,12 +394,14 @@ public class BuildSourceIList extends FileBuilder {
 
 		src = substitute("I{NAME}List<RR>", src, "IList<R>");
 
-		String tpl = "interface I{NAME}Listable {\r\n"
-				+ "		int size();\r\n"
-				+ "		{PRIMITIVE} get(int index);\r\n"
-				+ "	}";
-		String add = applyTemplate(tpl);
-		src += add;
+		if (!"char".equals(BuildSourceIList.this.builder.getPrimitiveType())) { // FIXME
+			String tpl = "interface I{NAME}Listable {\r\n"
+					+ "		int size();\r\n"
+					+ "		{PRIMITIVE} get(int index);\r\n"
+					+ "	}";
+			String add = applyTemplate(tpl);
+			src += add;
+		}
 
 		return src;
 	}
