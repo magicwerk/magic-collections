@@ -1293,12 +1293,6 @@ public class ByteGapList extends IByteList {
             return false;
         }
         assert (gapSize == 0);
-        int[] physIdx = physIndex(index, index + len);
-        for (int i = 0; i < physIdx.length; i += 2) {
-            for (int j = physIdx[i]; j < physIdx[i + 1]; j++) {
-                values[j] = (byte) 0;
-            }
-        }
         if (index + len == size) {
             // Remove at last position
             end -= len;

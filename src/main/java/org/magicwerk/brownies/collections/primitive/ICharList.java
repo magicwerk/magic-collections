@@ -2015,7 +2015,7 @@ public abstract class ICharList implements IICharList,  ICharListable, IPrimitiv
         doReplace(index, len, list);
     }
 
-    protected boolean doReplace(int index, int len, ICharListable list) {
+    protected void doReplace(int index, int len, ICharListable list) {
         // There is a special implementation accepting an ICharList
         // so the method is also available in the primitive classes.
         assert index >= 0 && index <= size();
@@ -2027,12 +2027,7 @@ public abstract class ICharList implements IICharList,  ICharListable, IPrimitiv
         // Remove elements
         doRemoveAll(index, len);
         // Add elements
-        for (int i = 0; i < listLen; i++) {
-            if (!doAdd(index + i, list.get(i))) {
-                index--;
-            }
-        }
-        return len > 0 || listLen > 0;
+        doAddAll(index, list);
     }
 
     // see java.util.Arrays#fill

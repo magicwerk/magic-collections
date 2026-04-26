@@ -219,6 +219,8 @@ public class BuildSourceGapList extends FileBuilder {
 		src = substitute("\\<\\>\\(false, {DEFAULT}\\)", src, "(false, null)");
 		// return new ByteGapList<>(false, (byte) 0);
 		src = substitute("\\<\\>\\(false, \\({PRIMITIVE}\\) 0\\)", src, "(false, null)");
+		// doRemoveAllFast
+		src = substitute("(?s)// BEGIN:.*: END", src, "");
 		return src;
 	}
 
