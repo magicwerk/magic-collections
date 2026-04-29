@@ -45,8 +45,10 @@ public class GapListTest {
 	}
 
 	static void test() {
-		//testPeekPoll();
+		testBinarySearch();
+		//testClone();
 		//testExtractIf();
+		//testPeekPoll();
 		//testRemoveIf();
 		//testStream();
 		//testParallelStream();
@@ -59,8 +61,7 @@ public class GapListTest {
 		//testInitMult();
 		//testPutAll();
 		//testReplaceAll();
-		//testClone();
-		testBinarySearch();
+		testRotate();
 	}
 
 	static void testSplit() {
@@ -512,7 +513,19 @@ public class GapListTest {
 
 	@Trace(parameters = Trace.THIS | Trace.ALL_PARAMS, result = Trace.THIS)
 	public static void testRotate() {
+		GapList.create().rotate(1);
+
+		getSortedGapList(4).rotate(0);
 		getSortedGapList(4).rotate(1);
+		getSortedGapList(4).rotate(2);
+		getSortedGapList(4).rotate(3);
+		getSortedGapList(4).rotate(4);
+
+		IList<Integer> list = getSortedGapList(4);
+		list.rotate(1);
+		list.rotate(1);
+		list.rotate(1);
+		list.rotate(1);
 
 		getSortedGapList(4).rotate(0, 4, 0);
 		getSortedGapList(4).rotate(0, 4, 1);

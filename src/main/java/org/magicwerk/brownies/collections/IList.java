@@ -2337,6 +2337,9 @@ public abstract class IList<E>
 	 * @param distance	distance to move the elements
 	 */
 	protected void doRotate(int index, int len, int distance) {
+		if (len == 0) {
+			return; // prevent division by zero
+		}
 		distance = distance % len;
 		if (distance < 0) {
 			distance += len;

@@ -1385,6 +1385,45 @@ public class GapList<E> extends IList<E> {
 	}
 
 	@Override
+	public void rotate(int distance) {
+		if (size == 0) {
+			return; // prevent division by zero
+		}
+		distance = distance % size;
+		if (distance < 0) {
+			distance += size;
+		}
+		if (distance == 0) {
+			return;
+		}
+		int capacity = capacity();
+		int move = size - distance;
+		int move2 = capacity() - distance;
+		if (capacity == size) {
+			assert gapSize == 0;
+			start = (start + move) % capacity;
+			end = (end + move) % capacity;
+		} else {
+			if (gapSize == 0) {
+				// create gap
+				gapStart = end;
+				gapSize = capacity() - size;
+				gapIndex = distance;
+				start = (start + move) % size;
+				end = (end + move) % size;
+			} else {
+				gapIndex = (gapIndex + move2) % size;
+				if (gapIndex == 0) {
+					gapStart = 0;
+					gapSize = 0;
+				}
+				start = (start + move2) % capacity;
+				end = (end + move2) % capacity;
+			}
+		}
+	}
+
+	@Override
 	public void sort(int index, int len, Comparator<? super E> comparator) {
 		checkRange(index, len);
 
