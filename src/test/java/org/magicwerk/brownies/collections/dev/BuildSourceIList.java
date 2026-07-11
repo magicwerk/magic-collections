@@ -177,32 +177,22 @@ public class BuildSourceIList extends FileBuilder {
 		});
 
 		src = writeSource(cu, visitor);
-
 		src = processClass(src);
 		src = applyTemplate(src);
 
-		String typeName = applyTemplate("I{NAME}List");
-		String javaFile = typeName + ".java";
+		String baseName = applyTemplate("I{NAME}List");
+		String typeName = applyTemplate("I{NAME}ListImpl");
+		String typeName2 = applyTemplate("I{NAME}List");
+		String pkgDir = ClassTools.getPathFromClass(ClassTools.getParentPackage(srcClass));
 
-		// Write interface "II{NAME}List"
+		// IIntList -> IIntList2
+		src = src.replaceAll("\\b" + baseName + "\\b", typeName);
+		//src = src.replace(baseName, typeName);
+
 		cu = readSource(src);
-		CompilationUnit cu2 = createInterface(cu);
-		String text2 = writeSource(cu2);
+		writeIList(cu, pkgDir, typeName, typeName2);
 
-		String typeName2 = applyTemplate("II{NAME}List");
-		String javaFile2 = typeName2 + ".java";
-		String dstFile2 = PathTools.getPath(
-				srcDir,
-				ClassTools.getPathFromClass(ClassTools.getParentPackage(srcClass)),
-				"primitive",
-				javaFile2);
-		text2 = text2.replace("class " + typeName, "interface " + typeName);
-		text2 = text2.replace(typeName, typeName2);
-		//text2 = RegexTools.remove("implements \\w+, IPrimitiveList", text2);
-		text2 = text2.replace(" implements II", " extends I");
-		FileTools.writeFile().setFile(FilePath.of(dstFile2)).setText(text2).write();
-
-		// Write abstract implementation "I{NAME}List"
+		// Write abstract implementation "I{NAME}ListImpl"
 		TypeDeclaration<?> type = JavaParserTools.getDeclaredType(cu, typeName);
 		handleIListPrimitive(type);
 		src = writeSource(cu);
@@ -210,9 +200,25 @@ public class BuildSourceIList extends FileBuilder {
 
 		src = src.replace(typeName + " list", typeName2 + " list");
 		src = src.replace("public " + typeName, "public " + typeName2);
-		String dstFile = PathTools.getPath(srcDir, ClassTools.getPathFromClass(ClassTools.getParentPackage(srcClass)), "primitive", javaFile);
+
+		String javaFile = typeName + ".java";
+		String dstFile = PathTools.getPath(srcDir, pkgDir, "primitive", javaFile);
 		setFile(dstFile);
 		setFileContent(src);
+	}
+
+	/** Write I{NAME}List.java */
+	void writeIList(CompilationUnit cu, String pkgDir, String typeName, String typeName2) {
+		CompilationUnit cu2 = createInterface(cu);
+		String text2 = writeSource(cu2);
+		text2 = text2.replace("class " + typeName, "interface " + typeName);
+		text2 = text2.replace(typeName, typeName2);
+		//text2 = RegexTools.remove("implements \\w+, IPrimitiveList", text2);
+		text2 = text2.replace(" implements I", " extends I");
+
+		String javaFile2 = typeName2 + ".java";
+		String dstFile2 = PathTools.getPath(srcDir, pkgDir, "primitive", javaFile2);
+		FileTools.writeFile().setFile(FilePath.of(dstFile2)).setText(text2).write();
 	}
 
 	CompilationUnit createInterface(CompilationUnit cu) {

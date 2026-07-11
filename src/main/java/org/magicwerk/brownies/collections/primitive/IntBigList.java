@@ -48,7 +48,7 @@ import org.magicwerk.brownies.collections.IList;
  *
  * @author Thomas Mauch
  */
-public class IntBigList extends IIntList {
+public class IntBigList extends IIntListImpl {
 
     /**
      * UID for serialization
@@ -305,7 +305,7 @@ public class IntBigList extends IIntList {
     }
 
     @Override
-    protected void doAssign(IIntList that) {
+    protected void doAssign(IIntListImpl that) {
         IntBigList list = (IntBigList) that;
         this.size = list.size;
         this.blockSize = list.blockSize;
@@ -317,11 +317,11 @@ public class IntBigList extends IIntList {
     }
 
     @Override
-    protected void doClone(IIntList that) {
+    protected void doClone(IIntListImpl that) {
         doClone(that, false);
     }
 
-    protected void doClone(IIntList that, boolean share) {
+    protected void doClone(IIntListImpl that, boolean share) {
         IntBigList bigList = (IntBigList) that;
         bigList.releaseIntBlock();
         size = bigList.size;
@@ -1195,7 +1195,7 @@ public class IntBigList extends IIntList {
     }
 
     @Override
-    protected IIntList doCreate(int capacity) {
+    protected IIntListImpl doCreate(int capacity) {
         if (capacity <= blockSize) {
             return new IntBigList(this.blockSize);
         } else {

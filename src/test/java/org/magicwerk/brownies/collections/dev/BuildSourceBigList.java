@@ -97,6 +97,13 @@ public class BuildSourceBigList extends FileBuilder {
 		handleIListPrimitive(type);
 		src = writeSource(cu);
 
+		String name = applyTemplate("I{NAME}List");
+		String extend = "extends " + name;
+		src = src.replace(extend, extend + "Impl");
+		src = src.replace("doAssign(" + name, "doAssign(" + name + "Impl");
+		src = src.replace("doClone(" + name, "doClone(" + name + "Impl");
+		src = src.replace(name + " doCreate", name + "Impl" + " doCreate");
+
 		String dstFile = PathTools.getPath(
 				srcDir,
 				ClassTools.getPathFromClass(ClassTools.getParentPackage(srcClass)),

@@ -48,22 +48,7 @@ import java.util.function.UnaryOperator;
  * @see	    java.util.ArrayList
  * @see	    java.util.LinkedList
  */
-public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiveList {
-
-    /**
-     * Copies the collection values into an array.
-     *
-     * @param coll   collection of values
-     * @return       array containing the collection values
-     */
-    static byte[] toArray(Collection<Byte> coll) {
-        Object[] values = coll.toArray();
-        byte[] v = new byte[values.length];
-        for (int i = 0; i < values.length; i++) {
-            v[i] = (Byte) values[i];
-        }
-        return v;
-    }
+public abstract interface IByteList extends IByteListable, IPrimitiveList {
 
     /**
      * Returns a modifiable shallow copy of this list.
@@ -85,17 +70,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      *
      * @return a clone of this list
      */
-    public IIByteList clone() {
-        try {
-            @SuppressWarnings("unchecked")
-            IByteList copy = (IByteList) super.clone();
-            copy.doClone(this);
-            return copy;
-        } catch (CloneNotSupportedException e) {
-            // This shouldn't happen, since we are Cloneable
-            throw new AssertionError(e);
-        }
-    }
+    public IByteList clone();
 
     /**
      * Returns a copy this list but without elements.
@@ -103,9 +78,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      *
      * @return  an empty copy of this list
      */
-    public IIByteList crop() {
-        return doCreate(0);
-    }
+    public IByteList crop();
 
     /**
      * Returns true if this list is either unmodifiable or immutable, false otherwise.
@@ -126,20 +99,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      */
     public abstract IByteList immutableList();
 
-    /**
-     * Initialize this object after the bitwise copy has been made by Object.clone().
-     *
-     * @param that	source object
-     */
-    protected abstract void doClone(IByteList that);
-
-    public void clear() {
-        doClear();
-    }
-
-    protected void doClear() {
-        doRemoveAll(0, size());
-    }
+    public void clear();
 
     /**
      * Resizes the list so it will afterwards have a size of <code>len</code>.
@@ -149,19 +109,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param elem 	element which will be used for extending the list
      * @throws 	 	IndexOutOfBoundsException if the range is invalid
      */
-    public void resize(int len, byte elem) {
-        checkLength(len);
-        int size = size();
-        if (len < size) {
-            doRemoveAll(len, size - len);
-        } else {
-            doEnsureCapacity(len);
-            for (int i = size; i < len; i++) {
-                doAdd(i, elem);
-            }
-        }
-        assert size() == len;
-    }
+    public void resize(int len, byte elem);
 
     // Do not remove - needed for generating primitive classes
     abstract public int size();
@@ -175,36 +123,9 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      */
     abstract public int capacity();
 
-    public byte get(int index) {
-        checkIndex(index);
-        return doGet(index);
-    }
+    public byte get(int index);
 
-    /**
-     * Helper method for getting an element from the list.
-     * This is the only method which really gets an element.
-     * Override if you need to validity checks before getting.
-     *
-     * @param index index of element to return
-     * @return      the element at the specified position in this list
-     */
-    abstract protected byte doGet(int index);
-
-    /**
-     * Helper method for setting an element in the list.
-     * This is the only method which really sets an element.
-     * Override if you need to validity checks before setting.
-     *
-     * @param index index where element will be placed
-     * @param elem  element to set
-     * @return      old element which was at the position
-     */
-    abstract protected byte doSet(int index, byte elem);
-
-    public byte set(int index, byte elem) {
-        checkIndex(index);
-        return doSet(index, elem);
-    }
+    public byte set(int index, byte elem);
 
     /**
      * Sets or adds the element.
@@ -216,39 +137,9 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @return		old element if an element was replaced, null if the element was added
      * @throws IndexOutOfBoundsException if the index is out of range (<tt>index &lt; 0 || index &gt; size()</tt>)
      */
-    public byte put(int index, byte elem) {
-        checkIndexAdd(index);
-        if (index < size()) {
-            return doSet(index, elem);
-        } else {
-            doAdd(-1, elem);
-            return (byte) 0;
-        }
-    }
+    public byte put(int index, byte elem);
 
-    /**
-     * Sets an element at specified position.
-     * This method is used internally if existing elements will be moved etc.
-     * Override if you need to validity checks.
-     *
-     * @param index index where element will be placed
-     * @param elem  element to set
-     * @return      old element which was at the position
-     */
-    abstract protected byte doReSet(int index, byte elem);
-
-    abstract protected byte getDefaultElem();
-
-    /**
-     * This method is called internally before elements are allocated or freed.
-     * Override if you need to validity checks.
-     */
-    protected void doModify() {
-    }
-
-    public boolean add(byte elem) {
-        return doAdd(-1, elem);
-    }
+    public boolean add(byte elem);
 
     /**
      * Inserts the specified element at the specified position in this list.
@@ -258,171 +149,31 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param elem element to be inserted
      * @throws IndexOutOfBoundsException {@inheritDoc}
      */
-    public void add(int index, byte elem) {
-        checkIndexAdd(index);
-        doAdd(index, elem);
-    }
+    public void add(int index, byte elem);
 
-    /**
-     * Helper method for adding an element to the list.
-     * This is the only method which really adds an element.
-     * Override if you need to validity checks before adding.
-     *
-     * @param index	index where element should be added
-     *              (-1 means it is up to the implementation to choose the index)
-     * @param elem	element to add
-     * @return      true if element has been added, false otherwise
-     */
-    abstract protected boolean doAdd(int index, byte elem);
-
-    public byte remove(int index) {
-        checkIndex(index);
-        return doRemove(index);
-    }
-
-    /**
-     * Helper method to remove an element.
-     * This is the only method which really removes an element.
-     * Override if you need to validity checks before removing.
-     *
-     * @param index	index of element to remove
-     * @return		removed element
-     */
-    abstract protected byte doRemove(int index);
+    public byte remove(int index);
 
     // Note: Provide this method to make transition from ArrayList as smooth as possible
-    public void ensureCapacity(int minCapacity) {
-        doModify();
-        doEnsureCapacity(minCapacity);
-    }
-
-    /**
-     * Increases the capacity of this list instance, if
-     * necessary, to ensure that it can hold at least the number of elements
-     * specified by the minimum capacity argument.
-     *
-     * @param   minCapacity   the desired minimum capacity
-     */
-    abstract protected void doEnsureCapacity(int minCapacity);
+    public void ensureCapacity(int minCapacity);
 
     // Note: Provide this method to make transition from ArrayList as smooth as possible
     abstract public void trimToSize();
 
-    public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof ByteObjGapList) {
-            obj = ((ByteObjGapList) obj).list;
-        } else if (obj instanceof ByteObjBigList) {
-            obj = ((ByteObjBigList) obj).list;
-        }
-        if (!(obj instanceof IByteList)) {
-            return false;
-        }
-        @SuppressWarnings("unchecked")
-        IIByteList list = (IByteList) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!equalsElem(doGet(i), list.get(i))) {
-                return false;
-            }
-        }
-        return true;
-    }
+    public boolean equals(Object obj);
 
-    public int hashCode() {
-        int hashCode = 1;
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            byte elem = doGet(i);
-            hashCode = 31 * hashCode + hashCodeElem(elem);
-        }
-        return hashCode;
-    }
+    public int hashCode();
 
-    public String toString() {
-        StringBuilder buf = new StringBuilder();
-        buf.append("[");
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (i > 0) {
-                buf.append(", ");
-            }
-            buf.append(doGet(i));
-        }
-        buf.append("]");
-        return buf.toString();
-    }
+    public String toString();
 
-    public boolean isEmpty() {
-        return size() == 0;
-    }
+    public boolean isEmpty();
 
-    /**
-     * Helper function to check two elements stored in the list for equality.
-     *
-     * @param elem1	first element
-     * @param elem2	second element
-     * @return		true if the elements are equal, otherwise false
-     */
-    static boolean equalsElem(byte elem1, byte elem2) {
-        return elem1 == elem2;
-    }
+    public int count(byte elem);
 
-    /**
-     * Helper method to calculate hash code of a element stored in the list.
-     *
-     * @param elem	element
-     * @return		hash code for element
-     */
-    static int hashCodeElem(byte elem) {
-        return (int) elem;
-    }
+    public int countIf(Predicate<Byte> predicate);
 
-    public int count(byte elem) {
-        // See java.util.Collections.frequency(Collection<Byte>, byte)
-        int count = 0;
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (equalsElem(doGet(i), elem)) {
-                count++;
-            }
-        }
-        return count;
-    }
+    public byte getSingle();
 
-    public int countIf(Predicate<Byte> predicate) {
-        int count = 0;
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (predicate.test(doGet(i))) {
-                count++;
-            }
-        }
-        return count;
-    }
-
-    public byte getSingle() {
-        if (size() != 1) {
-            throw new NoSuchElementException();
-        }
-        return doGet(0);
-    }
-
-    public byte getSingleOrNull() {
-        int size = size();
-        if (size == 0) {
-            return (byte) 0;
-        } else if (size == 1) {
-            return doGet(0);
-        } else {
-            throw new NoSuchElementException();
-        }
-    }
+    public byte getSingleOrNull();
 
     /**
      * Returns all elements in the list equal to the specified element.
@@ -430,17 +181,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param elem	element to look for
      * @return		all elements in the list equal to the specified element
      */
-    public IIByteList getAll(byte elem) {
-        IIByteList list = doCreate(-1);
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            byte e = doGet(i);
-            if (equalsElem(e, elem)) {
-                list.add(e);
-            }
-        }
-        return list;
-    }
+    public IByteList getAll(byte elem);
 
     /**
      * Get first element in the list which matches the predicate.
@@ -448,112 +189,43 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param predicate a predicate which returns {@code true} for elements to be selected
      * @return 			first element matching the predicate, null otherwise
      */
-    public byte getIf(Predicate<Byte> predicate) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            byte e = doGet(i);
-            if (predicate.test(e)) {
-                return e;
-            }
-        }
-        return (byte) 0;
-    }
+    public byte getIf(Predicate<Byte> predicate);
 
     /**
      * Returns set with distinct elements in the list.
      *
      * @return		set with distinct elements in the list
      */
-    public Set<Byte> getDistinct() {
-        Set<Byte> set = new HashSet();
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            set.add(doGet(i));
-        }
-        return set;
-    }
+    public Set<Byte> getDistinct();
 
     /**
      * Returns iterator for distinct elements in the list.
      *
      * @return		iterator for distinct elements in the list
      */
-    public Iterator iteratorDistinct() {
-        return getDistinct().iterator();
-    }
+    public Iterator iteratorDistinct();
 
     /**
      * Returns count of distinct elements in the list.
      *
      * @return		count of distinct elements in the list
      */
-    public int countDistinct() {
-        return getDistinct().size();
-    }
+    public int countDistinct();
 
-    public <R> IList<R> map(Function<Byte, R> func) {
-        int size = size();
-        @SuppressWarnings("unchecked")
-        IList<R> list = (IList<R>) new GapList<R>(size);
-        for (int i = 0; i < size; i++) {
-            byte e = doGet(i);
-            list.add(func.apply(e));
-        }
-        return list;
-    }
+    public <R> IList<R> map(Function<Byte, R> func);
 
-    public <R, C extends Collection<R>> IList<R> flatMap(Function<Byte, C> func) {
-        int size = size();
-        @SuppressWarnings("unchecked")
-        IList<R> list = (IList<R>) new GapList<R>(size);
-        for (int i = 0; i < size; i++) {
-            byte e = doGet(i);
-            list.addAll(func.apply(e));
-        }
-        return list;
-    }
+    public <R, C extends Collection<R>> IList<R> flatMap(Function<Byte, C> func);
 
-    public <R> IList<R> mapFilter(Function<Byte, R> func, Predicate<R> filter) {
-        int size = size();
-        @SuppressWarnings("unchecked")
-        IList<R> list = (IList<R>) new GapList<R>(size);
-        for (int i = 0; i < size; i++) {
-            byte e = doGet(i);
-            R r = func.apply(e);
-            if (filter.test(r)) {
-                list.add(r);
-            }
-        }
-        return list;
-    }
+    public <R> IList<R> mapFilter(Function<Byte, R> func, Predicate<R> filter);
 
-    public <R> IList<R> filterMap(Predicate<Byte> filter, Function<Byte, R> func) {
-        int size = size();
-        @SuppressWarnings("unchecked")
-        IList<R> list = (IList<R>) new GapList<R>(size);
-        for (int i = 0; i < size; i++) {
-            byte e = doGet(i);
-            if (filter.test(e)) {
-                R r = func.apply(e);
-                list.add(r);
-            }
-        }
-        return list;
-    }
+    public <R> IList<R> filterMap(Predicate<Byte> filter, Function<Byte, R> func);
 
     /**
      * Change the list by applying the specified operator to all elements.
      *
      * @param op	transforming operator
      */
-    public void transform(UnaryOperator<Byte> op) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            byte e = doGet(i);
-            e = op.apply(e);
-            doSet(i, e);
-        }
-    }
+    public void transform(UnaryOperator<Byte> op);
 
     /**
      * Create a new list by applying the specified filter to all elements.
@@ -562,17 +234,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param predicate	predicate used for filtering
      * @return			created list
      */
-    public IIByteList filter(Predicate<Byte> predicate) {
-        IIByteList list = doCreate(-1);
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            byte e = doGet(i);
-            if (predicate.test(e)) {
-                list.add(e);
-            }
-        }
-        return list;
-    }
+    public IByteList filter(Predicate<Byte> predicate);
 
     /**
      * Retains all elements in the list which match the predicate.
@@ -580,24 +242,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param predicate a predicate which returns {@code true} for elements to be retained
      * @return 			{@code true} if the list was changed
      */
-    public boolean retainIf(Predicate<Byte> predicate) {
-        // Design: no allocations needed
-        int dst = 0;
-        int size = size();
-        for (int src = 0; src < size; src++) {
-            byte e = doGet(src);
-            if (predicate.test(e)) {
-                if (dst != src) {
-                    doSet(dst, e);
-                }
-                dst++;
-            }
-        }
-        if (dst < size) {
-            doRemoveAll(dst, size - dst);
-        }
-        return dst < size;
-    }
+    public boolean retainIf(Predicate<Byte> predicate);
 
     /**
      * Removes all elements in the list which match the predicate.
@@ -605,27 +250,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param predicate a predicate which returns {@code true} for elements to be removed
      * @return 			{@code true} if the list was changed
      */
-    public boolean removeIf(Predicate<Byte> predicate) {
-        // Design: no allocations needed
-        int dst = 0;
-        int size = size();
-        for (int src = 0; src < size; src++) {
-            byte e = doGet(src);
-            if (!predicate.test(e)) {
-                if (dst != src) {
-                    byte e2 = doGet(dst);
-                    doReSet(src, e2);
-                    doReSet(dst, e);
-                }
-                dst++;
-            }
-        }
-        if (dst < size) {
-            // doRemoveAll must handle the case correctly that a sorted list may be not sorted after moving elements until the removal has taken place
-            doRemoveAll(dst, size - dst);
-        }
-        return dst < size;
-    }
+    public boolean removeIf(Predicate<Byte> predicate);
 
     /**
      * Removes and returns all elements in the list which match the predicate.
@@ -633,56 +258,9 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param predicate	predicate
      * @return			elements which have been removed from the list
      */
-    public IIByteList extractIf(Predicate<Byte> predicate) {
-        // Design: high performance if all or none elements are removed
-        // meaning of removed: ==this: all elements are removed, (byte) 0: none elements are removed, else: some elements are removed
-        IByteList removed = this;
-        int dst = 0;
-        int size = size();
-        for (int src = 0; src < size; src++) {
-            byte e = doGet(src);
-            if (predicate.test(e)) {
-                // Remove element
-                if (removed == this) {
-                    // all elements removed so far
-                } else {
-                    if (removed == null) {
-                        removed = doCreate(-1);
-                    }
-                    removed.add(e);
-                }
-            } else {
-                // Retain element
-                if (src == 0) {
-                    removed = null;
-                } else if (removed == this) {
-                    removed = doCreate(-1);
-                    for (int i = 0; i < src; i++) {
-                        removed.add(doGet(i));
-                    }
-                }
-                if (dst != src) {
-                    doSet(dst, e);
-                }
-                dst++;
-            }
-        }
-        if (removed == null) {
-            removed = doCreate(-1);
-        } else if (removed == this) {
-            removed = copy();
-            doClear();
-        } else {
-            if (dst < size) {
-                doRemoveAll(dst, size - dst);
-            }
-        }
-        return removed;
-    }
+    public IByteList extractIf(Predicate<Byte> predicate);
 
-    public int indexOf(byte elem) {
-        return doIndexOf(elem, 0);
-    }
+    public int indexOf(byte elem);
 
     /**
      * Returns the index of the first occurrence of the specified element in this list,
@@ -694,26 +272,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * 						or -1 if this list does not contain the element
      * @see #indexOf(Object)
      */
-    public int indexOf(byte elem, int fromIndex) {
-        if (fromIndex < 0) {
-            fromIndex = 0;
-        }
-        return doIndexOf(elem, fromIndex);
-    }
-
-    /**
-     * Returns the index of the first occurrence of the specified element in this list,
-     * starting the search at the specified position. If the element is not found, -1 is returned.
-     */
-    protected int doIndexOf(byte elem, int fromIndex) {
-        int size = size();
-        for (int i = fromIndex; i < size; i++) {
-            if (equalsElem(doGet(i), elem)) {
-                return i;
-            }
-        }
-        return -1;
-    }
+    public int indexOf(byte elem, int fromIndex);
 
     /**
      * Returns the index of the first element which matches the specified predicate in this list.
@@ -724,9 +283,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * 						or -1 if not found
      * @see #indexOf(Object)
      */
-    public int indexOfIf(Predicate<Byte> predicate) {
-        return doIndexOfIf(predicate, 0);
-    }
+    public int indexOfIf(Predicate<Byte> predicate);
 
     /**
      * Returns the index of the first element which matches the specified predicate in this list,
@@ -737,30 +294,9 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * 						or -1 if not found
      * @see #indexOf(Object)
      */
-    public int indexOfIf(Predicate<Byte> predicate, int fromIndex) {
-        if (fromIndex < 0) {
-            fromIndex = 0;
-        }
-        return doIndexOfIf(predicate, fromIndex);
-    }
+    public int indexOfIf(Predicate<Byte> predicate, int fromIndex);
 
-    /**
-     * Returns the index of the first element which matches the specified predicate in this list,
-     * starting the search at the specified position. If no such element is not found, -1 is returned.
-     */
-    protected int doIndexOfIf(Predicate<Byte> predicate, int fromIndex) {
-        int size = size();
-        for (int i = fromIndex; i < size; i++) {
-            if (predicate.test(doGet(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public int lastIndexOf(byte elem) {
-        return doLastIndexOf(elem, size() - 1);
-    }
+    public int lastIndexOf(byte elem);
 
     /**
      * Returns the index of the last occurrence of the specified element in this list,
@@ -772,26 +308,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * 						or -1 if this list does not contain the element
      * @see #lastIndexOf(Object)
      */
-    public int lastIndexOf(byte elem, int fromIndex) {
-        int size = size();
-        if (fromIndex >= size) {
-            fromIndex = size - 1;
-        }
-        return doLastIndexOf(elem, fromIndex);
-    }
-
-    /**
-     * Returns the index of the last occurrence of the specified element in this list,
-     * starting the search at the specified position. If the element is not found, -1 is returned.
-     */
-    protected int doLastIndexOf(byte elem, int fromIndex) {
-        for (int i = fromIndex; i >= 0; i--) {
-            if (equalsElem(doGet(i), elem)) {
-                return i;
-            }
-        }
-        return -1;
-    }
+    public int lastIndexOf(byte elem, int fromIndex);
 
     /**
      * Returns the index of the last element which matches the specified predicate in this list.
@@ -802,9 +319,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * 						or -1 if not found
      * @see #lastIndexOf(Object)
      */
-    public int lastIndexOfIf(Predicate<Byte> predicate) {
-        return doLastIndexOfIf(predicate, size() - 1);
-    }
+    public int lastIndexOfIf(Predicate<Byte> predicate);
 
     /**
      * Returns the index of the last occurrence of the specified element in this list,
@@ -816,39 +331,11 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * 						or -1 if this list does not contain the element
      * @see #lastIndexOf(Object)
      */
-    public int lastIndexOfIf(Predicate<Byte> predicate, int fromIndex) {
-        int size = size();
-        if (fromIndex >= size) {
-            fromIndex = size - 1;
-        }
-        return doLastIndexOfIf(predicate, fromIndex);
-    }
+    public int lastIndexOfIf(Predicate<Byte> predicate, int fromIndex);
 
-    /**
-     * Returns the index of the last occurrence of the specified element in this list,
-     * starting the search at the specified position. If the element is not found, -1 is returned.
-     */
-    protected int doLastIndexOfIf(Predicate<Byte> predicate, int fromIndex) {
-        for (int i = fromIndex; i >= 0; i--) {
-            if (predicate.test(doGet(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
+    public boolean removeElem(byte elem);
 
-    public boolean removeElem(byte elem) {
-        int index = indexOf(elem);
-        if (index == -1) {
-            return false;
-        }
-        doRemove(index);
-        return true;
-    }
-
-    public boolean contains(byte elem) {
-        return indexOf(elem) != -1;
-    }
+    public boolean contains(byte elem);
 
     /**
      * Determines whether the list contains a matching element.
@@ -856,17 +343,10 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param predicate		predicate used to search element
      * @return				true if the list contains a matching element, false otherwise
      */
-    public boolean containsIf(Predicate<Byte> predicate) {
-        return indexOfIf(predicate) != -1;
-    }
+    public boolean containsIf(Predicate<Byte> predicate);
 
     // CopyOnWriteArrayList contains methods addIfAbsent() and addAllAbsent()
-    public boolean addIfAbsent(byte elem) {
-        if (contains(elem)) {
-            return false;
-        }
-        return add(elem);
-    }
+    public boolean addIfAbsent(byte elem);
 
     /**
      * Returns true if any of the elements of the specified collection is contained in the list.
@@ -874,28 +354,9 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param coll collection with elements to be contained
      * @return     true if any element is contained, false otherwise
      */
-    public boolean containsAny(Collection<Byte> coll) {
-        // Note that the signature has been chosen as in List:
-        // - boolean addAll(Collection<Byte> c);
-        // - boolean containsAll(Collection<Byte> c);
-        for (byte elem : coll) {
-            if (contains(elem)) {
-                return true;
-            }
-        }
-        return false;
-    }
+    public boolean containsAny(Collection<Byte> coll);
 
-    public boolean containsAll(Collection<Byte> coll) {
-        // Note that this method is already implemented in AbstractCollection.
-        // It has been duplicated so the method is also available in the primitive classes.
-        for (byte elem : coll) {
-            if (!contains(elem)) {
-                return false;
-            }
-        }
-        return true;
-    }
+    public boolean containsAll(Collection<Byte> coll);
 
     /**
      * Removes all equal elements.
@@ -903,102 +364,25 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param elem	element
      * @return		removed equal elements (never null)
      */
-    public IIByteList removeAll(byte elem) {
-        IIByteList list = doCreate(-1);
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            byte e = doGet(i);
-            if (equalsElem(elem, e)) {
-                list.add(e);
-                doRemove(i);
-                size--;
-                i--;
-            }
-        }
-        return list;
-    }
+    public IByteList removeAll(byte elem);
 
-    public boolean removeAll(Collection<Byte> coll) {
-        // Note that this method is already implemented in AbstractCollection.
-        // It has been duplicated so the method is also available in the primitive classes.
-        checkNonNull(coll);
-        boolean modified = false;
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (coll.contains(doGet(i))) {
-                doRemove(i);
-                size--;
-                i--;
-                modified = true;
-            }
-        }
-        return modified;
-    }
+    public boolean removeAll(Collection<Byte> coll);
 
     /**
      * @see #removeAll(Collection)
      */
-    public boolean removeAll(IIByteList list) {
-        // There is a special implementation accepting an IByteList
-        // so the method is also available in the primitive classes.
-        checkNonNull(list);
-        boolean modified = false;
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (list.contains(doGet(i))) {
-                doRemove(i);
-                size--;
-                i--;
-                modified = true;
-            }
-        }
-        return modified;
-    }
+    public boolean removeAll(IByteList list);
 
-    public boolean retainAll(Collection<Byte> coll) {
-        // Note that this method is already implemented in AbstractCollection.
-        // It has been duplicated so the method is also available in the primitive classes.
-        checkNonNull(coll);
-        boolean modified = false;
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (!coll.contains(doGet(i))) {
-                doRemove(i);
-                size--;
-                i--;
-                modified = true;
-            }
-        }
-        return modified;
-    }
+    public boolean retainAll(Collection<Byte> coll);
 
     /**
      * @see #retainAll(Collection)
      */
-    public boolean retainAll(IIByteList list) {
-        // There is a special implementation accepting an IByteList
-        // so the method is also available in the primitive classes.
-        checkNonNull(list);
-        boolean modified = false;
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (!list.contains(doGet(i))) {
-                doRemove(i);
-                size--;
-                i--;
-                modified = true;
-            }
-        }
-        return modified;
-    }
+    public boolean retainAll(IByteList list);
 
-    public byte[] toArray() {
-        return toArray(0, size());
-    }
+    public byte[] toArray();
 
-    public byte[] toArray(byte[] array) {
-        return toArray(array, 0, size());
-    }
+    public byte[] toArray(byte[] array);
 
     /**
      * Returns an array containing the elements in this list.
@@ -1006,9 +390,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param clazz	class for array elements
      * @return		array containing the specified elements
      */
-    public byte[] toArray(Class clazz) {
-        return toArray(clazz, 0, size());
-    }
+    public byte[] toArray(Class clazz);
 
     /**
      * Returns an array containing the specified elements in this list.
@@ -1018,11 +400,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param len	number of elements to copy
      * @return		array containing the specified elements
      */
-    public byte[] toArray(int index, int len) {
-        byte[] array = new byte[len];
-        doGetAll(array, index, len);
-        return array;
-    }
+    public byte[] toArray(int index, int len);
 
     /**
      * Returns an array containing the specified elements in this list.
@@ -1033,17 +411,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param len	number of elements to copy
      * @return		array containing the specified elements
      */
-    @SuppressWarnings("unchecked")
-    public byte[] toArray(byte[] array, int index, int len) {
-        if (array.length < len) {
-            array = (byte[]) doCreateArray(array.getClass().getComponentType(), len);
-        }
-        doGetAll(array, index, len);
-        if (array.length > len) {
-            array[len] = (byte) 0;
-        }
-        return array;
-    }
+    public byte[] toArray(byte[] array, int index, int len);
 
     /**
      * Returns an array containing the specified elements in this list.
@@ -1053,147 +421,41 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param len	number of elements to copy
      * @return		array containing the specified elements
      */
-    public byte[] toArray(Class clazz, int index, int len) {
-        byte[] array = doCreateArray(clazz, len);
-        doGetAll(array, index, len);
-        return array;
-    }
-
-    /**
-     * Create array.
-     *
-     * @param clazz	class for array elements
-     * @param len	array length
-     * @return		created array
-     */
-    @SuppressWarnings("unchecked")
-    protected byte[] doCreateArray(Class clazz, int len) {
-        return (byte[]) java.lang.reflect.Array.newInstance(clazz, len);
-    }
-
-    /**
-     * Helper method to fill the specified elements in an array.
-     *
-     * @param array	array to store the list elements
-     * @param index	index of first element to copy
-     * @param len	number of elements to copy
-     * @param <T> type of elements stored in the list
-     */
-    @SuppressWarnings("unchecked")
-    protected void doGetAll(byte[] array, int index, int len) {
-        for (int i = 0; i < len; i++) {
-            array[i] = doGet(index + i);
-        }
-    }
-
-    /**
-     * Helper method for adding multiple elements to the list.
-     * This default implementation calls doAdd() for adding each element.
-     *
-     * @param index index where element should be added (-1 is valid for adding at the end)
-     * @param list	list with elements to add
-     * @return      true if elements have been added, false otherwise
-     */
-    protected boolean doAddAll(int index, IByteListable list) {
-        int listSize = list.size();
-        if (listSize == 0) {
-            return false;
-        }
-        int size = size();
-        if (size + listSize > capacity()) {
-            doEnsureCapacity(size + listSize);
-        }
-        boolean changed = false;
-        int prevSize = size();
-        for (int i = 0; i < listSize; i++) {
-            byte elem = list.get(i);
-            if (doAdd(index, elem)) {
-                changed = true;
-                if (index != -1) {
-                    if (prevSize != size()) {
-                        prevSize = size();
-                        index++;
-                    }
-                }
-            }
-        }
-        return changed;
-    }
+    public byte[] toArray(Class clazz, int index, int len);
 
     /**
      * See {@link Deque#peek}
      */
-    public byte peek() {
-        if (size() == 0) {
-            return (byte) 0;
-        }
-        return getFirst();
-    }
+    public byte peek();
 
     /**
      * See {@link Deque#element}
      */
-    public byte element() {
-        // inline version of getFirst():
-        if (size() == 0) {
-            throw new NoSuchElementException();
-        }
-        return doGet(0);
-    }
+    public byte element();
 
     /**
      * See {@link Deque#poll}
      */
-    public byte poll() {
-        if (size() == 0) {
-            return (byte) 0;
-        }
-        return doRemove(0);
-    }
+    public byte poll();
 
     /**
      * See {@link Deque#remove}
      */
-    public byte remove() {
-        // inline version of removeFirst():
-        if (size() == 0) {
-            throw new NoSuchElementException();
-        }
-        return doRemove(0);
-    }
+    public byte remove();
 
     /**
      * See {@link Deque#offer}
      */
-    public boolean offer(byte elem) {
-        // inline version of add(elem):
-        return doAdd(-1, elem);
-    }
+    public boolean offer(byte elem);
 
-    public byte getFirst() {
-        if (size() == 0) {
-            throw new NoSuchElementException();
-        }
-        return doGet(0);
-    }
+    public byte getFirst();
 
-    public byte getFirstOrNull() {
-        if (size() == 0) {
-            return (byte) 0;
-        }
-        return doGet(0);
-    }
+    public byte getFirstOrNull();
 
     /**
      * See {@link Deque#getLast}
      */
-    public byte getLast() {
-        int size = size();
-        if (size == 0) {
-            throw new NoSuchElementException();
-        }
-        return doGet(size - 1);
-    }
+    public byte getLast();
 
     /**
      * Returns the last element stored in the list.
@@ -1201,346 +463,77 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      *
      * @return	last element stored in the list or null if empty
      */
-    public byte getLastOrNull() {
-        int size = size();
-        if (size == 0) {
-            return (byte) 0;
-        }
-        return doGet(size - 1);
-    }
+    public byte getLastOrNull();
 
     /**
      * See {@link Deque#addFirst}
      */
-    public void addFirst(byte elem) {
-        doAdd(0, elem);
-    }
+    public void addFirst(byte elem);
 
     /**
      * See {@link Deque#addLast}
      */
-    public void addLast(byte elem) {
-        // inline version of add(elem):
-        doAdd(-1, elem);
-    }
+    public void addLast(byte elem);
 
     /**
      * See {@link Deque#removeFirst}
      */
-    public byte removeFirst() {
-        if (size() == 0) {
-            throw new NoSuchElementException();
-        }
-        return doRemove(0);
-    }
+    public byte removeFirst();
 
     /**
      * See {@link Deque#removeLast}
      */
-    public byte removeLast() {
-        int size = size();
-        if (size == 0) {
-            throw new NoSuchElementException();
-        }
-        return doRemove(size - 1);
-    }
+    public byte removeLast();
 
     /**
      * See {@link Deque#offerFirst}
      */
-    public boolean offerFirst(byte elem) {
-        // inline version of addFirst(elem):
-        doAdd(0, elem);
-        return true;
-    }
+    public boolean offerFirst(byte elem);
 
     /**
      * See {@link Deque#offerLast}
      */
-    public boolean offerLast(byte elem) {
-        // inline version of addLast(elem):
-        doAdd(-1, elem);
-        return true;
-    }
+    public boolean offerLast(byte elem);
 
     /**
      * See {@link Deque#peekFirst}
      */
-    public byte peekFirst() {
-        if (size() == 0) {
-            return (byte) 0;
-        }
-        return doGet(0);
-    }
+    public byte peekFirst();
 
     /**
      * See {@link Deque#peekLast}
      */
-    public byte peekLast() {
-        int size = size();
-        if (size == 0) {
-            return (byte) 0;
-        }
-        return doGet(size - 1);
-    }
+    public byte peekLast();
 
     /**
      * See {@link Deque#pollFirst}
      */
-    public byte pollFirst() {
-        if (size() == 0) {
-            return (byte) 0;
-        }
-        return doRemove(0);
-    }
+    public byte pollFirst();
 
     /**
      * See {@link Deque#pollLast}
      */
-    public byte pollLast() {
-        int size = size();
-        if (size == 0) {
-            return (byte) 0;
-        }
-        return doRemove(size - 1);
-    }
+    public byte pollLast();
 
     /**
      * See {@link Deque#pop}
      */
-    public byte pop() {
-        // inline version of removeFirst():
-        if (size() == 0) {
-            throw new NoSuchElementException();
-        }
-        return doRemove(0);
-    }
+    public byte pop();
 
     /**
      * See {@link Deque#push}
      */
-    public void push(byte elem) {
-        // inline version of addFirst();
-        doAdd(0, elem);
-    }
+    public void push(byte elem);
 
     /**
      * See {@link Deque#removeFirstOccurrence}
      */
-    public boolean removeFirstOccurrence(byte elem) {
-        int index = indexOf(elem);
-        if (index == -1) {
-            return false;
-        }
-        doRemove(index);
-        return true;
-    }
+    public boolean removeFirstOccurrence(byte elem);
 
     /**
      * See {@link Deque#removeLastOccurrence}
      */
-    public boolean removeLastOccurrence(byte elem) {
-        int index = lastIndexOf(elem);
-        if (index == -1) {
-            return false;
-        }
-        doRemove(index);
-        return true;
-    }
-
-    /**
-     * Copies elements from one list and adds them to another.
-     * The elements and size of source list do not change, where as size of the destination grows.
-     * Source and destination list can also be identical.
-     *
-     * @param src		source list
-     * @param srcIndex	index of first element in source list
-     * @param srcLen	number of elements to copy
-     * @param dst		destination list
-     * @param dstIndex	index of first element in destination list
-     * @param  		type of elements stored in the list
-     * @throws 			IndexOutOfBoundsException if the ranges are invalid
-     */
-    public static void transferAdd(IByteList src, int srcIndex, int srcLen, IByteList dst, int dstIndex) {
-        src.doTransfer(TRANSFER_COPY, srcIndex, srcLen, dst, dstIndex, 0);
-    }
-
-    /**
-     * Copies elements from one list to another.
-     * Elements and size of source list do not change.
-     * The elements in the specified range in the destination list are removed and
-     * the elements specified to be copied are inserted.
-     *
-     * If source and destination list are identical, the method behaves like {@link #copy(int, int, int)}.
-     *
-     * @param src		source list
-     * @param srcIndex	index of first element in source list
-     * @param srcLen	number of elements to copy
-     * @param dst		destination list
-     * @param dstIndex	index of first element in destination list
-     * @param dstLen	number of elements to replace in destination list
-     * @param  		type of elements stored in the list
-     * @throws 			IndexOutOfBoundsException if the ranges are invalid
-     */
-    public static void transferCopy(IByteList src, int srcIndex, int srcLen, IByteList dst, int dstIndex, int dstLen) {
-        if (src == dst) {
-            src.checkLengths(srcLen, dstLen);
-            src.copy(srcIndex, dstIndex, srcLen);
-        } else {
-            src.doTransfer(TRANSFER_COPY, srcIndex, srcLen, dst, dstIndex, dstLen);
-        }
-    }
-
-    /**
-     * Moves elements from one list to another by setting it to null in the source list.
-     * Elements in the source range are set to null, but size of source list does not change.
-     * The elements in the specified range in the destination list are removed and
-     * the elements specified to be moved are inserted.
-     *
-     * If source and destination list are identical, the method behaves like {@link #move(int, int, int)}.
-     *
-     * @param src		source list
-     * @param srcIndex	index of first element in source list
-     * @param srcLen	number of elements to copy
-     * @param dst		destination list
-     * @param dstIndex	index of first element in destination list
-     * @param dstLen	number of elements to replace in destination list
-     * @param  		type of elements stored in the list
-     * @throws 			IndexOutOfBoundsException if the ranges are invalid
-     */
-    public static void transferMove(IByteList src, int srcIndex, int srcLen, IByteList dst, int dstIndex, int dstLen) {
-        if (src == dst) {
-            src.checkLengths(srcLen, dstLen);
-            src.move(srcIndex, dstIndex, srcLen);
-        } else {
-            src.doTransfer(TRANSFER_MOVE, srcIndex, srcLen, dst, dstIndex, dstLen);
-        }
-    }
-
-    /**
-     * Moves elements from one list to another by removing it from the source list.
-     * So the size of source list will change.
-     * The elements in the specified range in the destination list are removed and
-     * the elements specified to be moved are inserted.
-     *
-     * If source and destination list are identical, the method behaves like {@link #drag(int, int, int)}.
-     *
-     * @param src		source list
-     * @param srcIndex	index of first element in source list
-     * @param srcLen	number of elements to copy
-     * @param dst		destination list
-     * @param dstIndex	index of first element in destination list
-     * @param dstLen	number of elements to replace in destination list
-     * @param  		type of elements stored in the list
-     * @throws 			IndexOutOfBoundsException if the ranges are invalid
-     */
-    public static void transferRemove(IByteList src, int srcIndex, int srcLen, IByteList dst, int dstIndex, int dstLen) {
-        if (src == dst) {
-            src.checkLengths(srcLen, dstLen);
-            src.drag(srcIndex, dstIndex, srcLen);
-        } else {
-            src.doTransfer(TRANSFER_REMOVE, srcIndex, srcLen, dst, dstIndex, dstLen);
-        }
-    }
-
-    private static final int TRANSFER_COPY = 0;
-
-    private static final int TRANSFER_MOVE = 1;
-
-    private static final int TRANSFER_REMOVE = 2;
-
-    void doTransfer(int transferMode, int srcIndex, int srcLen, IByteList dst, int dstIndex, int dstLen) {
-        // Prepare arguments
-        if (srcLen == -1) {
-            srcLen = size() - srcIndex;
-        }
-        checkRange(srcIndex, srcLen);
-        if (dstIndex == -1) {
-            dstIndex = dst.size();
-        } else {
-            dst.checkIndexAdd(dstIndex);
-        }
-        if (dstLen == -1) {
-            dstLen = dst.size() - dstIndex;
-        } else {
-            dst.checkLength(dstLen);
-        }
-        byte defaultElem = getDefaultElem();
-        if (dstLen > srcLen) {
-            // Remove elements from destination because the source range is smaller than the destination range
-            dst.remove(dstIndex, dstLen - srcLen);
-        } else if (srcLen > dstLen) {
-            // Add elements to destination because the source range is larger than the destination range
-            dst.addMult(dstIndex, srcLen - dstLen, defaultElem);
-        }
-        // Overwrite the range starting at dstIndex with length srcIndex in dst
-        if (transferMode == TRANSFER_MOVE) {
-            // Move
-            for (int i = 0; i < srcLen; i++) {
-                byte elem = doReSet(srcIndex + i, defaultElem);
-                dst.doSet(dstIndex + i, elem);
-            }
-        } else {
-            // Copy / Remove
-            for (int i = 0; i < srcLen; i++) {
-                byte elem = doGet(srcIndex + i);
-                dst.doSet(dstIndex + i, elem);
-            }
-            if (transferMode == TRANSFER_REMOVE) {
-                // Remove
-                remove(srcIndex, srcLen);
-            }
-        }
-    }
-
-    /**
-     * Swaps elements from two lists.
-     * The size of both source and destination list do not change.
-     *
-     * If source and destination list are identical, the method behaves like {@link #swap(int, int, int)}.
-     *
-     * @param src		first list
-     * @param srcIndex	index of first element in first list
-     * @param dst		second list
-     * @param dstIndex	index of first element in second list
-     * @param len		number of elements to swap
-     * @param  		type of elements stored in the list
-     * @throws 			IndexOutOfBoundsException if the ranges are invalid
-     */
-    public static void transferSwap(IByteList src, int srcIndex, IByteList dst, int dstIndex, int len) {
-        if (src == dst) {
-            src.swap(srcIndex, dstIndex, len);
-        } else {
-            src.doTransferSwap(srcIndex, dst, dstIndex, len);
-        }
-    }
-
-    void doTransferSwap(int srcIndex, IByteList dst, int dstIndex, int len) {
-        checkRange(srcIndex, len);
-        dst.checkRange(dstIndex, len);
-        for (int i = 0; i < len; i++) {
-            byte swap = doGet(srcIndex + i);
-            swap = dst.doSet(dstIndex + i, swap);
-            doSet(srcIndex + i, swap);
-        }
-    }
-
-    /**
-     * Create list with specified capacity.
-     *
-     * @param capacity	initial capacity (use -1 for default capacity)
-     * @return			created list
-     */
-    abstract protected // -- Readers --
-    IByteList doCreate(int capacity);
-
-    /**
-     * Assign this list the content of the that list.
-     * This is done by bitwise copying so the that list should not be used afterwards.
-     *
-     * @param that list to copy content from
-     */
-    abstract protected void doAssign(IByteList that);
+    public boolean removeLastOccurrence(byte elem);
 
     /**
      * Returns specified range of elements from list.
@@ -1549,14 +542,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param len   number of elements to retrieve
      * @return      list containing the specified range of elements
      */
-    public IIByteList getAll(int index, int len) {
-        checkRange(index, len);
-        IIByteList list = doCreate(len);
-        for (int i = 0; i < len; i++) {
-            list.add(doGet(index + i));
-        }
-        return list;
-    }
+    public IByteList getAll(int index, int len);
 
     /**
      * Removes specified range of elements from list and return them.
@@ -1565,15 +551,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param len   number of elements to retrieve
      * @return      list containing the specified range of elements
      */
-    public IIByteList extract(int index, int len) {
-        checkRange(index, len);
-        IIByteList list = doCreate(len);
-        for (int i = 0; i < len; i++) {
-            list.add(doGet(index + i));
-        }
-        remove(index, len);
-        return list;
-    }
+    public IByteList extract(int index, int len);
 
     /**
      * Retain specified range of elements from list, the other elements are removed.
@@ -1582,11 +560,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param len	number of elements to retain
      * @throws 		IndexOutOfBoundsException if the range is invalid
      */
-    public void retain(int index, int len) {
-        checkRange(index, len);
-        doRemoveAll(index + len, size() - index - len);
-        doRemoveAll(0, index);
-    }
+    public void retain(int index, int len);
 
     /**
      * Remove specified range of elements from list.
@@ -1595,22 +569,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param len	number of elements to remove
      * @throws 		IndexOutOfBoundsException if the range is invalid
      */
-    public void remove(int index, int len) {
-        checkRange(index, len);
-        doRemoveAll(index, len);
-    }
-
-    /**
-     * Remove specified range of elements from list.
-     *
-     * @param index index of first element to remove
-     * @param len   number of elements to remove
-     */
-    protected void doRemoveAll(int index, int len) {
-        for (int i = index + len - 1; i >= index; i--) {
-            doRemove(i);
-        }
-    }
+    public void remove(int index, int len);
 
     /**
      * Adds all of the elements in the specified list into this list.
@@ -1619,9 +578,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @return <tt>true</tt> if this list changed as a result of the call
      * @throws NullPointerException if the specified list is null
      */
-    public boolean addAll(IIByteList list) {
-        return doAddAll(-1, list);
-    }
+    public boolean addAll(IByteList list);
 
     /**
      * Inserts all of the elements in the specified list into this
@@ -1636,10 +593,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @throws IndexOutOfBoundsException if the index is invalid
      * @throws NullPointerException if the specified collection is null
      */
-    public boolean addAll(int index, IIByteList list) {
-        checkIndexAdd(index);
-        return doAddAll(index, list);
-    }
+    public boolean addAll(int index, IByteList list);
 
     /**
      * Adds all of the elements in the specified collection into this list.
@@ -1650,9 +604,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @return <tt>true</tt> if this list changed as a result of the call
      * @throws NullPointerException if the specified collection is null
      */
-    public boolean addAll(Collection<Byte> coll) {
-        return doAddAll(-1, asIByteListable(coll));
-    }
+    public boolean addAll(Collection<Byte> coll);
 
     /**
      * Inserts all of the elements in the specified collection into this
@@ -1669,10 +621,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @throws IndexOutOfBoundsException if the index is invalid
      * @throws NullPointerException if the specified collection is null
      */
-    public boolean addAll(int index, Collection<Byte> coll) {
-        checkIndexAdd(index);
-        return doAddAll(index, asIByteListable(coll));
-    }
+    public boolean addAll(int index, Collection<Byte> coll);
 
     /**
      * Adds all specified elements into this list.
@@ -1680,18 +629,11 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param elems elements to be added to this list
      * @return <tt>true</tt> if this list changed as a result of the call
      */
-    @SuppressWarnings("unchecked")
-    public boolean addArray(byte... elems) {
-        return doAddAll(-1, new IByteListableFromArray(elems));
-    }
+    public boolean addArray(byte... elems);
 
-    public boolean addArray(byte[] elems, int offset, int length) {
-        return doAddAll(-1, new IByteListableFromArray(elems, offset, length));
-    }
+    public boolean addArray(byte[] elems, int offset, int length);
 
-    public boolean addArray(int index, byte[] elems, int offset, int length) {
-        return doAddAll(index, new IByteListableFromArray(elems, offset, length));
-    }
+    public boolean addArray(int index, byte[] elems, int offset, int length);
 
     /**
      * Inserts the specified elements into this list,
@@ -1705,10 +647,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @return <tt>true</tt> if this list changed as a result of the call
      * @throws IndexOutOfBoundsException if the index is invalid
      */
-    public boolean addArray(int index, @SuppressWarnings("unchecked") byte... elems) {
-        checkIndexAdd(index);
-        return doAddAll(index, new IByteListableFromArray(elems));
-    }
+    public boolean addArray(int index, @SuppressWarnings("unchecked") byte... elems);
 
     /**
      * Adds element multiple time to list.
@@ -1716,9 +655,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param elem element to be added to this list
      * @return <tt>true</tt> if this list changed as a result of the call
      */
-    public boolean addMult(int len, byte elem) {
-        return doAddAll(-1, new IByteListableFromMult(len, elem));
-    }
+    public boolean addMult(int len, byte elem);
 
     /**
      * Inserts element multiple time to list, starting at the specified position.
@@ -1731,10 +668,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @return <tt>true</tt> if this list changed as a result of the call
      * @throws IndexOutOfBoundsException if the index is invalid
      */
-    public boolean addMult(int index, int len, byte elem) {
-        checkIndexAdd(index);
-        return doAddAll(index, new IByteListableFromMult(len, elem));
-    }
+    public boolean addMult(int index, int len, byte elem);
 
     /**
      * Sets the specified elements.
@@ -1742,11 +676,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param index index of first element to set
      * @param list  list with elements to set
      */
-    public void setAll(int index, IIByteList list) {
-        int listSize = list.size();
-        checkRange(index, listSize);
-        doReplace(index, listSize, list);
-    }
+    public void setAll(int index, IByteList list);
 
     /**
      * Sets the specified elements.
@@ -1755,11 +685,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param coll  collection with elements to set
      * @throws 		IndexOutOfBoundsException if the range is invalid
      */
-    public void setAll(int index, Collection<Byte> coll) {
-        int collSize = coll.size();
-        checkRange(index, collSize);
-        doReplace(index, collSize, asIByteListable(coll));
-    }
+    public void setAll(int index, Collection<Byte> coll);
 
     /**
      * Sets the specified elements.
@@ -1768,18 +694,9 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param elems	array with elements to set
      * @throws 		IndexOutOfBoundsException if the range is invalid
      */
-    @SuppressWarnings("unchecked")
-    public void setArray(int index, byte... elems) {
-        int arrayLen = elems.length;
-        checkRange(index, arrayLen);
-        doReplace(index, arrayLen, new IByteListableFromArray(elems));
-    }
+    public void setArray(int index, byte... elems);
 
-    public void setArray(int index, byte[] elems, int offset, int length) {
-        int arrayLen = elems.length;
-        checkRange(index, arrayLen);
-        doReplace(index, arrayLen, new IByteListableFromArray(elems, offset, length));
-    }
+    public void setArray(int index, byte[] elems, int offset, int length);
 
     /**
      * Sets the element multiple times.
@@ -1787,10 +704,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param index index of first element to set
      * @param elem	element to set
      */
-    public void setMult(int index, int len, byte elem) {
-        checkRange(index, len);
-        doReplace(index, len, new IByteListableFromMult(len, elem));
-    }
+    public void setMult(int index, int len, byte elem);
 
     /**
      * Set or add the specified elements.
@@ -1798,9 +712,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param index index of first element to set or add
      * @param list  list with elements to set or add
      */
-    public void putAll(int index, IIByteList list) {
-        doPutAll(index, list);
-    }
+    public void putAll(int index, IByteList list);
 
     /**
      * Set or add the specified elements.
@@ -1810,20 +722,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param index index of first element to set or add
      * @param coll  collection with elements to set or add
      */
-    public void putAll(int index, Collection<Byte> coll) {
-        doPutAll(index, asIByteListable(coll));
-    }
-
-    protected void doPutAll(int index, IByteListable list) {
-        checkIndexAdd(index);
-        checkNonNull(list);
-        int len = size() - index;
-        if (list.size() < len) {
-            len = list.size();
-        }
-        // Call worker method
-        doReplace(index, len, list);
-    }
+    public void putAll(int index, Collection<Byte> coll);
 
     /**
      * Set or add the specified elements.
@@ -1833,10 +732,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param index index of first element to set or add
      * @param elems	array with elements to set or add
      */
-    @SuppressWarnings("unchecked")
-    public void putArray(int index, byte... elems) {
-        doPutAll(index, new IByteListableFromArray(elems));
-    }
+    public void putArray(int index, byte... elems);
 
     /**
      * Set or add the specified element multiple times.
@@ -1846,9 +742,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param index index of first element to set or add
      * @param len 	element to set or add
      */
-    public void putMult(int index, int len, byte elem) {
-        doPutAll(index, new IByteListableFromMult(len, elem));
-    }
+    public void putMult(int index, int len, byte elem);
 
     /**
      * Initializes the list so it will afterwards only contain the elements of the collection.
@@ -1857,15 +751,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param list 	list with elements
      * @throws 		IndexOutOfBoundsException if the length is invalid
      */
-    public void initAll(IIByteList list) {
-        doInitAll(list);
-    }
-
-    protected void doInitAll(IByteListable list) {
-        checkNonNull(list);
-        doClear();
-        doAddAll(-1, list);
-    }
+    public void initAll(IByteList list);
 
     /**
      * Initializes the list so it will afterwards only contain the elements of the collection.
@@ -1874,23 +760,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param coll 	collection with elements
      * @throws 		IndexOutOfBoundsException if the length is invalid
      */
-    public void initAll(Collection<Byte> coll) {
-        doInitAll(asIByteListable(coll));
-    }
-
-    /**
-     * Return correct IByteListable for passed collection.
-     */
-    @SuppressWarnings("unchecked")
-    protected IByteListable asIByteListable(Collection<Byte> coll) {
-        if (coll instanceof IByteListable) {
-            return (IByteListable) coll;
-        } else if (coll instanceof List) {
-            return new IByteListableFromList((List<Byte>) coll);
-        } else {
-            return new IByteListableFromCollection(coll);
-        }
-    }
+    public void initAll(Collection<Byte> coll);
 
     /**
      * Initializes the list so it will afterwards only contain the elements of the array.
@@ -1899,10 +769,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param elems array with elements
      * @throws 		IndexOutOfBoundsException if the length is invalid
      */
-    @SuppressWarnings("unchecked")
-    public void initArray(byte... elems) {
-        doInitAll(new IByteListableFromArray(elems));
-    }
+    public void initArray(byte... elems);
 
     /**
      * Initializes the list so it will afterwards have a size of
@@ -1913,10 +780,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param elem 	element which the list will contain
      * @throws 		IndexOutOfBoundsException if the length is invalid
      */
-    public void initMult(int len, byte elem) {
-        checkLength(len);
-        doInitAll(new IByteListableFromMult(len, elem));
-    }
+    public void initMult(int len, byte elem);
 
     /**
      * Replaces the specified range with new elements.
@@ -1933,9 +797,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param coll  collection with elements which replace the old elements, use null if elements should only be removed
      * @throws 		IndexOutOfBoundsException if the range is invalid
      */
-    public void replaceAll(int index, int len, Collection<Byte> coll) {
-        replace(index, len, asIByteListable(coll));
-    }
+    public void replaceAll(int index, int len, Collection<Byte> coll);
 
     /**
      * Replaces the specified range with new elements.
@@ -1952,10 +814,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param elems array with elements which replace the old elements, use null if elements should only be removed
      * @throws 		IndexOutOfBoundsException if the range is invalid
      */
-    @SuppressWarnings("unchecked")
-    public void replaceArray(int index, int len, byte... elems) {
-        replace(index, len, new IByteListableFromArray(elems));
-    }
+    public void replaceArray(int index, int len, byte... elems);
 
     /**
      * Replaces the specified range with new elements.
@@ -1973,9 +832,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param elem  	element to add
      * @throws 			IndexOutOfBoundsException if the range is invalid
      */
-    public void replaceMult(int index, int len, int numElems, byte elem) {
-        replace(index, len, new IByteListableFromMult(numElems, elem));
-    }
+    public void replaceMult(int index, int len, int numElems, byte elem);
 
     /**
      * Replaces the specified range with new elements.
@@ -1992,43 +849,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param list  list with elements which replace the old elements, use null if elements should only be removed
      * @throws 		IndexOutOfBoundsException if the range is invalid
      */
-    public void replaceAll(int index, int len, IIByteList list) {
-        replace(index, len, list);
-    }
-
-    protected void replace(int index, int len, IByteListable list) {
-        // Check arguments
-        if (index == -1) {
-            index = size();
-        } else {
-            checkIndexAdd(index);
-        }
-        if (len == -1) {
-            len = size() - index;
-            if (list.size() < len) {
-                len = list.size();
-            }
-        } else {
-            checkRange(index, len);
-        }
-        // Call worker method
-        doReplace(index, len, list);
-    }
-
-    protected void doReplace(int index, int len, IByteListable list) {
-        // There is a special implementation accepting an IByteList
-        // so the method is also available in the primitive classes.
-        assert index >= 0 && index <= size();
-        assert len >= 0 && index + len <= size();
-        int listLen = list.size();
-        if (listLen > len) {
-            doEnsureCapacity(size() - len + listLen);
-        }
-        // Remove elements
-        doRemoveAll(index, len);
-        // Add elements
-        doAddAll(index, list);
-    }
+    public void replaceAll(int index, int len, IByteList list);
 
     // see java.util.Arrays#fill
     public /**
@@ -2036,12 +857,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      *
      * @param elem  element used for filling
      */
-    void fill(byte elem) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            doSet(i, elem);
-        }
-    }
+    void fill(byte elem);
 
     /**
      * Copy specified elements.
@@ -2053,19 +869,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param len		number of elements to copy
      * @throws 			IndexOutOfBoundsException if the ranges are invalid
      */
-    public void copy(int srcIndex, int dstIndex, int len) {
-        checkRange(srcIndex, len);
-        checkRange(dstIndex, len);
-        if (srcIndex < dstIndex) {
-            for (int i = len - 1; i >= 0; i--) {
-                doReSet(dstIndex + i, doGet(srcIndex + i));
-            }
-        } else if (srcIndex > dstIndex) {
-            for (int i = 0; i < len; i++) {
-                doReSet(dstIndex + i, doGet(srcIndex + i));
-            }
-        }
-    }
+    public void copy(int srcIndex, int dstIndex, int len);
 
     /**
      * Move specified elements.
@@ -2077,28 +881,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param len		number of elements to move
      * @throws 			IndexOutOfBoundsException if the ranges are invalid
      */
-    public void move(int srcIndex, int dstIndex, int len) {
-        checkRange(srcIndex, len);
-        checkRange(dstIndex, len);
-        // Copy elements
-        if (srcIndex < dstIndex) {
-            for (int i = len - 1; i >= 0; i--) {
-                doReSet(dstIndex + i, doGet(srcIndex + i));
-            }
-        } else if (srcIndex > dstIndex) {
-            for (int i = 0; i < len; i++) {
-                doReSet(dstIndex + i, doGet(srcIndex + i));
-            }
-        }
-        // Set<Byte> elements to (byte) 0 after the move operation
-        if (srcIndex < dstIndex) {
-            int fill = Math.min(len, dstIndex - srcIndex);
-            setMult(srcIndex, fill, (byte) 0);
-        } else if (srcIndex > dstIndex) {
-            int fill = Math.min(len, srcIndex - dstIndex);
-            setMult(srcIndex + len - fill, fill, (byte) 0);
-        }
-    }
+    public void move(int srcIndex, int dstIndex, int len);
 
     /**
      * Drag specified elements.
@@ -2110,15 +893,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param len		number of elements to move
      * @throws 			IndexOutOfBoundsException if the ranges are invalid
      */
-    public void drag(int srcIndex, int dstIndex, int len) {
-        checkRange(srcIndex, len);
-        checkRange(dstIndex, len);
-        if (srcIndex < dstIndex) {
-            doRotate(srcIndex, len + (dstIndex - srcIndex), dstIndex - srcIndex);
-        } else if (srcIndex > dstIndex) {
-            doRotate(dstIndex, len + (srcIndex - dstIndex), dstIndex - srcIndex);
-        }
-    }
+    public void drag(int srcIndex, int dstIndex, int len);
 
     /**
      * Swap the specified elements in the list.
@@ -2128,25 +903,12 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param len		number of elements to swap
      * @throws 			IndexOutOfBoundsException if the ranges are invalid
      */
-    public void swap(int index1, int index2, int len) {
-        checkRange(index1, len);
-        checkRange(index2, len);
-        if ((index1 < index2 && index1 + len > index2) || index1 > index2 && index2 + len > index1) {
-            throw new IndexOutOfBoundsException("Swap ranges overlap");
-        }
-        for (int i = 0; i < len; i++) {
-            byte swap = doGet(index1 + i);
-            swap = doReSet(index2 + i, swap);
-            doReSet(index1 + i, swap);
-        }
-    }
+    public void swap(int index1, int index2, int len);
 
     /**
      * Reverses the order of all elements in the specified list.
      */
-    public void reverse() {
-        reverse(0, size());
-    }
+    public void reverse();
 
     /**
      * Reverses the order of the specified elements in the list.
@@ -2155,19 +917,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param len	number of elements to reverse
      * @throws 			IndexOutOfBoundsException if the ranges are invalid
      */
-    public void reverse(int index, int len) {
-        checkRange(index, len);
-        int pos1 = index;
-        int pos2 = index + len - 1;
-        int mid = len / 2;
-        for (int i = 0; i < mid; i++) {
-            byte swap = doGet(pos1);
-            swap = doReSet(pos2, swap);
-            doReSet(pos1, swap);
-            pos1++;
-            pos2--;
-        }
-    }
+    public void reverse(int index, int len);
 
     /**
      * Rotate specified elements in the list.
@@ -2178,9 +928,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      *
      * @param distance	distance to move the elements
      */
-    public void rotate(int distance) {
-        rotate(0, size(), distance);
-    }
+    public void rotate(int distance);
 
     /**
      * Rotate specified elements in the list.
@@ -2194,45 +942,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      * @param distance	distance to move the elements
      * @throws 			IndexOutOfBoundsException if the ranges are invalid
      */
-    public void rotate(int index, int len, int distance) {
-        checkRange(index, len);
-        doRotate(index, len, distance);
-    }
-
-    /**
-     * Internal method to rotate specified elements in the list.
-     * The distance argument can be positive or negative:
-     * If it is positive, the elements are moved towards the end,
-     * if negative, the elements are moved toward the beginning,
-     * if distance is 0, the list is not changed.
-     *
-     * @param index		index of first element to rotate
-     * @param len		number of elements to rotate
-     * @param distance	distance to move the elements
-     */
-    protected void doRotate(int index, int len, int distance) {
-        distance = distance % len;
-        if (distance < 0) {
-            distance += len;
-        }
-        if (distance == 0) {
-            return;
-        }
-        assert distance >= 0 && distance < len;
-        int num = 0;
-        for (int start = 0; num != len; start++) {
-            byte elem = doGet(index + start);
-            int i = start;
-            do {
-                i += distance;
-                if (i >= len) {
-                    i -= len;
-                }
-                elem = doReSet(index + i, elem);
-                num++;
-            } while (i != start);
-        }
-    }
+    public void rotate(int index, int len, int distance);
 
     /**
      * Sort elements in the list using the specified comparator.
@@ -2242,9 +952,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      *
      * @see Arrays#sort
      */
-    public void sort() {
-        sort(0, size());
-    }
+    public void sort();
 
     /**
      * Sort specified elements in the list using the specified comparator.
@@ -2291,9 +999,7 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      *
      *  @see Arrays#binarySearch
      */
-    public int binarySearch(byte key) {
-        return binarySearch(0, size(), key);
-    }
+    public int binarySearch(byte key);
 
     /**
      *  Searches the specified range for an object using the binary search algorithm.
@@ -2331,195 +1037,5 @@ public abstract class IByteList implements IIByteList,  IByteListable, IPrimitiv
      *  @see Arrays#binarySearch
      */
     abstract public int binarySearch(int index, int len, byte key);
-
-    /**
-     * Check that specified index is valid for getting/setting elements.
-     *
-     * @param index	index to check
-     * @throws IndexOutOfBoundsException if index is invalid
-     */
-    protected void checkIndex(int index) {
-        if (index < 0 || index >= size()) {
-            throw new IndexOutOfBoundsException("Invalid index: " + index + " (size: " + size() + ")");
-        }
-    }
-
-    /**
-     * Check that specified index is valid for adding elements.
-     *
-     * @param index	index to check
-     * @throws IndexOutOfBoundsException if index is invalid
-     */
-    protected void checkIndexAdd(int index) {
-        if (index < 0 || index > size()) {
-            throw new IndexOutOfBoundsException("Invalid index: " + index + " (size: " + size() + ")");
-        }
-    }
-
-    /**
-     * Check that specified range is valid.
-     *
-     * @param index	start index of range to check
-     * @param len	number of elements  in range to check
-     * @throws IndexOutOfBoundsException if index is invalid
-     */
-    protected void checkRange(int index, int len) {
-        if (index < 0 || len < 0 || index + len > size()) {
-            throw new IndexOutOfBoundsException("Invalid range: " + index + "/" + len + " (size: " + size() + ")");
-        }
-    }
-
-    /**
-     * Check that specified length is valid {@literal (>= 0)}.
-     *
-     * @param len length to check
-     * @throws IndexOutOfBoundsException if length is invalid
-     */
-    protected void checkLength(int len) {
-        if (len < 0) {
-            throw new IndexOutOfBoundsException("Invalid length: " + len);
-        }
-    }
-
-    /**
-     * Check that both specified lengths are valid {@literal (>= 0)} and equal.
-     *
-     * @param len1 length to check
-     * @param len2 length to check
-     * @throws IndexOutOfBoundsException if lengths are invalid
-     */
-    protected void checkLengths(int len1, int len2) {
-        if (len1 != len2) {
-            throw new IndexOutOfBoundsException("Invalid lengths: " + len1 + ", " + len2);
-        }
-        if (len1 < 0) {
-            throw new IndexOutOfBoundsException("Invalid length: " + len1);
-        }
-    }
-
-    /**
-     * Check that object is not null.
-     *
-     * @param obj object to check
-     * @throws NullPointerException if object is null
-     */
-    protected void checkNonNull(Object obj) {
-        if (obj == null) {
-            throw new NullPointerException("Argument may not be (byte) 0");
-        }
-    }
-
     // --- End class ListIter ---
-    /**
-     * Wrapper to treat an array as {@link IByteListable}.
-     */
-    protected static class IByteListableFromArray implements IByteListable {
-
-        byte[] array;
-
-        int offset;
-
-        int length;
-
-        IByteListableFromArray(byte[] array) {
-            this.array = array;
-            this.offset = 0;
-            this.length = array.length;
-        }
-
-        IByteListableFromArray(byte[] array, int offset, int length) {
-            this.array = array;
-            this.offset = offset;
-            this.length = length;
-        }
-
-        public int size() {
-            return length;
-        }
-
-        public byte get(int index) {
-            return array[offset + index];
-        }
-    }
-
-    /**
-     * Wrapper to treat a repeated element as {@link IByteListable}.
-     */
-    protected static class IByteListableFromMult implements IByteListable {
-
-        int len;
-
-        byte elem;
-
-        IByteListableFromMult(int len, byte elem) {
-            this.len = len;
-            this.elem = elem;
-        }
-
-        public int size() {
-            return len;
-        }
-
-        public byte get(int index) {
-            return elem;
-        }
-    }
-
-    /**
-     * Wrapper to treat a {@link List} as {@link IByteListable}.
-     */
-    protected static class IByteListableFromList implements IByteListable {
-
-        List<Byte> list;
-
-        IByteListableFromList(List<Byte> list) {
-            this.list = list;
-        }
-
-        public int size() {
-            return list.size();
-        }
-
-        public byte get(int index) {
-            return list.get(index);
-        }
-    }
-
-    /**
-     * Wrapper to treat a {@link Collection} as {@link IByteListable}.
-     * <p>
-     * Note that the implementation relies on the fact that the elements are only accessed sequentially.
-     */
-    protected static class IByteListableFromCollection implements IByteListable {
-
-        Iterator<Byte> iter;
-
-        int size;
-
-        IByteListableFromCollection(Collection<Byte> coll) {
-            iter = coll.iterator();
-            size = coll.size();
-        }
-
-        public int size() {
-            return size;
-        }
-
-        public byte get(int index) {
-            return iter.next();
-        }
-    }
-
-    // Implementation of IPrimitiveList
-    @Override
-    public Class<?> getPrimitiveClass() {
-        return Byte.class;
-    }
-}
-
-interface IByteListable {
-
-    int size();
-
-    byte get(int index);
 }

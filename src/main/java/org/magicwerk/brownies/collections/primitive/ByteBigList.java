@@ -48,7 +48,7 @@ import org.magicwerk.brownies.collections.IList;
  *
  * @author Thomas Mauch
  */
-public class ByteBigList extends IByteList {
+public class ByteBigList extends IByteListImpl {
 
     /**
      * UID for serialization
@@ -305,7 +305,7 @@ public class ByteBigList extends IByteList {
     }
 
     @Override
-    protected void doAssign(IByteList that) {
+    protected void doAssign(IByteListImpl that) {
         ByteBigList list = (ByteBigList) that;
         this.size = list.size;
         this.blockSize = list.blockSize;
@@ -317,11 +317,11 @@ public class ByteBigList extends IByteList {
     }
 
     @Override
-    protected void doClone(IByteList that) {
+    protected void doClone(IByteListImpl that) {
         doClone(that, false);
     }
 
-    protected void doClone(IByteList that, boolean share) {
+    protected void doClone(IByteListImpl that, boolean share) {
         ByteBigList bigList = (ByteBigList) that;
         bigList.releaseByteBlock();
         size = bigList.size;
@@ -1195,7 +1195,7 @@ public class ByteBigList extends IByteList {
     }
 
     @Override
-    protected IByteList doCreate(int capacity) {
+    protected IByteListImpl doCreate(int capacity) {
         if (capacity <= blockSize) {
             return new ByteBigList(this.blockSize);
         } else {

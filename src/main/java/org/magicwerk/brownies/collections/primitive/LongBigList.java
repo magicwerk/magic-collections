@@ -48,7 +48,7 @@ import org.magicwerk.brownies.collections.IList;
  *
  * @author Thomas Mauch
  */
-public class LongBigList extends ILongList {
+public class LongBigList extends ILongListImpl {
 
     /**
      * UID for serialization
@@ -305,7 +305,7 @@ public class LongBigList extends ILongList {
     }
 
     @Override
-    protected void doAssign(ILongList that) {
+    protected void doAssign(ILongListImpl that) {
         LongBigList list = (LongBigList) that;
         this.size = list.size;
         this.blockSize = list.blockSize;
@@ -317,11 +317,11 @@ public class LongBigList extends ILongList {
     }
 
     @Override
-    protected void doClone(ILongList that) {
+    protected void doClone(ILongListImpl that) {
         doClone(that, false);
     }
 
-    protected void doClone(ILongList that, boolean share) {
+    protected void doClone(ILongListImpl that, boolean share) {
         LongBigList bigList = (LongBigList) that;
         bigList.releaseLongBlock();
         size = bigList.size;
@@ -1195,7 +1195,7 @@ public class LongBigList extends ILongList {
     }
 
     @Override
-    protected ILongList doCreate(int capacity) {
+    protected ILongListImpl doCreate(int capacity) {
         if (capacity <= blockSize) {
             return new LongBigList(this.blockSize);
         } else {

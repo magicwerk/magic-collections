@@ -27,11 +27,12 @@ public class GapListTestCorrectness {
 	static final Logger LOG = LogbackTools.getConsoleLogger();
 
 	public static void main(String[] args) {
-		testManualExploitAccessPattern();
-		//testCorrectnes();
-		//testManual();
-		//testAllStatesAdd();
 		//test();
+		//testManual();
+		//testManualExploitAccessPattern();
+		//testCorrectnes();
+		//testAllStatesAdd();
+		testAllStatesRotate();
 	}
 
 	static void testManual() {
@@ -132,6 +133,7 @@ public class GapListTestCorrectness {
 
 		testAllStatesAdd();
 		testAllStatesRemove();
+		testAllStatesRotate();
 		testAllStatesEnsureCapacity();
 
 		//CollectionsTestCompare.testCompareAllMethods();
@@ -143,6 +145,7 @@ public class GapListTestCorrectness {
 		testAllStatesEnsureCapacity();
 		testAllStatesAdd();
 		testAllStatesRemove();
+		testAllStatesRotate();
 	}
 
 	static void testMisc() {
@@ -189,6 +192,26 @@ public class GapListTestCorrectness {
 			assert (newState.equals(oldState));
 			//int newS = state.debugState();
 			//System.out.printf("%d -> %d\n", oldS, newS);
+		}
+	}
+
+	static void testAllStatesRotate() {
+		IList<Integer> list = new GapList<>(4);
+		list.addArray(new Integer[] { 1, 2, 3, 4 });
+		list.rotate(1);
+
+		GapList<Object>[] states = getStates();
+		for (int i = 0; i < states.length; i++) {
+			System.out.printf("rotate state=%d\n", i);
+			GapList<Object> state = states[i];
+			for (int j = -state.size(); j <= state.size(); j++) {
+				//System.out.printf("\nrotate state=%d distance=%d\n", i, j);
+				GapList<Object> gapList = ReflectTools.cloneDeep(state);
+				GapList<Object> gapList2 = ReflectTools.cloneDeep(state);
+				gapList.rotate(j);
+				gapList2.doRotate(0, gapList2.size(), j);
+				assert (gapList2.equals(gapList));
+			}
 		}
 	}
 

@@ -48,7 +48,7 @@ import org.magicwerk.brownies.collections.IList;
  *
  * @author Thomas Mauch
  */
-public class BooleanBigList extends IBooleanList {
+public class BooleanBigList extends IBooleanListImpl {
 
     /**
      * UID for serialization
@@ -305,7 +305,7 @@ public class BooleanBigList extends IBooleanList {
     }
 
     @Override
-    protected void doAssign(IBooleanList that) {
+    protected void doAssign(IBooleanListImpl that) {
         BooleanBigList list = (BooleanBigList) that;
         this.size = list.size;
         this.blockSize = list.blockSize;
@@ -317,11 +317,11 @@ public class BooleanBigList extends IBooleanList {
     }
 
     @Override
-    protected void doClone(IBooleanList that) {
+    protected void doClone(IBooleanListImpl that) {
         doClone(that, false);
     }
 
-    protected void doClone(IBooleanList that, boolean share) {
+    protected void doClone(IBooleanListImpl that, boolean share) {
         BooleanBigList bigList = (BooleanBigList) that;
         bigList.releaseBooleanBlock();
         size = bigList.size;
@@ -1195,7 +1195,7 @@ public class BooleanBigList extends IBooleanList {
     }
 
     @Override
-    protected IBooleanList doCreate(int capacity) {
+    protected IBooleanListImpl doCreate(int capacity) {
         if (capacity <= blockSize) {
             return new BooleanBigList(this.blockSize);
         } else {

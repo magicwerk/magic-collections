@@ -54,7 +54,7 @@ import org.magicwerk.brownies.collections.IList;
  * @see	    java.util.List
  * @see	    java.util.ArrayList
  */
-public class ShortGapList extends IShortList {
+public class ShortGapList extends IShortListImpl {
 
     /*
 	 * Helper variables to enable code for debugging.
@@ -299,7 +299,7 @@ public class ShortGapList extends IShortList {
     }
 
     @Override
-    protected void doAssign(IShortList that) {
+    protected void doAssign(IShortListImpl that) {
         ShortGapList list = (ShortGapList) that;
         this.values = list.values;
         this.size = list.size;
@@ -433,7 +433,7 @@ public class ShortGapList extends IShortList {
     }
 
     @Override
-    protected void doClone(IShortList that) {
+    protected void doClone(IShortListImpl that) {
         // Do not simply clone the array, but make sure its capacity is equal to the size (as in ArrayList)
         init(that.toArray(), that.size());
     }
@@ -1314,6 +1314,68 @@ public class ShortGapList extends IShortList {
         if (DEBUG_CHECK)
             debugCheck();
         return true;
+    }
+
+    @Override
+    public void rotate(int distance) {
+        if (DEBUG_TRACE) {
+            debugLog("rotate: " + distance);
+            if (DEBUG_DUMP)
+                debugDump();
+        }
+        if (size == 0) {
+            // State 0
+            return;
+        }
+        distance = distance % size;
+        if (distance == 0) {
+            return;
+        }
+        if (distance < 0) {
+            distance += size;
+        }
+        int capacity = values.length;
+        if (size == capacity) {
+            // State 1: no empty, no gap
+            assert gapSize == 0;
+            int move = size - distance;
+            start = (start + move) % capacity;
+            end = (end + move) % capacity;
+        } else if (gapSize == 0) {
+            // State 2, 3, 4, 5: empty, no gap -> create gap
+            gapStart = end;
+            gapSize = capacity - size;
+            gapIndex = distance;
+            int move = size - distance;
+            start = (start + move) % capacity;
+            end = start;
+        } else if (start == end) {
+            // State 6, 7, 8, 9: no empty, gap -> move or remove gap
+            assert gapSize > 0;
+            gapIndex += distance;
+            if (gapIndex < size) {
+                start = (start - distance + capacity) % capacity;
+                end = start;
+            } else if (gapIndex == size) {
+                start = (start - distance + capacity) % capacity;
+                end = gapStart;
+                // remove gap
+                gapStart = 0;
+                gapIndex = 0;
+                gapSize = 0;
+            } else {
+                start = (start - distance + size) % capacity;
+                end = start;
+                gapIndex -= size;
+            }
+        } else {
+            // State 10-15: ap and empty
+            doRotate(0, size, distance);
+        }
+        if (DEBUG_DUMP)
+            debugDump();
+        if (DEBUG_CHECK)
+            debugCheck();
     }
 
     @Override

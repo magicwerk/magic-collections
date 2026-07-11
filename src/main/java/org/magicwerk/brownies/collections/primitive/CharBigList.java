@@ -48,7 +48,7 @@ import org.magicwerk.brownies.collections.IList;
  *
  * @author Thomas Mauch
  */
-public class CharBigList extends ICharList {
+public class CharBigList extends ICharListImpl {
 
     /**
      * UID for serialization
@@ -305,7 +305,7 @@ public class CharBigList extends ICharList {
     }
 
     @Override
-    protected void doAssign(ICharList that) {
+    protected void doAssign(ICharListImpl that) {
         CharBigList list = (CharBigList) that;
         this.size = list.size;
         this.blockSize = list.blockSize;
@@ -317,11 +317,11 @@ public class CharBigList extends ICharList {
     }
 
     @Override
-    protected void doClone(ICharList that) {
+    protected void doClone(ICharListImpl that) {
         doClone(that, false);
     }
 
-    protected void doClone(ICharList that, boolean share) {
+    protected void doClone(ICharListImpl that, boolean share) {
         CharBigList bigList = (CharBigList) that;
         bigList.releaseCharBlock();
         size = bigList.size;
@@ -1195,7 +1195,7 @@ public class CharBigList extends ICharList {
     }
 
     @Override
-    protected ICharList doCreate(int capacity) {
+    protected ICharListImpl doCreate(int capacity) {
         if (capacity <= blockSize) {
             return new CharBigList(this.blockSize);
         } else {

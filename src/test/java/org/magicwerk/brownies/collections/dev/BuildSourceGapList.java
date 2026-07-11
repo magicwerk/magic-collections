@@ -97,6 +97,12 @@ public class BuildSourceGapList extends FileBuilder {
 		handleIListPrimitive(type);
 		src = writeSource(cu);
 
+		String name = applyTemplate("I{NAME}List");
+		String extend = "extends " + name;
+		src = src.replace(extend, extend + "Impl");
+		src = src.replace("doAssign(" + name, "doAssign(" + name + "Impl");
+		src = src.replace("doClone(" + name, "doClone(" + name + "Impl");
+
 		String dstFile = PathTools.getPath(
 				srcDir,
 				ClassTools.getPathFromClass(ClassTools.getParentPackage(srcClass)),
@@ -148,43 +154,6 @@ public class BuildSourceGapList extends FileBuilder {
 		// for mappedList()
 		src = substitute("{NAME}GapList\\<R\\>", src, "GapList<R>");
 		src = substitute("Function\\<E, R\\>", src, "Function<{WRAPPER}, R>");
-
-		if (false && "char".equals(BuildSourceGapList.this.builder.getPrimitiveType())) { // FIXME
-			String add = "   // Special string methods \r\n"
-					+ "\r\n"
-					+ "	public static CharGapList create(String str) {\r\n"
-					+ "		return new CharGapList(str);\r\n"
-					+ "	}\r\n"
-					+ "\r\n"
-					+ "	public CharGapList(String str) {\r\n"
-					+ "		init(str);\r\n"
-					+ "	}\r\n"
-					+ "\r\n"
-					+ "	public void init(String str) {\r\n"
-					+ "		char[] array = str.toCharArray();\r\n"
-					+ "		init(array, array.length);\r\n"
-					+ "	}\r\n"
-					+ "	public void init(CharSequence str) {\r\n"
-					+ "		int len = str.length();\r\n"
-					+ "		char[] array = new char[len];\r\n"
-					+ "		for (int i=0; i<len; i++) {\r\n"
-					+ "			array[i] = str.charAt(i);\r\n"
-					+ "		}\r\n"
-					+ "		init(array, array.length);\r\n"
-					+ "	}\r\n"
-					+ "\r\n"
-					+ "	@Override\r\n"
-					+ "	public String toString() {\r\n"
-					+ "		if (start == 0 && values.length == size) {\r\n"
-					+ "			return new String(values);\r\n"
-					+ "		} else {\r\n"
-					+ "			return new String(toArray());\r\n"
-					+ "		}\r\n"
-					+ "	}\r\n"
-					+ "";
-			int pos = src.lastIndexOf('}');
-			src = src.substring(0, pos) + add + src.substring(pos);
-		}
 		return src;
 	}
 

@@ -1386,41 +1386,71 @@ public class GapList<E> extends IList<E> {
 
 	@Override
 	public void rotate(int distance) {
+		if (DEBUG_TRACE) {
+			debugLog("rotate: " + distance);
+			if (DEBUG_DUMP)
+				debugDump();
+		}
+
 		if (size == 0) {
-			return; // prevent division by zero
+			return; // State 0
 		}
 		distance = distance % size;
-		if (distance < 0) {
-			distance += size;
-		}
 		if (distance == 0) {
 			return;
 		}
-		int capacity = capacity();
-		int move = size - distance;
-		int move2 = capacity() - distance;
-		if (capacity == size) {
+		if (distance < 0) {
+			distance += size;
+		}
+		int capacity = values.length;
+		if (size == capacity) {
+			// State 1: no empty, no gap
 			assert gapSize == 0;
+			int move = size - distance;
 			start = (start + move) % capacity;
 			end = (end + move) % capacity;
-		} else {
-			if (gapSize == 0) {
-				// create gap
-				gapStart = end;
-				gapSize = capacity() - size;
-				gapIndex = distance;
-				start = (start + move) % size;
-				end = (end + move) % size;
+
+		} else if (gapSize == 0) {
+			// State 2, 3, 4, 5: empty, no gap -> create gap
+			gapStart = end;
+			gapSize = capacity - size;
+			gapIndex = distance;
+			int move = size - distance;
+			start = (start + move) % capacity;
+			end = start;
+
+		} else if (start == end) {
+			// State 6, 7, 8, 9: no empty, gap -> move or remove gap
+			assert gapSize > 0;
+
+			gapIndex += distance;
+			if (gapIndex < size) {
+				start = (start - distance + capacity) % capacity;
+				end = start;
+
+			} else if (gapIndex == size) {
+				start = (start - distance + capacity) % capacity;
+				end = gapStart;
+				// remove gap
+				gapStart = 0;
+				gapIndex = 0;
+				gapSize = 0;
+
 			} else {
-				gapIndex = (gapIndex + move2) % size;
-				if (gapIndex == 0) {
-					gapStart = 0;
-					gapSize = 0;
-				}
-				start = (start + move2) % capacity;
-				end = (end + move2) % capacity;
+				start = (start - distance + size) % capacity;
+				end = start;
+				gapIndex -= size;
 			}
+
+		} else {
+			// State 10-15: ap and empty
+			doRotate(0, size, distance);
 		}
+
+		if (DEBUG_DUMP)
+			debugDump();
+		if (DEBUG_CHECK)
+			debugCheck();
 	}
 
 	@Override

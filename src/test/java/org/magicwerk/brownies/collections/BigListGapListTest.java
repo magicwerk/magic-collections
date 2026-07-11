@@ -50,8 +50,10 @@ public class BigListGapListTest {
 	}
 
 	static void test() {
-		//testPeekPoll();
+		testBinarySearch();
+		//testClone();
 		//testExtractIf();
+		//testPeekPoll();
 		//testRemoveIf();
 		//testStream();
 		//testParallelStream();
@@ -64,8 +66,7 @@ public class BigListGapListTest {
 		//testInitMult();
 		//testPutAll();
 		//testReplaceAll();
-		//testClone();
-		testBinarySearch();
+		testRotate();
 	}
 
 	static void testSplit() {
@@ -479,7 +480,19 @@ public class BigListGapListTest {
 
 	@Trace(parameters = Trace.THIS | Trace.ALL_PARAMS, result = Trace.THIS)
 	public static void testRotate() {
+		BigList.create().rotate(1);
+
+		getSortedBigList(4).rotate(0);
 		getSortedBigList(4).rotate(1);
+		getSortedBigList(4).rotate(2);
+		getSortedBigList(4).rotate(3);
+		getSortedBigList(4).rotate(4);
+
+		IList<Integer> list = getSortedBigList(4);
+		list.rotate(1);
+		list.rotate(1);
+		list.rotate(1);
+		list.rotate(1);
 
 		getSortedBigList(4).rotate(0, 4, 0);
 		getSortedBigList(4).rotate(0, 4, 1);

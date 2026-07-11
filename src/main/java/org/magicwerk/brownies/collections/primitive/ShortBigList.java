@@ -48,7 +48,7 @@ import org.magicwerk.brownies.collections.IList;
  *
  * @author Thomas Mauch
  */
-public class ShortBigList extends IShortList {
+public class ShortBigList extends IShortListImpl {
 
     /**
      * UID for serialization
@@ -305,7 +305,7 @@ public class ShortBigList extends IShortList {
     }
 
     @Override
-    protected void doAssign(IShortList that) {
+    protected void doAssign(IShortListImpl that) {
         ShortBigList list = (ShortBigList) that;
         this.size = list.size;
         this.blockSize = list.blockSize;
@@ -317,11 +317,11 @@ public class ShortBigList extends IShortList {
     }
 
     @Override
-    protected void doClone(IShortList that) {
+    protected void doClone(IShortListImpl that) {
         doClone(that, false);
     }
 
-    protected void doClone(IShortList that, boolean share) {
+    protected void doClone(IShortListImpl that, boolean share) {
         ShortBigList bigList = (ShortBigList) that;
         bigList.releaseShortBlock();
         size = bigList.size;
@@ -1195,7 +1195,7 @@ public class ShortBigList extends IShortList {
     }
 
     @Override
-    protected IShortList doCreate(int capacity) {
+    protected IShortListImpl doCreate(int capacity) {
         if (capacity <= blockSize) {
             return new ShortBigList(this.blockSize);
         } else {

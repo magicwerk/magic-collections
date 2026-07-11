@@ -48,7 +48,7 @@ import org.magicwerk.brownies.collections.IList;
  *
  * @author Thomas Mauch
  */
-public class FloatBigList extends IFloatList {
+public class FloatBigList extends IFloatListImpl {
 
     /**
      * UID for serialization
@@ -305,7 +305,7 @@ public class FloatBigList extends IFloatList {
     }
 
     @Override
-    protected void doAssign(IFloatList that) {
+    protected void doAssign(IFloatListImpl that) {
         FloatBigList list = (FloatBigList) that;
         this.size = list.size;
         this.blockSize = list.blockSize;
@@ -317,11 +317,11 @@ public class FloatBigList extends IFloatList {
     }
 
     @Override
-    protected void doClone(IFloatList that) {
+    protected void doClone(IFloatListImpl that) {
         doClone(that, false);
     }
 
-    protected void doClone(IFloatList that, boolean share) {
+    protected void doClone(IFloatListImpl that, boolean share) {
         FloatBigList bigList = (FloatBigList) that;
         bigList.releaseFloatBlock();
         size = bigList.size;
@@ -1195,7 +1195,7 @@ public class FloatBigList extends IFloatList {
     }
 
     @Override
-    protected IFloatList doCreate(int capacity) {
+    protected IFloatListImpl doCreate(int capacity) {
         if (capacity <= blockSize) {
             return new FloatBigList(this.blockSize);
         } else {
