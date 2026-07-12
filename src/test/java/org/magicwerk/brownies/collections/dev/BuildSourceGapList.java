@@ -3,9 +3,10 @@ package org.magicwerk.brownies.collections.dev;
 import org.magicwerk.brownies.collections.dev.BuildSource.Builder;
 import org.magicwerk.brownies.collections.dev.BuildSource.FileBuilder;
 import org.magicwerk.brownies.collections.dev.RefactorVisitor.RefactorMethod;
-import org.magicwerk.brownies.core.files.PathTools;
 import org.magicwerk.brownies.core.reflect.ClassTools;
 import org.magicwerk.brownies.core.regex.RegexBuilder;
+import org.magicwerk.brownies.files.PathTools;
+import org.magicwerk.brownies.files.helper.ClassFilesTools;
 import org.magicwerk.brownies.javassist.sources.JavaParserTools;
 
 import com.github.javaparser.ast.CompilationUnit;
@@ -105,7 +106,7 @@ public class BuildSourceGapList extends FileBuilder {
 
 		String dstFile = PathTools.getPath(
 				srcDir,
-				ClassTools.getPathFromClass(ClassTools.getParentPackage(srcClass)),
+				ClassFilesTools.getPathFromClass(ClassTools.getParentPackage(srcClass)),
 				"primitive",
 				javaFile);
 		setFile(dstFile);

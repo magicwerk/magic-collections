@@ -15,12 +15,13 @@ import org.magicwerk.brownies.collections.guava.KeyCollectionTestGuava;
 import org.magicwerk.brownies.collections.guava.KeyCollectionTestGuavaSet;
 import org.magicwerk.brownies.collections.guava.KeyListTestGuava;
 import org.magicwerk.brownies.collections.guava.KeySetTestGuava;
-import org.magicwerk.brownies.core.RunTools;
-import org.magicwerk.brownies.core.Timer;
+import org.magicwerk.brownies.core.concurrent.RunnableExecutor;
 import org.magicwerk.brownies.core.concurrent.ThreadTools;
-import org.magicwerk.brownies.core.files.FilePath;
-import org.magicwerk.brownies.core.logback.LogbackTools;
+import org.magicwerk.brownies.core.concurrent.ThrowingRunnable;
 import org.magicwerk.brownies.core.reflect.ReflectTools;
+import org.magicwerk.brownies.core.time.Timer;
+import org.magicwerk.brownies.files.FilePath;
+import org.magicwerk.brownies.platform.logback.LogbackTools;
 import org.slf4j.Logger;
 
 /**
@@ -115,7 +116,7 @@ public class RunAllTest {
 	}
 
 	static boolean runMagicTests() {
-		return MagicTest.runPackage(ReflectTools.getPackageName(ThreadTools.getCurrentClass()));
+		return MagicTest.runPackage(ReflectTools.getPackageName(ThreadTools.getCallerClass()));
 	}
 
 	/**
@@ -130,11 +131,15 @@ public class RunAllTest {
 	}
 
 	boolean runCompareTests() {
-		return RunTools.runBoolLog(() -> ListCompareTest.test());
+		return runBoolLog(() -> ListCompareTest.test());
 	}
 
 	boolean runCoverageTests() {
-		return RunTools.runBoolLog(() -> GapListTestCorrectness.testRelease());
+		return runBoolLog(() -> GapListTestCorrectness.testRelease());
+	}
+
+	boolean runBoolLog(ThrowingRunnable r) {
+		return new RunnableExecutor().setLogException().runBool(r);
 	}
 
 	boolean runJUnitTests() {

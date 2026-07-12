@@ -20,7 +20,7 @@ package org.magicwerk.brownies.collections;
 import java.util.List;
 
 import org.magictest.client.Trace;
-import org.magicwerk.brownies.core.logback.LogbackTools;
+import org.magicwerk.brownies.platform.logback.LogbackTools;
 import org.slf4j.Logger;
 
 /**

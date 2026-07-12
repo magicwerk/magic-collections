@@ -1,8 +1,8 @@
 package org.magicwerk.brownies.collections;
 
 import org.magicwerk.brownies.core.CheckTools;
-import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.magicwerk.brownies.core.reflect.ReflectTools;
+import org.magicwerk.brownies.platform.logback.LogbackTools;
 
 import ch.qos.logback.classic.Logger;
 

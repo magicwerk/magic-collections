@@ -12,8 +12,8 @@ import org.magicwerk.brownies.collections.Key2List;
 import org.magicwerk.brownies.collections.TestHelper.Ticket;
 import org.magicwerk.brownies.collections.primitive.ByteGapList;
 import org.magicwerk.brownies.collections.primitive.CharGapList;
+import org.magicwerk.brownies.core.PrintTools;
 import org.magicwerk.brownies.core.exceptions.WrapperException;
-import org.magicwerk.brownies.core.print.PrintTools;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -77,7 +77,7 @@ public class GapListsTest {
 			int index = list.size();
 			int len = 20;
 			int read = GapLists.read(istream, list, len);
-			System.out.println(PrintTools.print(list));
+			System.out.println(PrintTools.toString(list));
 		} catch (IOException e) {
 			throw new WrapperException(e);
 		}

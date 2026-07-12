@@ -1,8 +1,9 @@
 package org.magicwerk.brownies.collections.dev;
 
 import org.magicwerk.brownies.core.diff.StringDiff;
-import org.magicwerk.brownies.core.files.FileTools;
-import org.magicwerk.brownies.core.regex.RegexReplacer;
+import org.magicwerk.brownies.core.strings.StringReplacer;
+import org.magicwerk.brownies.core.strings.StringReplacerAppender.RegexMatchReplaceAppender;
+import org.magicwerk.brownies.files.FileTools;
 
 /**
  * Compare test results.
@@ -59,10 +60,12 @@ public class CompareTestResults {
 	}
 
 	static String substitute(String pattern, String input, String message, boolean global) {
-		RegexReplacer r = new RegexReplacer().setPattern(pattern).setFormat(message);
+		StringReplacer.Builder builder = new StringReplacer.Builder().setFindRegex(pattern)
+				.setReplaceAppender(new RegexMatchReplaceAppender().setFormat(message));
 		if (!global) {
-			r.setNumReplaces(1);
+			builder.setNumReplace(1);
 		}
+		StringReplacer r = builder.build();
 		return r.replace(input);
 	}
 }

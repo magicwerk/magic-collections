@@ -8,7 +8,8 @@ import org.magictest.client.Assert;
 import org.magictest.client.Format;
 import org.magictest.client.Trace;
 import org.magicwerk.brownies.collections.primitive.IntGapList;
-import org.magicwerk.brownies.core.RunTools;
+import org.magicwerk.brownies.core.concurrent.RunnableExecutor;
+import org.magicwerk.brownies.core.concurrent.ThrowingRunnable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -58,9 +59,13 @@ public class IntGapListTest {
 		list = list.clone();
 
 		IntGapList ul = list.unmodifiableList();
-		RunTools.runThrowing(() -> ul.set(0, 0));
+		runThrowing(() -> ul.set(0, 0));
 		IntGapList ul2 = ul.clone();
-		RunTools.runThrowing(() -> ul2.set(0, 0));
+		runThrowing(() -> ul2.set(0, 0));
+	}
+
+	static void runThrowing(ThrowingRunnable r) {
+		new RunnableExecutor().setMustFail().run(r);
 	}
 
 	@Trace(parameters = Trace.THIS | Trace.ALL_PARAMS, result = Trace.THIS | Trace.RESULT, formats = {
@@ -73,7 +78,7 @@ public class IntGapListTest {
 		list = list.copy();
 
 		IntGapList ul = list.unmodifiableList();
-		RunTools.runThrowing(() -> ul.set(0, 0));
+		runThrowing(() -> ul.set(0, 0));
 		IntGapList ul2 = ul.copy();
 		ul2.set(0, 0);
 	}

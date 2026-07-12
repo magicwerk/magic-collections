@@ -4,16 +4,16 @@ import java.util.HashMap;
 import java.util.Map;
 
 import org.magicwerk.brownies.core.CheckTools;
-import org.magicwerk.brownies.core.exec.Exec;
-import org.magicwerk.brownies.core.exec.Exec.ExecStatus;
-import org.magicwerk.brownies.core.files.FileInfo;
-import org.magicwerk.brownies.core.files.FilePath;
-import org.magicwerk.brownies.core.files.FileTools;
-import org.magicwerk.brownies.core.files.TextData;
-import org.magicwerk.brownies.core.files.TextData.Type;
-import org.magicwerk.brownies.core.logback.LogbackTools;
-import org.magicwerk.brownies.core.regex.RegexReplacer;
-import org.magicwerk.brownies.core.strings.StringFormatter;
+import org.magicwerk.brownies.core.bytes.TextData;
+import org.magicwerk.brownies.core.bytes.TextData.Type;
+import org.magicwerk.brownies.core.regex.RegexTools2;
+import org.magicwerk.brownies.core.strings.format.StringFormatter;
+import org.magicwerk.brownies.files.FileInfo;
+import org.magicwerk.brownies.files.FilePath;
+import org.magicwerk.brownies.files.FileTools;
+import org.magicwerk.brownies.files.exec.Exec;
+import org.magicwerk.brownies.files.exec.Exec.ExecStatus;
+import org.magicwerk.brownies.platform.logback.LogbackTools;
 import org.magicwerk.brownies.tools.dev.java.JavaDependency;
 import org.magicwerk.brownies.tools.dev.tools.GradleTool;
 import org.magicwerk.brownies.tools.dev.tools.JavaOptions;
@@ -113,12 +113,11 @@ public class RunDebugTest {
 	 * Set the DEBUG_CHECK fields in all Java source files to the specified value.
 	 */
 	public static void enableDebugCheck(FilePath baseDir, boolean enabled) {
-		RegexReplacer replacer = new RegexReplacer().setPattern("DEBUG_CHECK = (true|false)").setFormat("DEBUG_CHECK = " + enabled);
 		String fileSet = baseDir.get("src/main/java/**/*.java").getPath();
 		IList<FileInfo> files = FileTools.listFiles().setFileSet(fileSet).setFileTypeProvider(fi -> Type.TEXT).list();
 		for (FileInfo file : files) {
 			String text = file.getText().getText();
-			String newText = replacer.replace(text);
+			String newText = RegexTools2.replace("DEBUG_CHECK = (true|false)", "DEBUG_CHECK = " + enabled, text);
 			if (!newText.equals(text)) {
 				LOG.info("Setting DEBUG_CHECK to {} in {}", enabled, file);
 				file.setData(new TextData(newText));

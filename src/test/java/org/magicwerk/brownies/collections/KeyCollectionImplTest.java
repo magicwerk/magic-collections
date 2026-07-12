@@ -24,7 +24,7 @@ import java.util.function.Predicate;
 
 import org.magictest.client.Capture;
 import org.magicwerk.brownies.collections.TestHelper.Ticket;
-import org.magicwerk.brownies.core.logback.LogbackTools;
+import org.magicwerk.brownies.platform.logback.LogbackTools;
 import org.slf4j.Logger;
 
 /**

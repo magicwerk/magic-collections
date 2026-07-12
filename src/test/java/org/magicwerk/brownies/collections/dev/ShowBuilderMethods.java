@@ -16,9 +16,9 @@ import org.magicwerk.brownies.collections.Key2Set;
 import org.magicwerk.brownies.collections.KeyCollection;
 import org.magicwerk.brownies.collections.KeyList;
 import org.magicwerk.brownies.collections.KeySet;
-import org.magicwerk.brownies.core.CollectionTools;
 import org.magicwerk.brownies.core.StringTools;
 import org.magicwerk.brownies.core.collections.Grid;
+import org.magicwerk.brownies.core.collections.SetTools;
 import org.magicwerk.brownies.core.reflect.ReflectTools;
 import org.magicwerk.brownies.html.HtmlReport;
 import org.magicwerk.brownies.html.HtmlTable;
@@ -59,7 +59,7 @@ public class ShowBuilderMethods {
 			List<String> methods = ReflectTools.getAllMethods(clazz).stream().filter(m -> Modifier.isPublic(m.getModifiers())).map(Executable::getName)
 					.filter(s -> s.startsWith("with")).collect(Collectors.toList());
 			allClassMethods.add(methods);
-			allMethods = CollectionTools.union(allMethods, methods);
+			allMethods = SetTools.union(allMethods, methods);
 		}
 		GapList<String> sortedMethods = GapList.create(allMethods);
 		sortedMethods.sort(null);

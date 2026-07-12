@@ -2,8 +2,9 @@ package org.magicwerk.brownies.collections.dev;
 
 import org.magicwerk.brownies.collections.dev.BuildSource.Builder;
 import org.magicwerk.brownies.collections.dev.BuildSource.FileBuilder;
-import org.magicwerk.brownies.core.files.PathTools;
 import org.magicwerk.brownies.core.reflect.ClassTools;
+import org.magicwerk.brownies.files.PathTools;
+import org.magicwerk.brownies.files.helper.ClassFilesTools;
 
 /**
  * Create source files IntMergeSort, etc.
@@ -34,7 +35,7 @@ public class BuildSourceBinarySearch extends FileBuilder {
 
 		String dstFile = PathTools.getPath(
 				srcDir,
-				ClassTools.getPathFromClass(ClassTools.getParentPackage(dstClass)),
+				ClassFilesTools.getPathFromClass(ClassTools.getParentPackage(dstClass)),
 				javaFile);
 
 		setFile(dstFile);

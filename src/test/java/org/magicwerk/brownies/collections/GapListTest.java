@@ -21,12 +21,12 @@ import org.magictest.client.Trace;
 import org.magicwerk.brownies.collections.helper.GapLists;
 import org.magicwerk.brownies.core.CheckTools;
 import org.magicwerk.brownies.core.ObjectTools;
-import org.magicwerk.brownies.core.RunTools;
+import org.magicwerk.brownies.core.PrintTools;
+import org.magicwerk.brownies.core.concurrent.RunnableExecutor;
+import org.magicwerk.brownies.core.concurrent.ThrowingRunnable;
 import org.magicwerk.brownies.core.function.Predicates;
 import org.magicwerk.brownies.core.function.Predicates.NamedPredicate;
-import org.magicwerk.brownies.core.print.PrintTools;
-import org.magicwerk.brownies.core.serialize.SerializeTools;
-import org.magicwerk.brownies.core.strings.StringFormatter;
+import org.magicwerk.brownies.files.serialize.SerializeTools;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -221,11 +221,11 @@ public class GapListTest {
 		int used = 1;
 		list.releaseAddBuffer(index, used);
 		printBufferInfo(list);
-		StringFormatter.println("");
+		LOG.info("");
 	}
 
 	static void printBufferInfo(GapList<String> list) {
-		StringFormatter.println("{} (size={}, capacity={}, normalized={})", list, list.size(), list.capacity(), list.isNormalizedOrder());
+		LOG.info("{} (size={}, capacity={}, normalized={})", list, list.size(), list.capacity(), list.isNormalizedOrder());
 	}
 
 	// End test buffer
@@ -351,9 +351,13 @@ public class GapListTest {
 		list = list.clone();
 
 		IList<Integer> ul = list.unmodifiableList();
-		RunTools.runThrowing(() -> ul.set(0, 0));
+		runThrowing(() -> ul.set(0, 0));
 		IList<Integer> ul2 = ul.clone();
-		RunTools.runThrowing(() -> ul2.set(0, 0));
+		runThrowing(() -> ul2.set(0, 0));
+	}
+
+	static void runThrowing(ThrowingRunnable r) {
+		new RunnableExecutor().setMustFail().run(r);
 	}
 
 	@Trace(parameters = Trace.THIS | Trace.ALL_PARAMS, result = Trace.THIS | Trace.RESULT, formats = {
@@ -366,7 +370,7 @@ public class GapListTest {
 		list = list.copy();
 
 		IList<Integer> ul = list.unmodifiableList();
-		RunTools.runThrowing(() -> ul.set(0, 0));
+		runThrowing(() -> ul.set(0, 0));
 		IList<Integer> ul2 = ul.copy();
 		ul2.set(0, 0);
 	}
@@ -1064,7 +1068,7 @@ public class GapListTest {
 				Integer i = iter.next();
 				list.add(i);
 			}
-			System.out.println(PrintTools.print(gapList) + " (" + PrintTools.print(list) + ")");
+			System.out.println(PrintTools.toString(gapList) + " (" + PrintTools.toString(list) + ")");
 		}
 		{
 			// Iterate over all elements and remove every second
@@ -1076,7 +1080,7 @@ public class GapListTest {
 					iter.remove();
 				}
 			}
-			System.out.println(PrintTools.print(gapList));
+			System.out.println(PrintTools.toString(gapList));
 		}
 		{
 			// Iterate over all elements and remove all
@@ -1086,7 +1090,7 @@ public class GapListTest {
 				Integer i = iter.next();
 				iter.remove();
 			}
-			System.out.println(PrintTools.print(gapList));
+			System.out.println(PrintTools.toString(gapList));
 		}
 	}
 
@@ -1101,7 +1105,7 @@ public class GapListTest {
 				Integer i = iter.next();
 				list.add(i);
 			}
-			System.out.println(PrintTools.print(gapList) + " (" + PrintTools.print(list) + ")");
+			System.out.println(PrintTools.toString(gapList) + " (" + PrintTools.toString(list) + ")");
 		}
 		{
 			// Iterate over all elements and remove every second
@@ -1113,7 +1117,7 @@ public class GapListTest {
 					iter.remove();
 				}
 			}
-			System.out.println(PrintTools.print(gapList));
+			System.out.println(PrintTools.toString(gapList));
 		}
 		{
 			// Iterate over all elements and remove all
@@ -1123,7 +1127,7 @@ public class GapListTest {
 				Integer i = iter.next();
 				iter.remove();
 			}
-			System.out.println(PrintTools.print(gapList));
+			System.out.println(PrintTools.toString(gapList));
 		}
 	}
 
@@ -1154,7 +1158,7 @@ public class GapListTest {
 				Integer i = iter.next();
 				list.add(i);
 			}
-			System.out.println(PrintTools.print(gapList) + " (" + PrintTools.print(list) + ")");
+			System.out.println(PrintTools.toString(gapList) + " (" + PrintTools.toString(list) + ")");
 		}
 		{
 			// Iterate over all elements and remove every second
@@ -1166,7 +1170,7 @@ public class GapListTest {
 					iter.remove();
 				}
 			}
-			System.out.println(PrintTools.print(gapList));
+			System.out.println(PrintTools.toString(gapList));
 		}
 		{
 			// Iterate over all elements and remove all
@@ -1176,7 +1180,7 @@ public class GapListTest {
 				Integer i = iter.next();
 				iter.remove();
 			}
-			System.out.println(PrintTools.print(gapList));
+			System.out.println(PrintTools.toString(gapList));
 		}
 		{
 			// Iterate over all elements starting at index 2
@@ -1191,7 +1195,7 @@ public class GapListTest {
 				Integer i = iter.previous();
 				list.add(i);
 			}
-			System.out.println(PrintTools.print(gapList) + " (" + PrintTools.print(list) + ")");
+			System.out.println(PrintTools.toString(gapList) + " (" + PrintTools.toString(list) + ")");
 		}
 	}
 

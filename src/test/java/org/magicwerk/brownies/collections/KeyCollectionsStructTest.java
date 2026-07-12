@@ -25,8 +25,8 @@ import org.magictest.client.Assert;
 import org.magictest.client.Capture;
 import org.magicwerk.brownies.collections.KeyCollectionImpl.KeyMap;
 import org.magicwerk.brownies.collections.TestHelper.Ticket;
-import org.magicwerk.brownies.core.CollectionTools;
-import org.magicwerk.brownies.core.logback.LogbackTools;
+import org.magicwerk.brownies.core.collections.CollectionTools2;
+import org.magicwerk.brownies.platform.logback.LogbackTools;
 import org.slf4j.Logger;
 
 /**
@@ -495,7 +495,7 @@ public class KeyCollectionsStructTest {
 			} else {
 				if (keyMap.keysMap != null) {
 					Map map = keyMap.keysMap;
-					Entry entry = CollectionTools.getFirstEntry(map);
+					Entry entry = CollectionTools2.getFirstEntry(map);
 					String keyStr = (entry != null) ? formatClassName(entry.getKey()) : "undefined";
 					String valStr = (entry != null) ? formatClassName(entry.getValue()) : "undefined";
 					buf.append(formatClassName(keyMap.keysMap) + ": " + keyStr + " -> " + valStr);

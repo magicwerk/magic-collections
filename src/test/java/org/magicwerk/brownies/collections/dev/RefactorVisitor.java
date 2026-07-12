@@ -3,7 +3,7 @@ package org.magicwerk.brownies.collections.dev;
 import java.util.Optional;
 
 import org.magicwerk.brownies.collections.GapList;
-import org.magicwerk.brownies.core.regex.RegexTools;
+import org.magicwerk.brownies.core.RegexTools;
 
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;

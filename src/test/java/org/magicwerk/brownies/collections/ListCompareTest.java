@@ -9,7 +9,7 @@ import org.magicwerk.brownies.collections.primitive.IntBigList;
 import org.magicwerk.brownies.collections.primitive.IntGapList;
 import org.magicwerk.brownies.collections.primitive.IntObjBigList;
 import org.magicwerk.brownies.collections.primitive.IntObjGapList;
-import org.magicwerk.brownies.core.logback.LogbackTools;
+import org.magicwerk.brownies.platform.logback.LogbackTools;
 
 import ch.qos.logback.classic.Logger;
 

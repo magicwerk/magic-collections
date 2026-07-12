@@ -8,18 +8,18 @@ import java.util.regex.Pattern;
 
 import org.magicwerk.brownies.collections.GapList;
 import org.magicwerk.brownies.collections.IList;
-import org.magicwerk.brownies.core.exec.Exec;
-import org.magicwerk.brownies.core.exec.Exec.ExecStatus;
-import org.magicwerk.brownies.core.files.FileInfo;
-import org.magicwerk.brownies.core.files.FileInfo.FileType;
-import org.magicwerk.brownies.core.files.FilePath;
-import org.magicwerk.brownies.core.files.FileTools;
-import org.magicwerk.brownies.core.logback.LogbackTools;
-import org.magicwerk.brownies.core.reflect.ClassTools;
-import org.magicwerk.brownies.core.regex.RegexTools;
+import org.magicwerk.brownies.core.RegexTools;
 import org.magicwerk.brownies.core.strings.StringPrinter;
-import org.magicwerk.brownies.core.types.ManifestValues;
+import org.magicwerk.brownies.files.FileInfo;
+import org.magicwerk.brownies.files.FileInfo.FileType;
+import org.magicwerk.brownies.files.FilePath;
+import org.magicwerk.brownies.files.FileTools;
+import org.magicwerk.brownies.files.exec.Exec;
+import org.magicwerk.brownies.files.exec.Exec.ExecStatus;
+import org.magicwerk.brownies.files.helper.ClassFilesTools;
+import org.magicwerk.brownies.files.helper.ManifestValues;
 import org.magicwerk.brownies.javassist.helper.JavaModuleConst;
+import org.magicwerk.brownies.platform.logback.LogbackTools;
 
 import ch.qos.logback.classic.Logger;
 
@@ -135,7 +135,7 @@ public class BuildManifest {
 			if (entries.containsIf(f -> f.getType() == FileType.FILE)) {
 				FilePath fp = entry.getKey();
 				fp = dir.relativize(fp);
-				String pkg = ClassTools.getClassFromPath(fp.getPath());
+				String pkg = ClassFilesTools.getClassFromPath(fp.getPath());
 				pkgs.add(pkg);
 			}
 		}

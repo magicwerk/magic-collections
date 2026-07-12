@@ -22,15 +22,15 @@ import java.util.stream.Stream;
 import org.magicwerk.brownies.collections.TestHelper.Ticket;
 import org.magicwerk.brownies.collections.helper.NaturalComparator;
 import org.magicwerk.brownies.core.CheckTools;
-import org.magicwerk.brownies.core.CollectionTools;
 import org.magicwerk.brownies.core.ObjectTools;
-import org.magicwerk.brownies.core.logback.LogbackTools;
+import org.magicwerk.brownies.core.RegexTools;
+import org.magicwerk.brownies.core.collections.CollectionTools2;
+import org.magicwerk.brownies.core.collections.SetTools;
 import org.magicwerk.brownies.core.objects.Result;
 import org.magicwerk.brownies.core.reflect.Access;
 import org.magicwerk.brownies.core.reflect.ReflectReflection;
 import org.magicwerk.brownies.core.reflect.ReflectTools;
-import org.magicwerk.brownies.core.regex.RegexTools;
-import org.magicwerk.brownies.core.strings.StringFormatter;
+import org.magicwerk.brownies.platform.logback.LogbackTools;
 
 import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.Logger;
@@ -78,7 +78,7 @@ public class CollectionsTestCompare {
 		checkCapacity(al, gl);
 
 		al = (ArrayList<Integer>) al.clone();
-		gl = (GapList<Integer>) gl.clone();
+		gl = gl.clone();
 		checkCapacity(al, gl);
 
 		al.add(99);
@@ -127,7 +127,7 @@ public class CollectionsTestCompare {
 			IList copy = strs.copy();
 			copy.sort(null);
 			CheckTools.check(copy.equals(strs));
-			StringFormatter.println("{}", strs);
+			LOG.info("{}", strs);
 		}
 	}
 
@@ -291,7 +291,7 @@ public class CollectionsTestCompare {
 			GapList<Integer> list = new GapList<Integer>(list2);
 			List<String> methods1 = getMethodSignatures(getPublicMethods(ArrayList.class));
 			List<String> methods2 = getMethodSignatures(getPublicMethods(LinkedList.class));
-			Set<String> ml = CollectionTools.union(new HashSet<String>(methods1), new HashSet<String>(methods2));
+			Set<String> ml = SetTools.union(new HashSet<String>(methods1), new HashSet<String>(methods2));
 			ml.remove("wait(long)");
 			ml.remove("wait(long,int)");
 			List<String> mll = new ArrayList<String>(ml);
@@ -321,9 +321,9 @@ public class CollectionsTestCompare {
 				return;
 			}
 
-			List<Object> ilistCopy = (List<Object>) ilist.clone();
+			List<Object> ilistCopy = ilist.clone();
 			Result ilistResult = invokeMethod(method, params, ilistCopy);
-			List<Object> listCopy = CollectionTools.copy(list);
+			List<Object> listCopy = CollectionTools2.copy(list);
 			Result listResult = invokeMethod(method, params, listCopy);
 			//			try {
 			//					checkEquals(ilistCopy, listCopy);
@@ -359,7 +359,7 @@ public class CollectionsTestCompare {
 
 		void printCall(Method m, List<Object> params, Object on, Result result) {
 			String s = result.toString();
-			StringFormatter.println("{}: Calling {} with {} on {} returns {}", on.getClass().getSimpleName(), m.getName(), params, on, result);
+			LOG.info("{}: Calling {} with {} on {} returns {}", on.getClass().getSimpleName(), m.getName(), params, on, result);
 		}
 
 		/**

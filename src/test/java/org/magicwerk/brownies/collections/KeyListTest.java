@@ -1,5 +1,5 @@
 /*
- * Copyright 2013 by Thomas Mauch
+toString * Copyright 2013 by Thomas Mauch
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -32,10 +32,11 @@ import org.magicwerk.brownies.collections.TestHelper.ComparableName;
 import org.magicwerk.brownies.collections.TestHelper.Name;
 import org.magicwerk.brownies.collections.TestHelper.Ticket;
 import org.magicwerk.brownies.core.CheckTools;
-import org.magicwerk.brownies.core.RunTools;
-import org.magicwerk.brownies.core.Timer;
-import org.magicwerk.brownies.core.logback.LogbackTools;
+import org.magicwerk.brownies.core.concurrent.RunnableExecutor;
+import org.magicwerk.brownies.core.concurrent.ThrowingRunnable;
 import org.magicwerk.brownies.core.reflect.ReflectTools;
+import org.magicwerk.brownies.core.time.Timer;
+import org.magicwerk.brownies.platform.logback.LogbackTools;
 import org.slf4j.Logger;
 
 /**
@@ -161,7 +162,7 @@ public class KeyListTest {
 		list.add(1, "b");
 
 		// List.replaceAll() can easily fail with a sorted list 
-		RunTools.runThrowingLog(() -> {
+		runThrowingLog(() -> {
 			list.replaceAll(op);
 		});
 
@@ -169,6 +170,10 @@ public class KeyListTest {
 		KeyList<String> list2 = list.crop();
 		list.forEach(s -> list2.add(op.apply(s)));
 		LOG.info("{}", list2);
+	}
+
+	static void runThrowingLog(ThrowingRunnable r) {
+		new RunnableExecutor().setLogException().setMustFail().run(r);
 	}
 
 	//@Capture
@@ -720,10 +725,14 @@ public class KeyListTest {
 	public static void testUnwrap() {
 		KeyList<Name> list = new KeyList.Builder<Name>().withElemNull(false).build();
 		list.add(new Name("a"));
-		RunTools.runThrowing(() -> list.add(null));
+		runThrowing(() -> list.add(null));
 
 		IList<Name> list2 = list.unwrap();
 		list2.add(null);
+	}
+
+	static void runThrowing(ThrowingRunnable r) {
+		new RunnableExecutor().setMustFail().run(r);
 	}
 
 	@Trace(traceMethod = "/.+/", parameters = Trace.THIS | Trace.ALL_PARAMS, result = Trace.THIS | Trace.RESULT)

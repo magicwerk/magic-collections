@@ -26,9 +26,9 @@ import org.magictest.client.Capture;
 import org.magictest.client.Trace;
 import org.magicwerk.brownies.collections.TestHelper.Ticket;
 import org.magicwerk.brownies.core.CheckTools;
-import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.magicwerk.brownies.core.objects.Pair;
 import org.magicwerk.brownies.core.strings.StringPrinter;
+import org.magicwerk.brownies.platform.logback.LogbackTools;
 import org.slf4j.Logger;
 
 /**

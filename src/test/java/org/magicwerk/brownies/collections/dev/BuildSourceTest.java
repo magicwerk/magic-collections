@@ -1,8 +1,8 @@
 package org.magicwerk.brownies.collections.dev;
 
 import org.magicwerk.brownies.collections.dev.BuildSource.FileBuilder;
-import org.magicwerk.brownies.core.files.PathTools;
-import org.magicwerk.brownies.core.reflect.ClassTools;
+import org.magicwerk.brownies.files.PathTools;
+import org.magicwerk.brownies.files.helper.ClassFilesTools;
 
 /**
  * Create test sources.
@@ -24,13 +24,13 @@ public class BuildSourceTest extends FileBuilder {
 		String srcClass = "org.magicwerk.brownies.collections.GapListTest";
 		String dstClass = "org.magicwerk.brownies.collections." + testName;
 
-		String srcFile = PathTools.getPath(testDir, ClassTools.getPathFromClass(srcClass)) + ".java";
+		String srcFile = PathTools.getPath(testDir, ClassFilesTools.getPathFromClass(srcClass)) + ".java";
 		String src = readFile(srcFile);
 
 		src = processClass(src);
 		src = applyTemplate(src);
 
-		String dstFile = PathTools.getPath(testDir, ClassTools.getPathFromClass(dstClass)) + ".java";
+		String dstFile = PathTools.getPath(testDir, ClassFilesTools.getPathFromClass(dstClass)) + ".java";
 
 		setFile(dstFile);
 		setFileContent(src);

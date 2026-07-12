@@ -7,7 +7,6 @@ import java.util.function.Consumer;
 import org.magictest.client.Trace;
 import org.magicwerk.brownies.collections.primitive.DoubleGapList;
 import org.magicwerk.brownies.collections.primitive.IntGapList;
-import org.magicwerk.brownies.tools.runner.JvmRunner;
 import org.magicwerk.brownies.tools.runner.MemoryTester;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -30,15 +29,6 @@ public class DoubleGapListTest {
 	static void test() {
 		//testMemoryIntGapList();
 		//testMemoryDoubleGapList();
-	}
-
-	static void testMemory(String[] args) {
-		JvmRunner runner = new JvmRunner();
-		runner.setRunnable((a) -> testMemoryIntGapList());
-		runner.addJavaArgsRun("java.exe", "-Xmx256m");
-		runner.addJavaArgsRun("C:\\Java\\JDK\\jdk1.7.0_10\\bin\\java.exe", "-Xmx256m");
-		runner.addJavaArgsRun("C:\\Java\\JDK\\jdk1.7.0_10-x64\\bin\\java.exe", "-Xmx256m");
-		runner.run(args);
 	}
 
 	static void testMemoryDoubleGapList() {

@@ -24,8 +24,8 @@ import java.util.function.Function;
 import org.magictest.client.Assert;
 import org.magictest.client.Capture;
 import org.magictest.client.Trace;
-import org.magicwerk.brownies.core.logback.LogbackTools;
-import org.magicwerk.brownies.core.print.PrintTools;
+import org.magicwerk.brownies.core.PrintTools;
+import org.magicwerk.brownies.platform.logback.LogbackTools;
 import org.slf4j.Logger;
 
 /**
@@ -146,7 +146,7 @@ public class Key2CollectionTest extends TestHelper {
 		coll1.add(t2);
 		coll1.add(t3);
 		coll1.add(t4);
-		System.out.println(PrintTools.print(coll1));
+		System.out.println(PrintTools.toString(coll1));
 		Iterator<Ticket> iter1 = coll1.iterator();
 		iter1.next();
 		//iter1.remove();
@@ -157,7 +157,7 @@ public class Key2CollectionTest extends TestHelper {
 		coll2.add(t2);
 		coll2.add(t3);
 		coll2.add(t4);
-		System.out.println(PrintTools.print(coll2));
+		System.out.println(PrintTools.toString(coll2));
 		Iterator<Ticket> iter2 = coll2.iterator();
 		iter2.next();
 		//iter2.remove();

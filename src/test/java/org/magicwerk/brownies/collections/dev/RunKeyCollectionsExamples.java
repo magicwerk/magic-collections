@@ -40,7 +40,7 @@ import org.magicwerk.brownies.collections.exceptions.KeyException;
 import org.magicwerk.brownies.collections.helper.NaturalComparator;
 import org.magicwerk.brownies.collections.primitive.IntGapList;
 import org.magicwerk.brownies.collections.primitive.IntObjGapList;
-import org.magicwerk.brownies.core.reflect.ReflectEl;
+import org.magicwerk.brownies.core.expr.ReflectExpr;
 import org.magicwerk.brownies.core.reflect.ReflectTools;
 
 /**
@@ -242,7 +242,7 @@ public class RunKeyCollectionsExamples {
 		KeyList<String> list = new KeyList.Builder<String>().withNull(false).build();
 
 		//@test:begin
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps") == null);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps") == null);
 
 		list.add("abc");
 		try {
@@ -268,7 +268,7 @@ public class RunKeyCollectionsExamples {
 		//      list = new KeyList.Builder<String>().withConstraint(s -> s.equals(s.toUpperCase())).build();
 		// @java8:end
 		// @test:begin
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps") == null);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps") == null);
 
 		list.add("ABC");
 		list.add(null); // TODO what about null?
@@ -401,8 +401,8 @@ public class RunKeyCollectionsExamples {
 		KeyList<String> list = new KeyList.Builder<String>().withElemSet().build();
 
 		//@test:begin
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps[0]") != null);
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps[0].keysMap").getClass() == HashMap.class);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps[0]") != null);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps[0].keysMap").getClass() == HashMap.class);
 
 		list.add("a");
 		list.add(null);
@@ -424,8 +424,8 @@ public class RunKeyCollectionsExamples {
 		KeyList<String> list = new KeyList.Builder<String>().withElemNull(false).build();
 
 		//@test:begin
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps[0]") != null);
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps[0].keysMap").getClass() == HashMap.class);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps[0]") != null);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps[0].keysMap").getClass() == HashMap.class);
 		//@test:end
 	}
 
@@ -434,8 +434,8 @@ public class RunKeyCollectionsExamples {
 		KeyList<String> list = new KeyList.Builder<String>().withElemDuplicates(false).build();
 
 		//@test:begin
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps[0]") != null);
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps[0].keysMap").getClass() == HashMap.class);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps[0]") != null);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps[0].keysMap").getClass() == HashMap.class);
 
 		list.add("abc");
 		try {
@@ -452,8 +452,8 @@ public class RunKeyCollectionsExamples {
 		KeyList<String> list = new KeyList.Builder<String>().withPrimaryElem().build();
 
 		//@test:begin
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps[0]") != null);
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps[0].keysMap").getClass() == HashMap.class);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps[0]") != null);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps[0].keysMap").getClass() == HashMap.class);
 
 		list.add("abc");
 		list.add("def");
@@ -496,8 +496,8 @@ public class RunKeyCollectionsExamples {
 		//          withElemSort( (s1,s2) -> ( s1.toLowerCase().compareTo(s2.toLowerCase()) ), false).build();
 		//@java8:end
 		//@test:begin
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps[0]") != null);
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps[0].keysMap").getClass() == TreeMap.class);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps[0]") != null);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps[0].keysMap").getClass() == TreeMap.class);
 
 		list.add("abc");
 		list.add(null);
@@ -520,10 +520,10 @@ public class RunKeyCollectionsExamples {
 		KeyList<String> list = new KeyList.Builder<String>().withOrderByElem(true).build();
 
 		//@test:begin
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps[0]") != null);
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps[0].keysList").getClass() == GapList.class);
-		Assert.assertTrue(ReflectEl.getByExpr(list, "forward") != null);
-		Assert.assertTrue(ReflectEl.getByExpr(list, "forward").getClass() == GapList.class);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps[0]") != null);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps[0].keysList").getClass() == GapList.class);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "forward") != null);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "forward").getClass() == GapList.class);
 
 		list.add("ab");
 		list.add("abc");
@@ -538,10 +538,10 @@ public class RunKeyCollectionsExamples {
 		list = new KeyList.Builder<String>().withElemSort(comparator, false).withOrderByElem(true).build();
 
 		//@test:begin
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps[0]") != null);
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps[0].keysList").getClass() == GapList.class);
-		Assert.assertTrue(ReflectEl.getByExpr(list, "forward") != null);
-		Assert.assertTrue(ReflectEl.getByExpr(list, "forward").getClass() == GapList.class);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps[0]") != null);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps[0].keysList").getClass() == GapList.class);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "forward") != null);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "forward").getClass() == GapList.class);
 
 		list.add("ab");
 		list.add("abc");
@@ -559,10 +559,10 @@ public class RunKeyCollectionsExamples {
 
 		//@test:begin
 		list = new KeyList.Builder<Integer>().withOrderByElem(int.class).build();
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps[0]") != null);
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps[0].keysList").getClass() == IntObjGapList.class);
-		Assert.assertTrue(ReflectEl.getByExpr(list, "forward") != null);
-		Assert.assertTrue(ReflectEl.getByExpr(list, "forward").getClass() == IntObjGapList.class);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps[0]") != null);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps[0].keysList").getClass() == IntObjGapList.class);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "forward") != null);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "forward").getClass() == IntObjGapList.class);
 
 		list.add(2);
 		list.add(1);
@@ -587,8 +587,8 @@ public class RunKeyCollectionsExamples {
 		//      list = new Key1List.Builder<Column,String>().withKey1Map(Column::getName).withPrimaryKey1().build();
 		// @java8:end
 		// @test:begin
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps[0]") == null);
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps[1].keysMap").getClass() == HashMap.class);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps[0]") == null);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps[1].keysMap").getClass() == HashMap.class);
 
 		list.add(new Column("id", "string"));
 		list.add(new Column("value", "int"));
@@ -660,9 +660,9 @@ public class RunKeyCollectionsExamples {
 		//                build();
 		// @java8:end
 		// @test:begin
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps[0]") == null);
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps[1].keysMap").getClass() == HashMap.class);
-		Assert.assertTrue(ReflectEl.getByExpr(list, "keyColl.keyMaps[2].keysMap").getClass() == HashMap.class);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps[0]") == null);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps[1].keysMap").getClass() == HashMap.class);
+		Assert.assertTrue(ReflectExpr.getByExpr(list, "keyColl.keyMaps[2].keysMap").getClass() == HashMap.class);
 
 		list.add(new Ticket("id1", "extId1", "text1"));
 		list.add(new Ticket("id2", null, "text2"));
@@ -711,15 +711,15 @@ public class RunKeyCollectionsExamples {
 			KeyCollection<String> coll1 = new KeyCollection.Builder<String>().build();
 			coll1.add("abc");
 			coll1.getDistinct();
-			Assert.assertTrue(ReflectEl.getByExpr(coll1, "keyMaps[0]") != null);
-			Assert.assertTrue(ReflectEl.getByExpr(coll1, "keyMaps[0].keysMap").getClass() == HashMap.class);
+			Assert.assertTrue(ReflectExpr.getByExpr(coll1, "keyMaps[0]") != null);
+			Assert.assertTrue(ReflectExpr.getByExpr(coll1, "keyMaps[0].keysMap").getClass() == HashMap.class);
 		}
 		{
 			KeyCollection<String> coll2 = new KeyCollection.Builder<String>().withElemSet().build();
 			coll2.add("abc");
 			coll2.getDistinct();
-			Assert.assertTrue(ReflectEl.getByExpr(coll2, "keyMaps[0]") != null);
-			Assert.assertTrue(ReflectEl.getByExpr(coll2, "keyMaps[0].keysMap").getClass() == HashMap.class);
+			Assert.assertTrue(ReflectExpr.getByExpr(coll2, "keyMaps[0]") != null);
+			Assert.assertTrue(ReflectExpr.getByExpr(coll2, "keyMaps[0].keysMap").getClass() == HashMap.class);
 		}
 		//@test:end
 	}
@@ -730,8 +730,8 @@ public class RunKeyCollectionsExamples {
 		KeyCollection<String> coll = new KeyCollection.Builder<String>().withElemCount(true).build();
 
 		//@test:begin
-		Assert.assertTrue(ReflectEl.getByExpr(coll, "keyMaps[0]") != null);
-		Assert.assertTrue(ReflectEl.getByExpr(coll, "keyMaps[0].keysMap").getClass() == HashMap.class);
+		Assert.assertTrue(ReflectExpr.getByExpr(coll, "keyMaps[0]") != null);
+		Assert.assertTrue(ReflectExpr.getByExpr(coll, "keyMaps[0].keysMap").getClass() == HashMap.class);
 
 		coll.add("a");
 		coll.add("b");

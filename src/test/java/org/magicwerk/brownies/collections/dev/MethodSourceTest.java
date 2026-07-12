@@ -1,7 +1,7 @@
 package org.magicwerk.brownies.collections.dev;
 
 import org.magictest.client.Capture;
-import org.magicwerk.brownies.core.logback.LogbackTools;
+import org.magicwerk.brownies.platform.logback.LogbackTools;
 import org.slf4j.Logger;
 
 public class MethodSourceTest {

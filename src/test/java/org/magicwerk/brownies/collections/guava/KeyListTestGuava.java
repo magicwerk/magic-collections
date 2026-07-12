@@ -186,16 +186,16 @@ public class KeyListTestGuava extends TestCase {
 		@Override
 		public Set<Method> getSuppressedTests() {
 			Set<Method> ms = super.getSuppressedTests();
-			ms.add((Method) ReflectTools.getAnyMethod(ListSubListTester.class, "testSubList_originalListSetAffectsSubListLargeList"));
-			ms.add((Method) ReflectTools.getAnyMethod(ListSubListTester.class, "testSubList_subListSetAffectsOriginalLargeList"));
-			ms.add((Method) ReflectTools.getAnyMethod(ListSubListTester.class, "testSubList_subListSetAffectsOriginal"));
-			ms.add((Method) ReflectTools.getAnyMethod(ListSubListTester.class, "testSubList_originalListSetAffectsSubList"));
+			ms.add((Method) ReflectTools.getAnyMethodByName(ListSubListTester.class, "testSubList_originalListSetAffectsSubListLargeList"));
+			ms.add((Method) ReflectTools.getAnyMethodByName(ListSubListTester.class, "testSubList_subListSetAffectsOriginalLargeList"));
+			ms.add((Method) ReflectTools.getAnyMethodByName(ListSubListTester.class, "testSubList_subListSetAffectsOriginal"));
+			ms.add((Method) ReflectTools.getAnyMethodByName(ListSubListTester.class, "testSubList_originalListSetAffectsSubList"));
 
-			ms.add((Method) ReflectTools.getAnyMethod(ListSetTester.class, "testSet"));
-			ms.add((Method) ReflectTools.getAnyMethod(ListSetTester.class, "testSet_null"));
-			ms.add((Method) ReflectTools.getAnyMethod(ListSetTester.class, "testSet_replacingNull"));
+			ms.add((Method) ReflectTools.getAnyMethodByName(ListSetTester.class, "testSet"));
+			ms.add((Method) ReflectTools.getAnyMethodByName(ListSetTester.class, "testSet_null"));
+			ms.add((Method) ReflectTools.getAnyMethodByName(ListSetTester.class, "testSet_replacingNull"));
 
-			ms.add((Method) ReflectTools.getAnyMethod(ListRetainAllTester.class, "testRetainAll_countIgnored"));
+			ms.add((Method) ReflectTools.getAnyMethodByName(ListRetainAllTester.class, "testRetainAll_countIgnored"));
 			return ms;
 		}
 

@@ -4,11 +4,12 @@ import org.magicwerk.brownies.collections.dev.BuildSource.Builder;
 import org.magicwerk.brownies.collections.dev.BuildSource.FileBuilder;
 import org.magicwerk.brownies.collections.dev.RefactorVisitor.RefactorMethod;
 import org.magicwerk.brownies.core.StringTools;
-import org.magicwerk.brownies.core.files.FileTools;
-import org.magicwerk.brownies.core.files.PathTools;
 import org.magicwerk.brownies.core.reflect.ClassTools;
 import org.magicwerk.brownies.core.regex.RegexBuilder;
-import org.magicwerk.brownies.core.strings.StringFormatter;
+import org.magicwerk.brownies.core.strings.format.StringFormatter;
+import org.magicwerk.brownies.files.FileTools;
+import org.magicwerk.brownies.files.PathTools;
+import org.magicwerk.brownies.files.helper.ClassFilesTools;
 import org.magicwerk.brownies.javassist.sources.JavaParserTools;
 
 import com.github.javaparser.ast.CompilationUnit;
@@ -106,7 +107,7 @@ public class BuildSourceBigList extends FileBuilder {
 
 		String dstFile = PathTools.getPath(
 				srcDir,
-				ClassTools.getPathFromClass(ClassTools.getParentPackage(srcClass)),
+				ClassFilesTools.getPathFromClass(ClassTools.getParentPackage(srcClass)),
 				"primitive",
 				javaFile);
 		setFile(dstFile);

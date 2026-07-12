@@ -6,8 +6,10 @@ import org.magictest.client.Assert;
 import org.magictest.client.Format;
 import org.magictest.client.Trace;
 import org.magicwerk.brownies.collections.primitive.IntObjGapList;
-import org.magicwerk.brownies.core.RunTools;
-import org.magicwerk.brownies.core.strings.StringFormatter;
+import org.magicwerk.brownies.core.concurrent.RunnableExecutor;
+import org.magicwerk.brownies.core.concurrent.ThrowingRunnable;
+import org.magicwerk.brownies.platform.logback.LogbackTools;
+import org.slf4j.Logger;
 
 /**
  * Test of IntObjGapList.
@@ -16,6 +18,8 @@ import org.magicwerk.brownies.core.strings.StringFormatter;
  */
 @Trace(traceClass = "org.magicwerk.brownies.collections.primitive.IntObjGapList")
 public class IntObjGapListTest {
+
+	static final Logger LOG = LogbackTools.getConsoleLogger();
 
 	public static void main(String[] args) {
 		test();
@@ -35,9 +39,13 @@ public class IntObjGapListTest {
 		list = list.clone();
 
 		IList<Integer> ul = list.unmodifiableList();
-		RunTools.runThrowing(() -> ul.set(0, 0));
+		runThrowing(() -> ul.set(0, 0));
 		IList<Integer> ul2 = ul.clone();
-		RunTools.runThrowing(() -> ul2.set(0, 0));
+		runThrowing(() -> ul2.set(0, 0));
+	}
+
+	static void runThrowing(ThrowingRunnable r) {
+		new RunnableExecutor().setMustFail().run(r);
 	}
 
 	@Trace(parameters = Trace.THIS | Trace.ALL_PARAMS, result = Trace.THIS | Trace.RESULT, formats = {
@@ -50,7 +58,7 @@ public class IntObjGapListTest {
 		list = list.copy();
 
 		IList<Integer> ul = list.unmodifiableList();
-		RunTools.runThrowing(() -> ul.set(0, 0));
+		runThrowing(() -> ul.set(0, 0));
 		IList<Integer> ul2 = ul.copy();
 		ul2.set(0, 0);
 	}
@@ -70,10 +78,10 @@ public class IntObjGapListTest {
 	public static void testToArray() {
 		IntObjGapList list = IntObjGapList.create(1, 2, 3);
 		Object[] ints = list.toArray();
-		StringFormatter.println(ints);
+		LOG.info("{}", ints);
 
 		ints = list.toArray(1, 1);
-		StringFormatter.println(ints);
+		LOG.info("{}", ints);
 	}
 
 	@Trace(parameters = Trace.ALL_PARAMS | Trace.THIS)

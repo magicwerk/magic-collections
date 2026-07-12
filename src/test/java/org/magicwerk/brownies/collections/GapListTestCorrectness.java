@@ -10,8 +10,8 @@ import java.util.function.Consumer;
 
 import org.magicwerk.brownies.core.CheckTools;
 import org.magicwerk.brownies.core.StringTools;
-import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.magicwerk.brownies.core.reflect.ReflectTools;
+import org.magicwerk.brownies.platform.logback.LogbackTools;
 
 import com.google.common.base.Supplier;
 

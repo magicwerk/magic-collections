@@ -1,19 +1,17 @@
 package org.magicwerk.brownies.collections.dev;
 
-import java.util.regex.Pattern;
-
-import org.magictest.ext.org.magicwerk.brownies.core.files.FilePath;
-import org.magictest.ext.org.magicwerk.brownies.core.files.FileTools;
 import org.magicwerk.brownies.collections.GapList;
 import org.magicwerk.brownies.collections.IList;
 import org.magicwerk.brownies.collections.dev.BuildSource.Builder;
 import org.magicwerk.brownies.collections.dev.BuildSource.FileBuilder;
 import org.magicwerk.brownies.collections.dev.RefactorVisitor.RefactorMethod;
-import org.magicwerk.brownies.core.files.PathTools;
 import org.magicwerk.brownies.core.reflect.ClassTools;
 import org.magicwerk.brownies.core.regex.RegexBuilder;
-import org.magicwerk.brownies.core.regex.RegexReplacer;
-import org.magicwerk.brownies.core.strings.StringFormatter;
+import org.magicwerk.brownies.core.strings.format.StringFormatter;
+import org.magicwerk.brownies.files.FilePath;
+import org.magicwerk.brownies.files.FileTools;
+import org.magicwerk.brownies.files.PathTools;
+import org.magicwerk.brownies.files.helper.ClassFilesTools;
 import org.magicwerk.brownies.javassist.sources.JavaParserTools;
 import org.magicwerk.brownies.javassist.sources.ParserVisitor;
 
@@ -183,7 +181,7 @@ public class BuildSourceIList extends FileBuilder {
 		String baseName = applyTemplate("I{NAME}List");
 		String typeName = applyTemplate("I{NAME}ListImpl");
 		String typeName2 = applyTemplate("I{NAME}List");
-		String pkgDir = ClassTools.getPathFromClass(ClassTools.getParentPackage(srcClass));
+		String pkgDir = ClassFilesTools.getPathFromClass(ClassTools.getParentPackage(srcClass));
 
 		// IIntList -> IIntList2
 		src = src.replaceAll("\\b" + baseName + "\\b", typeName);
@@ -292,97 +290,6 @@ public class BuildSourceIList extends FileBuilder {
 		src = substitute("I{NAME}List\\<E\\>", src, "I{NAME}List");
 		src = substitute("checkNonNull\\({PRIMITIVE} obj\\)", src, "checkNonNull(Object obj)");
 		src = substitute("\\(obj == (false|0|\\().*\\)", src, "(obj == null)");
-
-		// CharSequence
-		if (false && "char".equals(BuildSourceIList.this.builder.getPrimitiveType())) { // FIXME
-			src = src.replace("implements ICharListable, IPrimitiveList", "implements ICharListable, IPrimitiveList, CharSequence");
-
-			Pattern p = Pattern.compile("(public String toString\\(\\) \\{)(.*)(public boolean isEmpty\\(\\))", Pattern.DOTALL);
-			src = new RegexReplacer().setPattern(p).setFormat("{1}\nreturn new String(toArray());\n}\n\n{3}").replace(src);
-
-			//@formatter:off
-			String add = ""
-					+ "	// Implementation of CharSequence \r\n" 
-							+ "\r\n" 
-							+ "	@Override\r\n" 
-							+ "	public int length() {\r\n" 
-							+ "		return size();\r\n"
-							+ "	}\r\n" 
-							+ "\r\n" 
-							+ "	@Override\r\n" 
-							+ "	public char charAt(int index) {\r\n" 
-							+ "		return get(index);\r\n" 
-							+ "	}\r\n" 
-							+ "\r\n"
-							+ "	@Override\r\n" 
-							+ "	public CharSequence subSequence(int start, int end) {\r\n" 
-							+ "		return getAll(start, end-start);\r\n"
-							+ "	}\r\n"
-							+ "\r\n"
-							+ "	public abstract void init(String str); \r\n" 
-							+ "\r\n"
-							+ "	public abstract void init(CharSequence str); \r\n"
-							+ ""
-							+ "    /**\r\n"
-							+ "     * Wrapper to treat a {@link CharSequence} as {@link ICharListable}.\r\n"
-							+ "     */\r\n"
-							+ "    protected static class ICharListableFromCharSequence implements ICharListable {\r\n"
-							+ "\r\n"
-							+ "        CharSequence str;\r\n"
-							+ "        int off;\r\n"
-							+ "        int len;\r\n"
-							+ "\r\n"
-							+ "        ICharListableFromCharSequence(CharSequence str) {\r\n"
-							+ "            this.str = str;\r\n"
-							+ "            this.off = 0;\r\n"
-							+ "            this.len = str.length();\r\n"
-							+ "        }\r\n"
-							+ "\r\n"
-							+ "        ICharListableFromCharSequence(CharSequence str, int off, int len) {\r\n"
-							+ "            this.str = str;\r\n"
-							+ "            this.off = off;\r\n"
-							+ "            this.len = len;\r\n"
-							+ "        }\r\n"
-							+ "\r\n"
-							+ "        public int size() {\r\n"
-							+ "            return len;\r\n"
-							+ "        }\r\n"
-							+ "\r\n"
-							+ "        public char get(int index) {\r\n"
-							+ "            return str.charAt(off+index);\r\n"
-							+ "        }\r\n"
-							+ "    }\r\n"
-							+ "\r\n"
-							+ "    public boolean addString(CharSequence str) {\r\n"
-							+ "        return doAddAll(-1, new ICharListableFromCharSequence(str));\r\n"
-							+ "    }\r\n"
-							+ "\r\n"
-							+ "    public boolean addString(CharSequence str, int off, int len) {\r\n"
-							+ "        return doAddAll(-1, new ICharListableFromCharSequence(str, off, len));\r\n"
-							+ "    }\r\n"
-							+ "\r\n"
-							+ "    public boolean addString(int index, CharSequence str) {\r\n"
-							+ "        checkIndexAdd(index);\r\n"
-							+ "        return doAddAll(index, new ICharListableFromCharSequence(str));\r\n"
-							+ "    }\r\n"
-							+ "\r\n"
-							+ "    public boolean addString(int index, CharSequence str, int off, int len) {\r\n"
-							+ "        checkIndexAdd(index);\r\n"
-							+ "        return doAddAll(index, new ICharListableFromCharSequence(str, off, len));\r\n"
-							+ "    }\r\n"
-							+ "\r\n"
-							+ "    public void putString(int index, CharSequence str) {\r\n"
-							+ "        doPutAll(index, new ICharListableFromCharSequence(str));\r\n"
-							+ "    }\r\n"
-							+ "\r\n"
-							+ "    public void putString(int index, CharSequence str, int off, int len) {\r\n"
-							+ "        doPutAll(index, new ICharListableFromCharSequence(str, off, len));\r\n"
-							+ "    }\r\n"
-							+ ""; 
-			//@formatter:on
-			int pos = src.lastIndexOf('}');
-			src = src.substring(0, pos) + add + src.substring(pos);
-		}
 
 		// IListable
 		String base = StringFormatter.format("I{}Listable", builder.getTypeName());

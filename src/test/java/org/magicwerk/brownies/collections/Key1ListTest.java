@@ -34,11 +34,10 @@ import org.magicwerk.brownies.collections.TestHelper.ComparableName;
 import org.magicwerk.brownies.collections.TestHelper.Name;
 import org.magicwerk.brownies.collections.TestHelper.Ticket;
 import org.magicwerk.brownies.core.CheckTools;
-import org.magicwerk.brownies.core.Timer;
 import org.magicwerk.brownies.core.TypeTools;
-import org.magicwerk.brownies.core.logback.LogbackTools;
 import org.magicwerk.brownies.core.reflect.ReflectTools;
-import org.magicwerk.brownies.core.strings.StringFormatter;
+import org.magicwerk.brownies.core.time.Timer;
+import org.magicwerk.brownies.platform.logback.LogbackTools;
 import org.slf4j.Logger;
 
 /**
@@ -302,42 +301,42 @@ public class Key1ListTest {
 	static void testMemorySize() {
 		int size = 100 * 1000;
 
-		StringFormatter.println("Size = " + size);
+		LOG.info("Size = " + size);
 
 		IList<Ticket> gapList = GapList.create();
 		for (int i = 0; i < size; i++) {
 			Ticket t = new Ticket(i, null, null);
 			gapList.add(t);
 		}
-		StringFormatter.println("GapList = {}", TypeTools.formatGrouped(ReflectTools.getObjectSize(gapList)));
+		LOG.info("GapList = {}", TypeTools.formatGrouped(ReflectTools.getObjectSize(gapList)));
 
 		{
 			List<Ticket> list = new ArrayList<>(gapList);
-			StringFormatter.println("ArrayList = {}", TypeTools.formatGrouped(ReflectTools.getObjectSize(list)));
+			LOG.info("ArrayList = {}", TypeTools.formatGrouped(ReflectTools.getObjectSize(list)));
 		}
 		{
 			List<Ticket> list = new LinkedList<>(gapList);
-			StringFormatter.println("LinkedList = {}", TypeTools.formatGrouped(ReflectTools.getObjectSize(list)));
+			LOG.info("LinkedList = {}", TypeTools.formatGrouped(ReflectTools.getObjectSize(list)));
 		}
 		{
 			Key1List<Ticket, Integer> key1List = new Key1List.Builder<Ticket, Integer>().withPrimaryKey1Map(Ticket.IdMapper).build();
 			key1List.addAll(gapList);
-			StringFormatter.println("Key1List = {}", TypeTools.formatGrouped(ReflectTools.getObjectSize(key1List)));
+			LOG.info("Key1List = {}", TypeTools.formatGrouped(ReflectTools.getObjectSize(key1List)));
 		}
 		{
 			Map<Integer, Ticket> map = new HashMap<>();
 			gapList.forEach(t -> map.put(t.getId(), t));
-			StringFormatter.println("HashMap = {}", TypeTools.formatGrouped(ReflectTools.getObjectSize(map)));
+			LOG.info("HashMap = {}", TypeTools.formatGrouped(ReflectTools.getObjectSize(map)));
 		}
 		{
 			Map<Integer, Ticket> map = new TreeMap<>();
 			gapList.forEach(t -> map.put(t.getId(), t));
-			StringFormatter.println("TreeMap = {}", TypeTools.formatGrouped(ReflectTools.getObjectSize(map)));
+			LOG.info("TreeMap = {}", TypeTools.formatGrouped(ReflectTools.getObjectSize(map)));
 		}
 		{
 			Map<Integer, Ticket> map = new LinkedHashMap<>();
 			gapList.forEach(t -> map.put(t.getId(), t));
-			StringFormatter.println("LinkedHashMap = {}", TypeTools.formatGrouped(ReflectTools.getObjectSize(map)));
+			LOG.info("LinkedHashMap = {}", TypeTools.formatGrouped(ReflectTools.getObjectSize(map)));
 		}
 
 		//		{

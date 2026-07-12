@@ -25,13 +25,13 @@ import org.magictest.client.Assert;
 import org.magictest.client.Capture;
 import org.magictest.client.Report;
 import org.magictest.client.Trace;
-import org.magictest.ext.org.magicwerk.brownies.core.CollectionTools;
 import org.magicwerk.brownies.collections.TestHelper.ComparableName;
 import org.magicwerk.brownies.collections.TestHelper.Name;
 import org.magicwerk.brownies.collections.TestHelper.Ticket;
 import org.magicwerk.brownies.collections.helper.IdentMapper;
 import org.magicwerk.brownies.core.CheckTools;
-import org.magicwerk.brownies.core.logback.LogbackTools;
+import org.magicwerk.brownies.core.CollectionTools;
+import org.magicwerk.brownies.platform.logback.LogbackTools;
 import org.slf4j.Logger;
 
 /**

@@ -3,25 +3,26 @@ package org.magicwerk.brownies.collections.dev;
 import java.util.EnumSet;
 
 import org.magicwerk.brownies.collections.dev.RefactorVisitor.RefactorMethod;
+import org.magicwerk.brownies.core.RegexTools;
 import org.magicwerk.brownies.core.diff.DiffState;
 import org.magicwerk.brownies.core.diff.StringDiffTools;
-import org.magicwerk.brownies.core.files.FileTools;
-import org.magicwerk.brownies.core.files.PathTools;
-import org.magicwerk.brownies.core.logback.LogbackTools;
-import org.magicwerk.brownies.core.reflect.ClassTools;
 import org.magicwerk.brownies.core.reflect.ReflectTypes;
 import org.magicwerk.brownies.core.regex.RegexBuilder;
-import org.magicwerk.brownies.core.regex.RegexReplacer;
-import org.magicwerk.brownies.core.regex.RegexTools;
-import org.magicwerk.brownies.core.strings.StringFormat;
-import org.magicwerk.brownies.core.strings.StringFormatParsers;
-import org.magicwerk.brownies.core.strings.StringFormatter;
+import org.magicwerk.brownies.core.strings.StringReplacer;
+import org.magicwerk.brownies.core.strings.StringReplacerAppender.RegexMatchReplaceAppender;
+import org.magicwerk.brownies.core.strings.format.StringFormat;
+import org.magicwerk.brownies.core.strings.format.StringFormatParsers;
+import org.magicwerk.brownies.core.strings.format.StringFormatter;
 import org.magicwerk.brownies.core.strings.matcher.NestedStringMatcher;
 import org.magicwerk.brownies.core.strings.matcher.RegexStringMatcher;
-import org.magicwerk.brownies.core.strings.text.TextCaseTools;
 import org.magicwerk.brownies.core.strings.text.TextTools;
+import org.magicwerk.brownies.core.strings.text2.TextCaseTools;
+import org.magicwerk.brownies.files.FileTools;
+import org.magicwerk.brownies.files.PathTools;
+import org.magicwerk.brownies.files.helper.ClassFilesTools;
 import org.magicwerk.brownies.javassist.sources.JavaParserReader;
 import org.magicwerk.brownies.javassist.sources.JavaParserRefactor;
+import org.magicwerk.brownies.platform.logback.LogbackTools;
 import org.slf4j.Logger;
 
 import com.github.javaparser.ast.CompilationUnit;
@@ -141,11 +142,11 @@ public class BuildSource {
 		}
 
 		String substitute(String regex, String input, String message, boolean debug) {
-			regex = applyTemplate(regex);
+			String regex2 = applyTemplate(regex);
 			//message = RegexTools.getLiteralMessageFormat(message);
 			StringFormat format = applyFormat(message);
 
-			String src = new RegexReplacer().setPattern(regex).setFormat(format).replace(input);
+			String src = StringReplacer.build(b -> b.replaceRegex(regex2, format)).replace(input);
 			src = applyTemplate(src);
 			if (debug && !src.equals(input)) {
 				String sd = getAnnotatedStringDiff(input, src);
@@ -167,7 +168,7 @@ public class BuildSource {
 			RegexStringMatcher m1 = new RegexStringMatcher().setPattern(regex1);
 			RegexStringMatcher m2 = new RegexStringMatcher().setPattern(regex2);
 			NestedStringMatcher nsm = new NestedStringMatcher(m1, m2);
-			String src = new RegexReplacer().setMatcher(nsm).setFormat(format).replace(input);
+			String src = StringReplacer.build(b -> b.replace(nsm, new RegexMatchReplaceAppender().setFormat(format))).replace(input);
 			src = applyTemplate(src);
 			return src;
 		}
@@ -189,7 +190,7 @@ public class BuildSource {
 		}
 
 		String readJavaFile(String srcClass) {
-			String srcFile = PathTools.getPath(srcDir, ClassTools.getPathFromClass(srcClass)) + ".java";
+			String srcFile = PathTools.getPath(srcDir, ClassFilesTools.getPathFromClass(srcClass)) + ".java";
 			String src = readFile(srcFile);
 			return src;
 		}

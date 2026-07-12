@@ -7,11 +7,10 @@ import java.util.Random;
 
 import org.magictest.client.Assert;
 import org.magictest.client.Test;
-import org.magicwerk.brownies.core.Timer;
 import org.magicwerk.brownies.core.concurrent.ThreadTools;
-import org.magicwerk.brownies.core.reflect.ReflectEl;
+import org.magicwerk.brownies.core.expr.ReflectExpr;
 import org.magicwerk.brownies.core.reflect.ReflectTools;
-import org.magicwerk.brownies.core.strings.StringFormatter;
+import org.magicwerk.brownies.core.time.Timer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -76,20 +75,20 @@ public class BigListTest {
 	static void testReferenceCountingClear() {
 		BigList<Integer> list = BigList.create();
 		list.add(0);
-		Integer refCount = (Integer) ReflectEl.getByExpr(list, "rootNode.block.refCount.value");
+		Integer refCount = (Integer) ReflectExpr.getByExpr(list, "rootNode.block.refCount.value");
 		Assert.assertTrue(refCount == 1);
 
 		// Create a copy of the source list (with reference counting)
 		List<Integer> copy = list.copyShared();
-		refCount = (Integer) ReflectEl.getByExpr(list, "rootNode.block.refCount.value");
+		refCount = (Integer) ReflectExpr.getByExpr(list, "rootNode.block.refCount.value");
 		Assert.assertTrue(refCount == 2);
 
 		copy.clear();
-		refCount = (Integer) ReflectEl.getByExpr(list, "rootNode.block.refCount.value");
+		refCount = (Integer) ReflectExpr.getByExpr(list, "rootNode.block.refCount.value");
 		Assert.assertTrue(refCount == 1);
 
 		list.releaseShared();
-		Object rootNode = ReflectEl.getByExpr(list, "rootNode");
+		Object rootNode = ReflectExpr.getByExpr(list, "rootNode");
 		Assert.assertTrue(rootNode == null);
 	}
 
@@ -129,7 +128,7 @@ public class BigListTest {
 			}
 
 			// Show reference count of source list
-			Integer refCount = (Integer) ReflectEl.getByExpr(list, "rootNode.block.refCount.value");
+			Integer refCount = (Integer) ReflectExpr.getByExpr(list, "rootNode.block.refCount.value");
 			System.out.printf("%s: %s gone, refCount %s\n", i, gone, refCount);
 			//System.out.printf("%s: %s gone\n", i, gone);
 		}
@@ -145,7 +144,7 @@ public class BigListTest {
 		BigList<Integer> l4 = l1.copy();
 		//l2.set(0, 1);
 
-		StringFormatter.println("{}", l1.get(0));
+		LOG.info("{}", l1.get(0));
 		//StringFormatter.println("{}", l2.get(0));
 	}
 

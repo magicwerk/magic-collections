@@ -21,13 +21,13 @@ import org.magicwerk.brownies.collections.GapList;
 import org.magicwerk.brownies.collections.IList;
 import org.magicwerk.brownies.core.collections.MapTree;
 import org.magicwerk.brownies.core.collections.TreeTools;
-import org.magicwerk.brownies.core.files.FileInfo;
-import org.magicwerk.brownies.core.files.FileInfo.FileType;
-import org.magicwerk.brownies.core.files.FilePath;
-import org.magicwerk.brownies.core.files.FileTools;
-import org.magicwerk.brownies.core.logback.LogbackTools;
-import org.magicwerk.brownies.core.reflect.ClassTools;
+import org.magicwerk.brownies.files.FileInfo;
+import org.magicwerk.brownies.files.FileInfo.FileType;
+import org.magicwerk.brownies.files.FilePath;
+import org.magicwerk.brownies.files.FileTools;
+import org.magicwerk.brownies.files.helper.ClassFilesTools;
 import org.magicwerk.brownies.javassist.helper.JavaModuleConst;
+import org.magicwerk.brownies.platform.logback.LogbackTools;
 import org.slf4j.Logger;
 
 /**
@@ -67,7 +67,7 @@ public class BuildManifestTest {
 			if (n.getChildValues().containsIf(f -> f.getType() == FileType.FILE)) {
 				FilePath fp = fi.getPath();
 				fp = dir.relativize(fp);
-				String pkg = ClassTools.getClassFromPath(fp.getPath());
+				String pkg = ClassFilesTools.getClassFromPath(fp.getPath());
 				pkgs.add(pkg);
 			}
 		});
