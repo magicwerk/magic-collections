@@ -27,8 +27,8 @@ import org.magicwerk.brownies.core.concurrent.ThrowingRunnable;
 import org.magicwerk.brownies.core.function.Predicates;
 import org.magicwerk.brownies.core.function.Predicates.NamedPredicate;
 import org.magicwerk.brownies.files.serialize.SerializeTools;
+import org.magicwerk.brownies.platform.logback.LogbackTools;
 import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
  * Test of class {@link GapList}.
@@ -38,7 +38,7 @@ import org.slf4j.LoggerFactory;
 @Trace(traceClass = "GapList")
 public class GapListTest {
 
-	static final Logger LOG = LoggerFactory.getLogger(GapListTest.class);
+	static final Logger LOG = LogbackTools.getConsoleLogger();
 
 	public static void main(String[] args) {
 		test();

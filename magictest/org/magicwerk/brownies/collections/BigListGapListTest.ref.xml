@@ -800,11 +800,11 @@
     </traceStep>
   </traceTest>
   <captureTest name="testDescendingIterator">
-    <runDate>2013-02-21T23:52:57.126+01:00</runDate>
-    <runDuration>0.016017282</runDuration>
+    <runDate>2026-07-12T13:50:47.0617351+02:00</runDate>
+    <runDuration>0.0082584</runDuration>
     <exception></exception>
     <captureStep>
-      <text outputType="TEXT">"{ 0, 1, 2, 3, 4, 5, 6 } ({ 6, 5, 4, 3, 2, 1, 0 })\r\n{ 1, 3, 5 }\r\n{ }\r\n"</text>
+      <text outputType="TEXT">"[0, 1, 2, 3, 4, 5, 6] ([6, 5, 4, 3, 2, 1, 0])\r\n[1, 3, 5]\r\n[]\r\n"</text>
     </captureStep>
   </captureTest>
   <traceTest name="testDrag">
@@ -1566,11 +1566,11 @@
     </traceStep>
   </traceTest>
   <captureTest name="testIterator">
-    <runDate>2013-02-21T23:52:59.968+01:00</runDate>
-    <runDuration>7.93146E-4</runDuration>
+    <runDate>2026-07-12T13:50:48.1465036+02:00</runDate>
+    <runDuration>8.296E-4</runDuration>
     <exception></exception>
     <captureStep>
-      <text outputType="TEXT">"{ 0, 1, 2, 3, 4, 5, 6 } ({ 0, 1, 2, 3, 4, 5, 6 })\r\n{ 1, 3, 5 }\r\n{ }\r\n"</text>
+      <text outputType="TEXT">"[0, 1, 2, 3, 4, 5, 6] ([0, 1, 2, 3, 4, 5, 6])\r\n[1, 3, 5]\r\n[]\r\n"</text>
     </captureStep>
   </captureTest>
   <traceTest name="testLastIndexOf">
@@ -1723,11 +1723,11 @@
     </traceStep>
   </traceTest>
   <captureTest name="testListIterator">
-    <runDate>2013-02-21T23:53:00.317+01:00</runDate>
-    <runDuration>0.002031718</runDuration>
+    <runDate>2026-07-12T13:50:48.3665722+02:00</runDate>
+    <runDuration>0.0031207</runDuration>
     <exception></exception>
     <captureStep>
-      <text outputType="TEXT">"{ 0, 1, 2, 3, 4, 5, 6 } ({ 0, 1, 2, 3, 4, 5, 6 })\r\n{ 1, 3, 5 }\r\n{ }\r\n{ 0, 1, 2, 3, 4, 5, 6 } ({ 2, 3, 4, 5, 6, 6, 5, 4, 3, 2, 1, 0 })\r\n"</text>
+      <text outputType="TEXT">"[0, 1, 2, 3, 4, 5, 6] ([0, 1, 2, 3, 4, 5, 6])\r\n[1, 3, 5]\r\n[]\r\n[0, 1, 2, 3, 4, 5, 6] ([2, 3, 4, 5, 6, 6, 5, 4, 3, 2, 1, 0])\r\n"</text>
     </captureStep>
   </captureTest>
   <captureTest name="testMappedList">
