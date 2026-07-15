@@ -1,9 +1,9 @@
 package org.magicwerk.brownies.collections.dev;
 
 import org.magicwerk.brownies.core.diff.StringDiff;
-import org.magicwerk.brownies.core.strings.StringReplacer;
-import org.magicwerk.brownies.core.strings.StringReplacerAppender.RegexMatchReplaceAppender;
 import org.magicwerk.brownies.files.FileTools;
+import org.magicwerk.strings.StringReplacer;
+import org.magicwerk.strings.StringReplacerAppender.RegexMatchReplaceAppender;
 
 /**
  * Compare test results.

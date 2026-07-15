@@ -3,11 +3,9 @@ package org.magicwerk.brownies.collections;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.magicwerk.brownies.core.CheckTools;
 import org.magicwerk.brownies.core.bytes.TextData;
 import org.magicwerk.brownies.core.bytes.TextData.Type;
 import org.magicwerk.brownies.core.regex.RegexTools2;
-import org.magicwerk.brownies.core.strings.format.StringFormatter;
 import org.magicwerk.brownies.files.FileInfo;
 import org.magicwerk.brownies.files.FilePath;
 import org.magicwerk.brownies.files.FileTools;
@@ -18,6 +16,8 @@ import org.magicwerk.brownies.tools.dev.java.JavaDependency;
 import org.magicwerk.brownies.tools.dev.tools.GradleTool;
 import org.magicwerk.brownies.tools.dev.tools.JavaOptions;
 import org.magicwerk.brownies.tools.dev.tools.JavaTool;
+import org.magicwerk.strings.format.StringFormatter;
+import org.magicwerk.strings.helper.CheckTools;
 
 import ch.qos.logback.classic.Logger;
 

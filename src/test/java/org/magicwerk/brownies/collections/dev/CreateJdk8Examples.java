@@ -19,13 +19,13 @@ package org.magicwerk.brownies.collections.dev;
 
 import java.util.List;
 
-import org.magicwerk.brownies.core.strings.matcher.IStringMatcher;
-import org.magicwerk.brownies.core.strings.matcher.RegexStringMatcher;
 import org.magicwerk.brownies.core.strings.parser.StringParser;
 import org.magicwerk.brownies.core.strings.parser.StringParser.Part;
-import org.magicwerk.brownies.core.strings.text.TextTools;
 import org.magicwerk.brownies.files.FileTools;
 import org.magicwerk.brownies.platform.logback.LogbackTools;
+import org.magicwerk.strings.matcher.IStringMatcher;
+import org.magicwerk.strings.matcher.RegexStringMatcher;
+import org.magicwerk.strings.text.TextTools;
 import org.slf4j.Logger;
 
 /**

@@ -8,10 +8,10 @@ import java.util.List;
 import java.util.Random;
 import java.util.function.Consumer;
 
-import org.magicwerk.brownies.core.CheckTools;
-import org.magicwerk.brownies.core.StringTools;
 import org.magicwerk.brownies.core.reflect.ReflectTools;
 import org.magicwerk.brownies.platform.logback.LogbackTools;
+import org.magicwerk.strings.helper.CheckTools;
+import org.magicwerk.strings.helper.StringTools;
 
 import com.google.common.base.Supplier;
 

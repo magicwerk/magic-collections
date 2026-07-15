@@ -24,15 +24,15 @@ import org.magictest.client.Formatter;
 import org.magictest.client.Test;
 import org.magictest.client.Trace;
 import org.magicwerk.brownies.collections.helper.GapLists;
-import org.magicwerk.brownies.core.CheckTools;
-import org.magicwerk.brownies.core.ObjectTools;
-import org.magicwerk.brownies.core.PrintTools;
 import org.magicwerk.brownies.core.concurrent.RunnableExecutor;
 import org.magicwerk.brownies.core.concurrent.ThrowingRunnable;
-import org.magicwerk.brownies.core.function.Predicates;
-import org.magicwerk.brownies.core.function.Predicates.NamedPredicate;
 import org.magicwerk.brownies.files.serialize.SerializeTools;
 import org.magicwerk.brownies.platform.logback.LogbackTools;
+import org.magicwerk.strings.function.Predicates;
+import org.magicwerk.strings.function.Predicates.NamedPredicate;
+import org.magicwerk.strings.helper.CheckTools;
+import org.magicwerk.strings.helper.ObjectTools;
+import org.magicwerk.strings.helper.PrintTools;
 import org.slf4j.Logger;
 
 /**

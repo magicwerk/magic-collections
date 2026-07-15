@@ -24,8 +24,8 @@ import java.util.function.Function;
 import org.magictest.client.Assert;
 import org.magictest.client.Capture;
 import org.magictest.client.Trace;
-import org.magicwerk.brownies.core.PrintTools;
 import org.magicwerk.brownies.platform.logback.LogbackTools;
+import org.magicwerk.strings.helper.PrintTools;
 import org.slf4j.Logger;
 
 /**

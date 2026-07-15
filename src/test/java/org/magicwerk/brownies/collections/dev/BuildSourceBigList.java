@@ -3,14 +3,14 @@ package org.magicwerk.brownies.collections.dev;
 import org.magicwerk.brownies.collections.dev.BuildSource.Builder;
 import org.magicwerk.brownies.collections.dev.BuildSource.FileBuilder;
 import org.magicwerk.brownies.collections.dev.RefactorVisitor.RefactorMethod;
-import org.magicwerk.brownies.core.StringTools;
 import org.magicwerk.brownies.core.reflect.ClassTools;
 import org.magicwerk.brownies.core.regex.RegexBuilder;
-import org.magicwerk.brownies.core.strings.format.StringFormatter;
 import org.magicwerk.brownies.files.FileTools;
 import org.magicwerk.brownies.files.PathTools;
 import org.magicwerk.brownies.files.helper.ClassFilesTools;
 import org.magicwerk.brownies.javassist.sources.JavaParserTools;
+import org.magicwerk.strings.format.StringFormatter;
+import org.magicwerk.strings.helper.StringTools;
 
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.body.MethodDeclaration;

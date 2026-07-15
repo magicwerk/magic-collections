@@ -11,7 +11,7 @@ import java.util.Map.Entry;
 import java.util.function.Function;
 
 import org.magicwerk.brownies.collections.Key1Collection;
-import org.magicwerk.brownies.core.CheckTools;
+import org.magicwerk.strings.helper.CheckTools;
 
 import com.google.common.collect.testing.AbstractTester;
 import com.google.common.collect.testing.FeatureSpecificTestSuiteBuilder;

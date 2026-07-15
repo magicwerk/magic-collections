@@ -8,8 +8,6 @@ import java.util.regex.Pattern;
 
 import org.magicwerk.brownies.collections.GapList;
 import org.magicwerk.brownies.collections.IList;
-import org.magicwerk.brownies.core.RegexTools;
-import org.magicwerk.brownies.core.strings.StringPrinter;
 import org.magicwerk.brownies.files.FileInfo;
 import org.magicwerk.brownies.files.FileInfo.FileType;
 import org.magicwerk.brownies.files.FilePath;
@@ -20,6 +18,8 @@ import org.magicwerk.brownies.files.helper.ClassFilesTools;
 import org.magicwerk.brownies.files.helper.ManifestValues;
 import org.magicwerk.brownies.javassist.helper.JavaModuleConst;
 import org.magicwerk.brownies.platform.logback.LogbackTools;
+import org.magicwerk.strings.StringPrinter;
+import org.magicwerk.strings.helper.RegexTools;
 
 import ch.qos.logback.classic.Logger;
 

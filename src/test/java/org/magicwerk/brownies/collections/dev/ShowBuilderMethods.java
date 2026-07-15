@@ -16,7 +16,6 @@ import org.magicwerk.brownies.collections.Key2Set;
 import org.magicwerk.brownies.collections.KeyCollection;
 import org.magicwerk.brownies.collections.KeyList;
 import org.magicwerk.brownies.collections.KeySet;
-import org.magicwerk.brownies.core.StringTools;
 import org.magicwerk.brownies.core.collections.Grid;
 import org.magicwerk.brownies.core.collections.SetTools;
 import org.magicwerk.brownies.core.reflect.ReflectTools;
@@ -24,6 +23,7 @@ import org.magicwerk.brownies.html.HtmlReport;
 import org.magicwerk.brownies.html.HtmlTable;
 import org.magicwerk.brownies.html.StyleResource;
 import org.magicwerk.brownies.html.content.HtmlTableFormatter;
+import org.magicwerk.strings.helper.StringTools;
 
 /**
  * Show methods of all builder classes for key collections.

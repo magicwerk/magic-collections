@@ -21,9 +21,6 @@ import java.util.stream.Stream;
 
 import org.magicwerk.brownies.collections.TestHelper.Ticket;
 import org.magicwerk.brownies.collections.helper.NaturalComparator;
-import org.magicwerk.brownies.core.CheckTools;
-import org.magicwerk.brownies.core.ObjectTools;
-import org.magicwerk.brownies.core.RegexTools;
 import org.magicwerk.brownies.core.collections.CollectionTools2;
 import org.magicwerk.brownies.core.collections.SetTools;
 import org.magicwerk.brownies.core.objects.Result;
@@ -31,6 +28,9 @@ import org.magicwerk.brownies.core.reflect.Access;
 import org.magicwerk.brownies.core.reflect.ReflectReflection;
 import org.magicwerk.brownies.core.reflect.ReflectTools;
 import org.magicwerk.brownies.platform.logback.LogbackTools;
+import org.magicwerk.strings.helper.CheckTools;
+import org.magicwerk.strings.helper.ObjectTools;
+import org.magicwerk.strings.helper.RegexTools;
 
 import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.Logger;

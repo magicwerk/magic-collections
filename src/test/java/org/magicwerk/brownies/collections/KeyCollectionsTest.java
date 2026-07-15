@@ -21,8 +21,8 @@ import org.magictest.client.Capture;
 import org.magicwerk.brownies.collections.KeyCollections.KeyNCollection;
 import org.magicwerk.brownies.collections.KeyCollections.KeyNList;
 import org.magicwerk.brownies.collections.KeyCollections.KeyNSet;
-import org.magicwerk.brownies.core.objects.Triad;
 import org.magicwerk.brownies.platform.logback.LogbackTools;
+import org.magicwerk.strings.objects.Triad;
 import org.slf4j.Logger;
 
 /**

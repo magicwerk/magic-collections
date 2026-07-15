@@ -31,12 +31,12 @@ import org.magictest.client.Trace;
 import org.magicwerk.brownies.collections.TestHelper.ComparableName;
 import org.magicwerk.brownies.collections.TestHelper.Name;
 import org.magicwerk.brownies.collections.TestHelper.Ticket;
-import org.magicwerk.brownies.core.CheckTools;
 import org.magicwerk.brownies.core.concurrent.RunnableExecutor;
 import org.magicwerk.brownies.core.concurrent.ThrowingRunnable;
 import org.magicwerk.brownies.core.reflect.ReflectTools;
 import org.magicwerk.brownies.core.time.Timer;
 import org.magicwerk.brownies.platform.logback.LogbackTools;
+import org.magicwerk.strings.helper.CheckTools;
 import org.slf4j.Logger;
 
 /**

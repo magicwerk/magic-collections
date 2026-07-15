@@ -17,8 +17,8 @@ import org.magicwerk.brownies.collections.Key2List;
 import org.magicwerk.brownies.collections.KeyList;
 import org.magicwerk.brownies.collections.TestHelper.Ticket;
 import org.magicwerk.brownies.collections.helper.NullComparator;
-import org.magicwerk.brownies.core.ArrayTools;
 import org.magicwerk.brownies.core.reflect.ReflectTools;
+import org.magicwerk.strings.helper.ArrayTools;
 
 import com.google.common.collect.testing.AbstractCollectionTestSuiteBuilder;
 import com.google.common.collect.testing.AbstractTester;

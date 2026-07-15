@@ -6,9 +6,9 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
-import org.magicwerk.brownies.core.ObjectTools;
-import org.magicwerk.brownies.core.strings.StringPadder;
-import org.magicwerk.brownies.core.strings.StringPadder.PadMode;
+import org.magicwerk.strings.StringPadder;
+import org.magicwerk.strings.StringPadder.PadMode;
+import org.magicwerk.strings.helper.ObjectTools;
 
 /**
  * Helper classes for tests.

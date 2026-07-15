@@ -1,9 +1,9 @@
 package org.magicwerk.brownies.collections.dev;
 
-import org.magicwerk.brownies.core.CheckTools;
-import org.magicwerk.brownies.core.objects.Single;
-import org.magicwerk.brownies.core.strings.StringPrinter;
 import org.magicwerk.brownies.javassist.sources.JavaParserReader;
+import org.magicwerk.strings.StringPrinter;
+import org.magicwerk.strings.helper.CheckTools;
+import org.magicwerk.strings.objects.Single;
 
 import com.github.javaparser.ast.body.BodyDeclaration;
 import com.github.javaparser.ast.body.ConstructorDeclaration;

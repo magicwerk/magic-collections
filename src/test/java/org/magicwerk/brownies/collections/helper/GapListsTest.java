@@ -12,8 +12,8 @@ import org.magicwerk.brownies.collections.Key2List;
 import org.magicwerk.brownies.collections.TestHelper.Ticket;
 import org.magicwerk.brownies.collections.primitive.ByteGapList;
 import org.magicwerk.brownies.collections.primitive.CharGapList;
-import org.magicwerk.brownies.core.PrintTools;
 import org.magicwerk.brownies.core.exceptions.WrapperException;
+import org.magicwerk.strings.helper.PrintTools;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
