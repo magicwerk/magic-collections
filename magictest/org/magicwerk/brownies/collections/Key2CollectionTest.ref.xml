@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="ISO-8859-1"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <testClass xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="org.magicwerk.brownies.collections.Key2CollectionTest" xsi:noNamespaceSchemaLocation="testclass-v10.xsd">
   <captureTest name="testBiMap">
-    <runDate>2013-10-21T21:33:59.350+02:00</runDate>
+    <runDate>2013-10-21T21:33:59.35+02:00</runDate>
     <runDuration>0.003926308</runDuration>
-    <exception />
+    <exception></exception>
     <captureStep>
       <text outputType="TEXT">"[1, 2, 3]\r\n[a, b, c]\r\nc\r\n2\r\n"</text>
     </captureStep>
@@ -11,15 +11,15 @@
   <captureTest name="testCloneCopyCrop">
     <runDate>2015-08-18T08:06:07.112+02:00</runDate>
     <runDuration>0.015550084</runDuration>
-    <exception />
+    <exception></exception>
     <captureStep>
       <text outputType="TEXT">"Orig: [ 1, 2, 3, 4 ]\r\n-\nClone: [ 1, 2, 3, 4 ]\r\nOrig (changed): [ 1, 2, 3, 4, 5 ]\r\nClone (unchanged): [ 1, 2, 3, 4 ]\r\nOrig (unchanged): [ 1, 2, 3, 4 ]\r\nClone (changed): [ 1, 2, 3, 4, 5 ]\r\n-\nCopy: [ 1, 2, 3, 4 ]\r\nOrig (changed): [ 1, 2, 3, 4, 5 ]\r\nCopy (unchanged): [ 1, 2, 3, 4 ]\r\nOrig (unchanged): [ 1, 2, 3, 4 ]\r\nCopy (changed): [ 1, 2, 3, 4, 5 ]\r\n-\nCrop: [  ]\r\nOrig (changed): [ 1, 2, 3, 4, 5 ]\r\nCrop (unchanged): [  ]\r\nOrig (unchanged): [ 1, 2, 3, 4 ]\r\nCrop (changed): [ 5 ]\r\n"</text>
     </captureStep>
   </captureTest>
   <traceTest name="testInvalidate">
-    <runDate>2015-08-18T08:06:07.570+02:00</runDate>
+    <runDate>2015-08-18T08:06:07.57+02:00</runDate>
     <runDuration>0.039117835</runDuration>
-    <exception />
+    <exception></exception>
     <traceClass>org.magicwerk.brownies.collections.Key2Collection</traceClass>
     <traceMethod>/.*/</traceMethod>
     <traceStep>
@@ -34,7 +34,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"true"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -48,7 +48,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1], \r\n   Ticket [id=2, extId=extId2, text=text2] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"true"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -62,7 +62,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1], \r\n   Ticket [id=2, extId=extId2, text=text2], \r\n   Ticket [id=3, extId=extId3x, text=text3] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"true"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -76,7 +76,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1], \r\n   Ticket [id=2, extId=extId2, text=text2], \r\n   Ticket [id=3, extId=extId3x, text=text3], \r\n   Ticket [id=4, extId=extId3x, text=text4] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"true"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -90,7 +90,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=11, extId=extId1, text=text1], \r\n   Ticket [id=2, extId=extId2, text=text2], \r\n   Ticket [id=3, extId=extId3x, text=text3], \r\n   Ticket [id=4, extId=extId3x, text=text4] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"null"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -103,7 +103,7 @@
       <result>
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=2, extId=extId2, text=text2], \r\n   Ticket [id=3, extId=extId3x, text=text3], \r\n   Ticket [id=4, extId=extId3x, text=text4], \r\n   Ticket [id=11, extId=extId1, text=text1] \r\n}"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -117,7 +117,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=2, extId=extId2, text=text2], \r\n   Ticket [id=3, extId=extId3x, text=text3], \r\n   Ticket [id=4, extId=extId3x, text=text4], \r\n   Ticket [id=11, extId=extId1, text=text1] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"Ticket [id=11, extId=extId1, text=text1]"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -131,7 +131,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=22, extId=extId2, text=text2], \r\n   Ticket [id=3, extId=extId3x, text=text3], \r\n   Ticket [id=4, extId=extId3x, text=text4], \r\n   Ticket [id=11, extId=extId1, text=text1] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"null"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -146,7 +146,7 @@
       <result>
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=3, extId=extId3x, text=text3], \r\n   Ticket [id=4, extId=extId3x, text=text4], \r\n   Ticket [id=11, extId=extId1, text=text1], \r\n   Ticket [id=22, extId=extId2, text=text2] \r\n}"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -160,7 +160,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=3, extId=extId3x, text=text3], \r\n   Ticket [id=4, extId=extId3x, text=text4], \r\n   Ticket [id=11, extId=extId1, text=text1], \r\n   Ticket [id=22, extId=extId2, text=text2] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"Ticket [id=22, extId=extId2, text=text2]"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -174,7 +174,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=3, extId=extId3a, text=text3], \r\n   Ticket [id=4, extId=extId3x, text=text4], \r\n   Ticket [id=11, extId=extId1, text=text1], \r\n   Ticket [id=22, extId=extId2, text=text2] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"null"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -189,7 +189,7 @@
       <result>
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=3, extId=extId3a, text=text3], \r\n   Ticket [id=4, extId=extId3x, text=text4], \r\n   Ticket [id=11, extId=extId1, text=text1], \r\n   Ticket [id=22, extId=extId2, text=text2] \r\n}"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -203,21 +203,21 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=3, extId=extId3a, text=text3], \r\n   Ticket [id=4, extId=extId3x, text=text4], \r\n   Ticket [id=11, extId=extId1, text=text1], \r\n   Ticket [id=22, extId=extId2, text=text2] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"Ticket [id=3, extId=extId3a, text=text3]"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
   </traceTest>
   <captureTest name="testIterator">
-    <runDate>2015-08-18T08:06:08.104+02:00</runDate>
-    <runDuration>0.099150981</runDuration>
-    <exception />
+    <runDate>2026-07-15T16:14:20.4402437+02:00</runDate>
+    <runDuration>0.0110796</runDuration>
+    <exception></exception>
     <captureStep>
-      <text outputType="TEXT">"{ \r\n   Ticket [id=1, extId=null, text=text1], \r\n   Ticket [id=1, extId=null, text=text3], \r\n   Ticket [id=2, extId=null, text=text2], \r\n   Ticket [id=4, extId=null, text=text4] \r\n}\r\n{ \r\n   Ticket [id=1, extId=null, text=text1], \r\n   Ticket [id=1, extId=null, text=text3], \r\n   Ticket [id=2, extId=null, text=text2], \r\n   Ticket [id=4, extId=null, text=text4] \r\n}\r\n"</text>
+      <text outputType="TEXT">"[Ticket [id=1, extId=null, text=text1], Ticket [id=1, extId=null, text=text3], Ticket [id=2, extId=null, text=text2], Ticket [id=4, extId=null, text=text4]]\r\n[Ticket [id=1, extId=null, text=text1], Ticket [id=1, extId=null, text=text3], Ticket [id=2, extId=null, text=text2], Ticket [id=4, extId=null, text=text4]]\r\n"</text>
     </captureStep>
   </captureTest>
   <traceTest name="testKey2Collection">
-    <runDate>2015-08-18T08:06:08.660+02:00</runDate>
+    <runDate>2015-08-18T08:06:08.66+02:00</runDate>
     <runDuration>0.017849878</runDuration>
-    <exception />
+    <exception></exception>
     <traceClass>org.magicwerk.brownies.collections.Key2Collection</traceClass>
     <traceMethod>/.*/</traceMethod>
     <traceStep>
@@ -232,7 +232,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"true"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -246,7 +246,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1], \r\n   Ticket [id=2, extId=null, text=text2] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"true"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -260,7 +260,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1], \r\n   Ticket [id=2, extId=null, text=text2], \r\n   Ticket [id=3, extId=null, text=text3] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"true"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -274,7 +274,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1], \r\n   Ticket [id=2, extId=null, text=text2], \r\n   Ticket [id=3, extId=null, text=text3] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"Ticket [id=1, extId=extId1, text=text1]"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -288,7 +288,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1], \r\n   Ticket [id=2, extId=null, text=text2], \r\n   Ticket [id=3, extId=null, text=text3] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"null"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -302,7 +302,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1], \r\n   Ticket [id=2, extId=null, text=text2], \r\n   Ticket [id=3, extId=null, text=text3] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"null"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -316,7 +316,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1], \r\n   Ticket [id=2, extId=null, text=text2], \r\n   Ticket [id=3, extId=null, text=text3] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"Ticket [id=1, extId=extId1, text=text1]"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -330,7 +330,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1], \r\n   Ticket [id=2, extId=null, text=text2], \r\n   Ticket [id=3, extId=null, text=text3] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"Ticket [id=2, extId=null, text=text2]"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -344,7 +344,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1], \r\n   Ticket [id=2, extId=null, text=text2], \r\n   Ticket [id=3, extId=null, text=text3] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"null"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -358,7 +358,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1], \r\n   Ticket [id=2, extId=null, text=text2], \r\n   Ticket [id=3, extId=null, text=text3] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"true"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -372,7 +372,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1], \r\n   Ticket [id=2, extId=null, text=text2], \r\n   Ticket [id=3, extId=null, text=text3] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"false"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -386,7 +386,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1], \r\n   Ticket [id=2, extId=null, text=text2], \r\n   Ticket [id=3, extId=null, text=text3] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"false"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -396,7 +396,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1], \r\n   Ticket [id=2, extId=null, text=text2], \r\n   Ticket [id=3, extId=null, text=text3] \r\n}"</paramText>
         <paramText outputType="VALUE" param="#1">"null"</paramText>
       </parameters>
-      <result />
+      <result></result>
       <error>
         <paramText outputType="VALUE" param="Error">"org.magicwerk.brownies.collections.exceptions.KeyException: Constraint violation: null key not allowed"</paramText>
       </error>
@@ -409,7 +409,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1], \r\n   Ticket [id=2, extId=null, text=text2], \r\n   Ticket [id=3, extId=null, text=text3] \r\n}"</paramText>
         <paramText outputType="VALUE" param="#1">"Ticket [id=1, extId=null, text=null]"</paramText>
       </parameters>
-      <result />
+      <result></result>
       <error>
         <paramText outputType="VALUE" param="Error">"org.magicwerk.brownies.collections.exceptions.DuplicateKeyException: Constraint violation: duplicate key not allowed: 1"</paramText>
       </error>
@@ -422,7 +422,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1], \r\n   Ticket [id=2, extId=null, text=text2], \r\n   Ticket [id=3, extId=null, text=text3] \r\n}"</paramText>
         <paramText outputType="VALUE" param="#1">"Ticket [id=4, extId=extId1, text=null]"</paramText>
       </parameters>
-      <result />
+      <result></result>
       <error>
         <paramText outputType="VALUE" param="Error">"org.magicwerk.brownies.collections.exceptions.DuplicateKeyException: Constraint violation: duplicate key not allowed: extId1"</paramText>
       </error>
@@ -439,7 +439,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1], \r\n   Ticket [id=2, extId=null, text=text2], \r\n   Ticket [id=3, extId=null, text=text3] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"false"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -453,7 +453,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1], \r\n   Ticket [id=2, extId=null, text=text2], \r\n   Ticket [id=3, extId=null, text=text3] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"null"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -467,7 +467,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1], \r\n   Ticket [id=2, extId=null, text=text2] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"true"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -481,7 +481,7 @@
         <paramText outputType="VALUE" param="This">"{ \r\n   Ticket [id=1, extId=extId1, text=text1] \r\n}"</paramText>
         <paramText outputType="VALUE" param="Result">"Ticket [id=2, extId=null, text=text2]"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
     <traceStep>
       <description>
@@ -495,8 +495,7 @@
         <paramText outputType="VALUE" param="This">"{ }"</paramText>
         <paramText outputType="VALUE" param="Result">"Ticket [id=1, extId=extId1, text=text1]"</paramText>
       </result>
-      <error />
+      <error></error>
     </traceStep>
   </traceTest>
 </testClass>
-
