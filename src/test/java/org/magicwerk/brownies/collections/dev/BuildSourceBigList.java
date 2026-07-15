@@ -9,8 +9,8 @@ import org.magicwerk.brownies.files.FileTools;
 import org.magicwerk.brownies.files.PathTools;
 import org.magicwerk.brownies.files.helper.ClassFilesTools;
 import org.magicwerk.brownies.javassist.sources.JavaParserTools;
+import org.magicwerk.strings.StringTools;
 import org.magicwerk.strings.format.StringFormatter;
-import org.magicwerk.strings.helper.StringTools;
 
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.body.MethodDeclaration;

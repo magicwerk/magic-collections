@@ -23,7 +23,7 @@ import org.magicwerk.brownies.html.HtmlReport;
 import org.magicwerk.brownies.html.HtmlTable;
 import org.magicwerk.brownies.html.StyleResource;
 import org.magicwerk.brownies.html.content.HtmlTableFormatter;
-import org.magicwerk.strings.helper.StringTools;
+import org.magicwerk.strings.StringTools;
 
 /**
  * Show methods of all builder classes for key collections.
