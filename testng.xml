@@ -1,9 +1,9 @@
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" >
 
-<suite name="Brownies-Collections-Test">
-	<test name="Brownies-Collections-Test" >
+<suite name="Magic-Collections-Test">
+	<test name="Magic-Collections-Test" >
   		<packages>
- 			<package name="org.magicwerk.brownies.collections" />
+ 			<package name="org.magicwerk.collections" />
    		</packages>
 	</test>
 </suite>

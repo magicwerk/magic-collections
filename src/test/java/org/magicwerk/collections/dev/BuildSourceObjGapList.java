@@ -1,0 +1,45 @@
+package org.magicwerk.collections.dev;
+
+import org.magicwerk.brownies.core.reflect.ClassTools;
+import org.magicwerk.brownies.files.PathTools;
+import org.magicwerk.brownies.files.helper.ClassFilesTools;
+import org.magicwerk.collections.dev.BuildSource.Builder;
+import org.magicwerk.collections.dev.BuildSource.FileBuilder;
+
+/**
+ * Create source files IntObjGapList, etc.
+ * in package org.magicwerk.brownies.collections.primitive
+ *
+ * @author Thomas Mauch
+ */
+public class BuildSourceObjGapList extends FileBuilder {
+
+	/**
+	 * @see BuildSourceObjGapList
+	 */
+	public BuildSourceObjGapList(Builder builder) {
+		super(builder);
+	}
+
+	@Override
+	public void build() {
+		String srcClass = "org.magicwerk.brownies.collections.dev.ObjGapList";
+		String dstClass = "org.magicwerk.brownies.collections.ObjGapList";
+
+		String srcFile = PathTools.getPath(testDir, ClassFilesTools.getPathFromClass(srcClass)) + ".java.tpl";
+		String src = readFile(srcFile);
+
+		src = applyTemplate(src);
+		String javaFile = applyTemplate("{NAME}ObjGapList.java");
+
+		String dstFile = PathTools.getPath(
+				srcDir,
+				ClassFilesTools.getPathFromClass(ClassTools.getParentPackage(dstClass)),
+				"primitive",
+				javaFile);
+
+		setFile(dstFile);
+		setFileContent(src);
+	}
+
+}

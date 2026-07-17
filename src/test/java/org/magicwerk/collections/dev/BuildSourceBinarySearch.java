@@ -1,0 +1,49 @@
+package org.magicwerk.collections.dev;
+
+import org.magicwerk.brownies.core.reflect.ClassTools;
+import org.magicwerk.brownies.files.PathTools;
+import org.magicwerk.brownies.files.helper.ClassFilesTools;
+import org.magicwerk.collections.dev.BuildSource.Builder;
+import org.magicwerk.collections.dev.BuildSource.FileBuilder;
+
+/**
+ * Create source files IntMergeSort, etc.
+ * in package org.magicwerk.brownies.collections.helper.primitive
+ *
+ * @author Thomas Mauch
+ */
+public class BuildSourceBinarySearch extends FileBuilder {
+
+	/**
+	 * @see BuildSourceBinarySearch
+	 */
+	public BuildSourceBinarySearch(Builder builder) {
+		super(builder);
+	}
+
+	@Override
+	public void build() {
+		String dstClass = "org.magicwerk.brownies.collections.helper.primitive.{NAME}BinarySearch";
+		dstClass = applyTemplate(dstClass);
+
+		String srcFile = PathTools.getPath(testDir, "org/magicwerk/brownies/collections/dev/BinarySearch.java.tpl");
+		String src = readFile(srcFile);
+
+		src = processClass(src);
+		src = applyTemplate(src);
+		String javaFile = applyTemplate("{NAME}BinarySearch.java");
+
+		String dstFile = PathTools.getPath(
+				srcDir,
+				ClassFilesTools.getPathFromClass(ClassTools.getParentPackage(dstClass)),
+				javaFile);
+
+		setFile(dstFile);
+		setFileContent(src);
+	}
+
+	String processClass(String src) {
+		return src;
+	}
+
+}
